@@ -1336,6 +1336,7 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exi
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v12.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
+let playerPhysVX=0,playerPhysVZ=0,playerPhysSpin=0;
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
 function park(p){
  p.road=nearest(p.X,p.Z)
@@ -1475,7 +1476,7 @@ function finishSeat(p,i){
  fleet.push(p);p.stopNow=false;p.speed=0
  if(taxi===p)taxi=null
  }
- reverse=false;steer=0;current=p;drive=true
+ reverse=false;steer=0;current=p;drive=true;playerPhysVX=p.physVX||0;playerPhysVZ=p.physVZ||0;playerPhysSpin=p.physSpin||0;p.physVX=p.physVZ=p.physSpin=0;impulseBodies.delete(p)
  paintCar(car,p.i);playerTrim.forEach(o=>o.visible=!!p.cab)
  tell('運転席　左でハンドル・右でアクセル',3)
  }else{
@@ -1588,6 +1589,7 @@ function person(){
  m.scale.setScalar(.89+.035*(i%5));m.visible=false;S.add(m);walkers.push(p);moving.push(p);return p
 }
 function placePerson(p,X,Z,a,gait,talk=false){
+ if(p.isCorpse)return;
  X+=(p.physDX||0);Z+=(p.physDZ||0);p.X=X;p.Z=Z;let m=p.m;m.visible=hypot(X-x,Z-z)<sizes[quality]*.78
  if(!m.visible)return
  m.position.set(X,.07+(X>1460&&X<1810&&Z>-90&&Z<310?height11(X,Z):0)+Math.abs(gait)*.044,Z);m.rotation.y=-a
@@ -2042,7 +2044,7 @@ function injure(p,amount){
  if(p.deadUntil)return
  p.hp=Math.max(0,(p.hp??100)-amount);p.angry=cityTime+14;p.hurt=cityTime+.25
  p.strike=Math.max(p.strike||0,cityTime+.56);rival=p
- if(!p.hp){p.deadUntil=cityTime+18;p.angry=0;p.m.visible=false;rival=null;tell('NPCが死亡しました')}
+ if(!p.hp){p.deadUntil=Infinity;p.isCorpse=true;p.angry=0;p.pull=null;rival=null;p.m.visible=true;p.corpseTilt=Math.random()<.5?1:-1;tell('NPCが死亡しました')}
 }
 function punch(){
  if(dead||riding||drive||phoneOpen||extraction||seatOpen||!panel.hidden||cityTime<nextPunch)return
@@ -2058,9 +2060,16 @@ function punch(){
  else tell('正面の相手に近づいて攻撃',1)
 }
 function updatePerson(p,dt){
- if(p.deadUntil){
- if(cityTime<p.deadUntil){p.m.visible=false;return}
- p.deadUntil=0;p.hp=100;p.m.rotation.x=0
+ if(p.isCorpse){
+  p.m.visible=hypot(p.X-x,p.Z-z)<sizes[quality]*.85;
+  p.m.rotation.x=Math.min(Math.PI/2,(p.m.rotation.x||0)+dt*4);
+  p.m.rotation.z=p.corpseTilt*.12;
+  for(const limb of p.limbs)limb.rotation.x*=Math.exp(-dt*3);
+  return;
+ }
+ if(Math.hypot(p.physVX||0,p.physVZ||0)>.22){
+  p.m.visible=true;
+  return;
  }
  if(p.pull){
  let {start,X,Z,src}=p.pull,t=Math.min(1,(cityTime-start)/1.15),q=t*t*(3-2*t)
@@ -2137,7 +2146,7 @@ function collisionImpulse(body,speed){
 }
 function stepImpulses(dt){
  for(const body of impulseBodies){
-  if(!body.m||!body.m.visible||body.deadUntil){impulseBodies.delete(body);continue;}
+  if(!body.m||(!body.m.visible&&!body.isCorpse)){impulseBodies.delete(body);continue;}
   let vx=body.physVX||0,vz=body.physVZ||0,spin=body.physSpin||0;
   if(Math.hypot(vx,vz)<.12&&Math.abs(spin)<.04){
    body.physVX=body.physVZ=body.physSpin=0;
@@ -2146,7 +2155,7 @@ function stepImpulses(dt){
   }
   let X=(body.X??body.m.position.x)+vx*dt,Z=(body.Z??body.m.position.z)+vz*dt;
   if(!hit(X,Z,body.limbs?.24:.85)){
-   body.physDX=(body.physDX||0)+vx*dt;body.physDZ=(body.physDZ||0)+vz*dt;
+   if(body.limbs){body.physDX=(body.physDX||0)+vx*dt;body.physDZ=(body.physDZ||0)+vz*dt;}
    body.X=X;body.Z=Z;body.m.position.x=X;body.m.position.z=Z;
   }else {vx*=-.27;vz*=-.27;}
   body.physVX=vx*Math.exp(-dt*(body.limbs?1.25:1.75));
@@ -2190,23 +2199,31 @@ function vehicleDamage(carBody, speed, side=1){
  c.left.visible=amount>.13&&side<0;c.right.visible=amount>.13&&side>=0;
  c.rear.visible=amount>.48;c.rear.rotation.y=-side*amount*.26;
  c.plume.visible=amount>.72;c.plume.scale.setScalar(.65+amount*.9);
- if(carBody.condition<=0){carBody.speed=0;carBody.stunned=cityTime+8;carBody.repair=cityTime+20;}
+ if(carBody.condition<=0){carBody.speed=0;carBody.stunned=Infinity;carBody.repair=Infinity;carBody.parked=true;}
 }
 function restoreVehicleDamage(p){
  if(!p)return;p.condition=100;
  if(p.crumple){for(const mesh of p.crumple.parts){mesh.geometry.dispose();p.m.remove(mesh)}p.crumple=null;}
 }
 function impact(speed,p){
- if(cityTime-crashTime<.18)return
+ if(cityTime-crashTime<.18&&!p?.limbs)return
  crashTime=cityTime
- if(p&&p.limbs)injure(p,Math.max(5,Math.round(speed*7)))
+ if(p&&p.limbs)injure(p,Math.max(5,Math.round(speed*9)))
  collisionImpulse(p,speed)
  if(p&&!p.limbs)vehicleDamage(p,speed,Math.sign(Math.sin(face-(p.a||0)))||1)
- if(p&&p.speed!==undefined){p.speed=0;p.stunned=cityTime+1.2}
+ if(p&&p.speed!==undefined){p.speed=Math.max(0,(p.speed||0)*.2);p.stunned=cityTime+1.2}
  if(speed<1.6)return
  shock=Math.min(.35,speed*.018)
  let damage=Math.round(Math.max(0,speed-3)**1.44*.92)
- if(drive){vehicleDamage(current,speed,Math.sign(Math.sin(face-(p?.a||0)))||1)}
+ if(drive){
+  vehicleDamage(current,speed,Math.sign(Math.sin(face-(p?.a||0)))||1);
+  // Apply equal-and-opposite collision impulse to the player's car.
+  let px=p?.X??p?.m?.position.x??(x+Math.sin(face)),pz=p?.Z??p?.m?.position.z??(z-Math.cos(face));
+  let nx=px-x,nz=pz-z,dist=Math.hypot(nx,nz)||1;nx/=dist;nz/=dist;
+  let strength=Math.min(22,Math.max(2,speed*.68));
+  playerPhysVX-=nx*strength;playerPhysVZ-=nz*strength;
+  playerPhysSpin+=(Math.random()-.5)*Math.min(2.4,speed*.12);
+ }
  tell('衝突　'+Math.round(speed*3.6)+' km/h',1.7)
  harm(damage)
 }
@@ -2215,7 +2232,7 @@ function obstacle(X,Z,r){
  for(let p of fleet)if(p!==current&&carContains(p,X,Z,r))return p
  for(let cab of cabs)if(cab.m.visible&&carContains(cab,X,Z,r))return cab
  for(let p of traffic)if(p.active&&p.m.visible&&carContains(p,X,Z,r))return p
- for(let p of walkers)if(p.m.visible&&hypot(p.X-X,p.Z-Z)<r+.26)return p
+ for(let p of walkers)if(p.m.visible&&!p.isCorpse&&hypot(p.X-X,p.Z-Z)<r+.26)return p
  return false
 }
 function motor(dt,a,f,brake){
@@ -2226,9 +2243,9 @@ function motor(dt,a,f,brake){
  steer+=(ask-steer)*(1-Math.exp(-dt*(a?6:9)))
  let dir=reverse?-1:1,limit=reverse?6.5:27
  let drag=.26+.005*speed*speed+(grip<1?1:0)
- if(current.condition===0){throttle=0;slow=1;tell('故障　修理まで '+Math.ceil(current.repair-cityTime)+' 秒',.3)}
+ if(current.condition===0){throttle=0;slow=0;tell('車両大破・走行不能',.3)}
  let acc=throttle*(reverse?3:5.6)*Math.max(0,1-(speed/limit)**3)*grip-9.81*slope*dir
- let next=Math.max(0,speed+(acc-drag-slow*10.5*grip)*dt)
+ let next=current.condition===0?0:Math.max(0,speed+(acc-drag-slow*10.5*grip)*dt)
  v=dir*Math.min(limit,next)
  let turn=Math.max(-7.3*grip,Math.min(7.3*grip,v*v*Math.tan(steer)/2.58))/(Math.abs(v)||1)*dir
  let n=Math.max(1,Math.ceil(Math.abs(v)*dt/.23))
@@ -2237,14 +2254,27 @@ function motor(dt,a,f,brake){
  for(let q of [1.08*dir,0,-1.08*dir]){
  let u=X+q*sin(A),w=Z-q*cos(A)
  collision=obstacle(u,w,.9)
+ if(!collision){
+  for(const pedestrian of walkers){
+   if(pedestrian.isCorpse||pedestrian.hp===0||!pedestrian.m.visible)continue;
+   if(Math.hypot(pedestrian.X-u,pedestrian.Z-w)<1.32){collision=pedestrian;break;}
+  }
+ }
  if(collision&&obstacle(x+q*sin(face),z-q*cos(face),.9)===collision&&q*dir<0)collision=false
  if(collision)break
  }
  if(collision){
  let relative=Math.abs(v-(collision.speed||0)*cos(face-(collision.a||0)))
- impact(relative,collision);v=0;steer=0;break
+ impact(relative,collision);v*=.18;steer*=.4;break
  }
  face=A;x=X;z=Z
+ }
+ // Player car uses the same momentum/friction model as NPC collision bodies.
+ if(Math.hypot(playerPhysVX,playerPhysVZ)>.025||Math.abs(playerPhysSpin)>.01){
+  let nx=x+playerPhysVX*dt,nz=z+playerPhysVZ*dt;
+  if(!hit(nx,nz,.85)){x=nx;z=nz}else{playerPhysVX*=-.24;playerPhysVZ*=-.24}
+  face+=playerPhysSpin*dt;
+  let friction=Math.exp(-dt*1.75);playerPhysVX*=friction;playerPhysVZ*=friction;playerPhysSpin*=Math.exp(-dt*3);
  }
  if(!looking&&Math.abs(v)>.1)yaw+=angle(face-yaw)*Math.min(1,dt*5)
  for(let o of car.children)if(o.geometry?.type==='CylinderGeometry'&&o.position.z<0)o.rotation.y=-steer
@@ -2476,7 +2506,7 @@ function tick(now){
  if(dead)return fall12(0);if(phoneOpen||seatOpen||extraction){v=0}
  let a=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),f=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),len=Math.max(1,hypot(a,f)),boost=sprint||keys.ShiftLeft
  a/=len;f/=len
- for(let p of [...fleet,...traffic,...cabs])if(p.condition===0&&cityTime>=p.repair)restoreVehicleDamage(p)
+ // Damaged vehicles remain damaged; no automatic repair.
  if(riding){
  x=ride.X;z=ride.Z;v=ride.speed||0;face=ride.a
  if(!looking&&v>.2)yaw+=angle(face-yaw)*Math.min(1,dt*4)
@@ -2508,7 +2538,7 @@ function tick(now){
  }else $('run').textContent=v>.35?'停車':'降車'
  car.visible=drive;human.visible=!drive&&!riding;let obj=drive?car:human;let [here,apart]=nearest(x,z),raised11=deck11(here,x,z),roadY=raised11?lift(here):0,incline=raised11?grade(here):0
  let tangent=incline?bearing(here):face
- obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0
+ obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0; if(drive) obj.rotation.z=Math.max(-.18,Math.min(.18,playerPhysSpin*.085))
 
  let l=first?.02:(drive||riding)?7.7:4.25,cy=first?((drive||riding)?1.42:1.62):(drive||riding)?1.85:1.39,ang=pitch+((drive||riding)&&!first?.09:0)
  cy+=roadY+.065+shock*sin(cityTime*53);ang-=incline*cos(yaw-tangent)
