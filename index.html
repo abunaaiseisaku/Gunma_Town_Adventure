@@ -69,7 +69,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #speed{font-size:clamp(14px,4.4vh,23px)}
 </style>
 <div class=shade8 id=seats9 hidden><div id=car9><button id=cancel9>閉じる</button><small>SEAT　/　04</small><h2 id=vehicle9>座席選択</h2><div id=seatGrid><button id=seat1></button><button id=seat0></button><button id=seat2></button><button id=seat3></button></div><p id=seatNote></p></div></div>
-<div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><h2>タクシー配車</h2><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p>水色が現在地、数字が車両番号。到着したら助手席か後部座席を選択。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・F 攻撃・P スマホ・R シフト・W 加速・S 制動</p><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
+<div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><h2>車両サービス</h2><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p><strong>タクシー配車</strong><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p>水色が現在地、数字が車両番号。到着したら助手席か後部座席を選択。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・F 攻撃・P スマホ・R シフト・W 加速・S 制動</p><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
 <div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
 <canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=ui><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　09</small><h2>行き先を選択</h2><div id=places></div></aside></div>
@@ -196,7 +196,7 @@ function software(){
  if(m<.3){l+=(u-l)*(.3-m)/(v-m);m=.3}
  if(u/v>W/F&&l/m>W/F||u/v<-W/F&&l/m<-W/F)continue
  walls.push([(m+v)/2,u,v,l,m,t,o,near])}}
- for(let p of [...fleet,...moving])if(p.m.visible&&p!==ride){
+ for(let p of [...fleet,...moving])if(p.m.visible&&p!==ride&&p!==current){
  let [u,d]=view(p.X,p.Z);if(d< -2||Math.abs(u)>d*W/(2*F)+4)continue
  p.m.updateMatrixWorld()
  for(let o of (p.limbs?p.m.children.flatMap(o=>o.isGroup?o.children:[o]):p.m.children)){
@@ -1348,7 +1348,7 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域'][quality]+'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%3;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent='描画　'+['軽量','標準','広域'][quality]+' '+sizes[quality]+'m';R.setPixelRatio(Math.min(devicePixelRatio,[1,1.4,1.65][quality]));resize()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v15.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v16.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -1413,7 +1413,7 @@ for(let [cx,cz,a,w,h] of lots11){
 function nearCar(X=x,Z=z){
  if(taxiNear())return [taxi,hypot(taxi.X-x,taxi.Z-z)]
  let best=null,gap=Infinity
- for(let p of [...fleet,...traffic,...cabs])if(p!==current&&p.active!==false&&!p.boarding){
+ for(let p of [...fleet,...traffic,...cabs,...units14])if(p!==current&&p.active!==false&&!p.boarding){
  let d=hypot(p.X-X,p.Z-Z);if(d<gap){best=p;gap=d}}
  return [best,gap]
 }
@@ -1421,7 +1421,7 @@ function exitPoint(p,side){
  for(let u of [side,-side,side*1.45,-side*1.45,0])for(let w of [0,1,-1,2.8,-2.8]){
  if(!u&&Math.abs(w)<2.6)continue
  let X=p.X+u*cos(p.a)+w*sin(p.a),Z=p.Z+u*sin(p.a)-w*cos(p.a)
- if(!hit(X,Z,.36)&&![...fleet,...traffic,...cabs].some(q=>q!==p&&q.active!==false&&q!==current&&carContains(q,X,Z,.36)))return [X,Z]
+ if(!hit(X,Z,.36)&&![...fleet,...traffic,...cabs,...units14].some(q=>q!==p&&q.active!==false&&q!==current&&carContains(q,X,Z,.36)))return [X,Z]
  }
 }
 function leave(force=false){
@@ -1434,7 +1434,7 @@ function leave(force=false){
  let out=exitPoint(p,seat===1||seat===2?-1.72:1.72)
  if(!out&&!force){tell('降りられる場所がありません');p.stopNow=false;return}
  let wasDriving=drive
- if(drive){park(p);drive=false;current=null}
+ if(drive){park(p);drive=false;current=null;car=normal16;car.visible=false}
  p.seats[seat]=null;showSeats(p);seat=-1;ride=null;riding=false;p.stopNow=false
  if(p===taxi)taxi=null
  if(p.cab&&p.driver)roam(p)
@@ -1454,16 +1454,18 @@ function mode(){
  if(!p||d>(taxiNear()?5:4.3)){tell('車に近づこう');return}
  if(p===taxi&&!p.ready&&!riding){tell('お迎えの車が止まるまで待とう');return}
  chooser=p;seatOpen=true;clearControls();$('seats9').hidden=false
- $('vehicle9').textContent=p.cab&&p.driver?'T'+p.id+'　タクシー':p.driver?'走行車両':'駐車車両'
+ $('vehicle9').textContent=p.special||(p.cab&&p.driver?'T'+p.id+'　タクシー':p.driver?'走行車両':'駐車車両')
  $('seatNote').textContent=p.driver?'運転席を選ぶと、運転手を車外に引き出します。':'運転するには右前の席を選択'
  for(let i=0;i<4;i++){
  let b=$('seat'+i);b.textContent=labels[i]+'　'+(p.seats[i]==='npc'?'運転手':p.seats[i]==='me'?'あなた':'空席')
- b.disabled=p.seats[i]==='me'
+ b.disabled=p.seats[i]==='me'||p.condition===0
+ if(p.condition===0)$('seatNote').textContent=p.tow16?'レッカー手配済み':p.mine16?'故障中　スマホでレッカーを呼べます':'故障中'
  }
 }
 function takeSeat(i){
  if(!chooser||!seatOpen)return
  let p=chooser
+ if(p.condition===0){closeChoice();return}
  if(i===0&&p.driver){
  let out=exitPoint(p,1.9)
  if(!out){tell('ドアの横に空きがありません');closeChoice();return}
@@ -1486,6 +1488,9 @@ function finishSeat(p,i){
  closeChoice()
  if(p!==taxi&&taxi)removeTaxi()
  if(i===0){
+ if(units14.includes(p)){parkUnit16(p,true);crime16()}
+ p.mine16=true
+ car=p.special?p.m:normal16
  if(p.driver||p.parked){
  if(p.worker&&!p.worker.hidden10){let w=p.worker;w.parcel.visible=w.tape.visible=false;w.update=()=>placePerson(w,w.X,w.Z,p.a,0);w.angry=cityTime+13;w.strike=cityTime+1}
  p.parked=false;p.driver=false;p.active=true
@@ -1877,6 +1882,7 @@ function phone8(on){
 let wide9=true
 $('scope9').onclick=()=>{wide9=!wide9;paintPhone()}
 function paintPhone(){
+ phoneTow16()
  let c=$('live9').getContext('2d'),p=taxi||freeCabs()[0],W=600,H=256,k=wide9?W/3072:.99
  $('scope9').textContent=wide9?'周辺を見る':'全域を見る'
  $('status8').textContent=p?'T'+p.id+'　'+p.state+'　現在地から '+Math.round(hypot(p.X-x,p.Z-z))+' m':'空車なし'
@@ -2063,6 +2069,7 @@ function fall12(dt){
 }
 function respawn(){
  if(!dead||!ending12?.ready)return
+ clear16()
  let {spot,first:oldFirst}=ending12
  if(avatar13.flight)settle13(avatar13)
  for(let c of calls14)if(c.suspect===avatar13)c.suspect=null
@@ -2089,6 +2096,11 @@ function events14(X,Z,suspect,patient=null){
  c={X,Z,time:cityTime,suspect,patients:[],next:0,medDone:false,copDone:false,reported:false}
  calls14.push(c)
  }else if(!c.suspect)c.suspect=suspect
+ if(suspect===avatar13&&cityTime-lastCrime16>.48){
+ lastCrime16=cityTime
+ if(c.reported||chase16){crime16();c.charged16=true}
+ else c.pending16=(c.pending16||0)+1
+ }
  if(patient&&!patient.case14){patient.case14=c;c.patients.push(patient)}
  if(c.alerted&&cityTime-c.alerted<2)return
  c.alerted=cityTime
@@ -2147,9 +2159,9 @@ function dent14(p,nx,nz,speed,arm=0){
  hits.push({x:.9*u,z:-arm+.9*w,key,p:Math.min(1,speed/21)})
  if(hits.length>24)hits.shift()
  q.condition=Math.max(0,(q.condition??100)-Math.round(speed*1.8))
- if(!q.condition)q.repair=cityTime+25
+ if(!q.condition){q.speed=0;if(q===current)tell('走行不能　スマホでレッカーを呼べます',4)}
  skin14(q.m,damage)
- if(q===current)skin14(car,damage)
+ if(q===current&&q.m!==car)skin14(car,damage)
 }
 function skin14(m,d={}){
  if(!m.panels15&&!d.hits)return
@@ -2224,63 +2236,226 @@ function origin15(c,med){
  }}
  return entry||{x:u,z:w,name}
 }
+const base16=car.clone(),normal16=car,tows16=[]
+let chase16=null,lastCrime16=-Infinity
+function cops16(){return chase16?units14.filter(p=>p.call===chase16&&!p.med&&p.stage!=='away'):[]}
+function crime16(n=1){
+ if(dead)return
+ if(!chase16)chase16={X:x,Z:z,suspect:avatar13,level:0,lost:0,seen:false,next:0}
+ let c=chase16
+ c.level=Math.min(5,c.level+n);c.X=x;c.Z=z;c.lastX=x;c.lastZ=z;c.lost=0
+ c.limit=25+5*(c.level-1)
+ reinforce16()
+}
+function reinforce16(){
+ let c=chase16
+ if(!c||c.next>cityTime)return
+ let count=cops16().length
+ if(count>=c.level)return
+ let p=unit14(c,false)
+ p.rank16=count;p.nextPath=cityTime+.5
+ routeCab(p,c.lost?c.lastX:x,c.lost?c.lastZ:z,'追跡');c.next=cityTime+2.8
+}
+function clear16(){
+ if(!chase16)return
+ for(let p of cops16()){
+ p.stage='away';p.hold=0
+ for(let o of p.staff)o.m.visible=false
+ routeCab(p,...p.home,'帰署')
+ }
+ chase16.suspect=null;chase16=null
+ for(let c of calls14)if(c.suspect===avatar13){c.suspect=null;c.copDone=true}
+}
+function search16(dt){
+ if(!chase16)return
+ reinforce16()
+ let c=chase16,near=cops16().some(p=>{
+ let o=p.stage==='pursuit'?p.staff[0]:p
+ return o&&hypot(x-o.X,z-o.Z)<65
+ })
+ if(near){c.seen=true;c.lost=0;c.lastX=x;c.lastZ=z}
+ else if(c.seen||hypot(x-c.X,z-c.Z)>80){
+ if(!c.lost)for(let p of cops16())if(p.stage==='route')routeCab(p,c.lastX,c.lastZ,'捜索')
+ c.lost+=dt
+ }
+ else c.lost=0
+ if(c.lost>=c.limit){clear16();tell('捜索終了　警察を振り切った',4)}
+}
+function service16(p){
+ let {m,med}=p
+ p.special=med?'救急車':'パトカー';p.i=0;p.active=true;p.driver=true
+ paintCar(m,0)
+ p.driverParts=[box(m,.39,1.13,-.23,.38,.38,.27,med?0xabbecd:0x193151),box(m,.39,1.38,-.24,.27,.28,.26,0xdaaa86),box(m,.39,1.51,-.24,.3,.1,.3,med?0xffffff:0x152542)]
+ cabin(p)
+ if(med){
+ box(m,0,1.86,.77,1.73,.5,1.98,0xf5fafb)
+ for(let j of [-1,1]){
+ box(m,j*.89,1.25,1.1,.075,.64,.93,0xf5fafb)
+ box(m,j*.935,1.33,1.1,.025,.44,.13,0xd52324)
+ box(m,j*.935,1.33,1.1,.025,.13,.44,0xd52324)
+ box(m,j*.89,.8,0,.04,.13,3.9,0xe82c2c)
+ box(m,j*.51,2.16,1.58,.54,.12,.19,0xde181f)
+ }
+ }else{
+ box(m,0,.475,0,1.785,.42,3.96,0x10141b)
+ box(m,0,.77,-1.99,.77,.28,.04,0x151922)
+ box(m,0,.8,-2.02,.1,.1,.025,0xe0b54b).rotation.z=.785
+ for(let j of [-1,1]){
+ box(m,j*.897,.70,0,.03,.43,3.86,0x10141b)
+ let a=canvas(512,160);a.fillStyle='#10141b';a.fillRect(0,0,512,160);a.fillStyle='white';a.textAlign='center';a.font='bold 76px sans-serif';a.fillText('群馬県警察',256,80);a.font='bold 50px sans-serif';a.fillText('P O L I C E',256,143)
+ let b=mesh(new T.PlaneGeometry(1.23,.38),new T.MeshBasicMaterial({map:tex(a)}),m)
+ b.position.set(j*.917,.71,-.04);b.rotation.y=j*pi/2
+ }
+ p.nextPath=cityTime+2
+ }
+ box(m,0,1.67,-.48,1.22,.08,.28,0x29343d)
+ for(let j of [-1,1]){
+ p.light.push(box(m,.319*j,1.8,-.48,.613,.196,.31,0xff2423))
+ p.light.push(box(m,.22*j,.68,-2.024,.135,.07,.05,0xff2423))
+ }
+}
+function release16(p){
+ if(!p.special)return
+ for(let o of p.m.children.slice(base16.children.length)){
+ if(!o.geometry)continue
+ o.geometry.dispose();o.material.map?.dispose();o.material.dispose()
+ }
+ p.m.children[2].material.dispose()
+}
+function drop16(list,p){let i=list.indexOf(p);if(i>=0)list.splice(i,1)}
+function parkUnit16(p,replace){
+ if(!units14.includes(p))return
+ let c=p.call
+ if(p.victim&&!p.victim.removed){p.victim.carried=false;p.victim.m.position.y=height11(p.victim.X,p.victim.Z)+.23}
+ if(p.bed)remove14(p.bed)
+ for(let o of p.staff)remove14(o)
+ drop16(moving,p);drop16(units14,p)
+ p.staff=[];p.stage='parked';p.stopNow=false;p.merge13=null;p.speed=0;p.driver=false;p.seats[0]=null
+ p.driverParts.forEach(o=>o.visible=false);fleet.push(p);park(p)
+ if(p.med){
+ if(replace&&c.patients.some(o=>!o.removed))unit14(c,true)
+ else c.medDone=true
+ }else if(c!==chase16){
+ if(replace&&c.suspect)unit14(c,false)
+ else c.copDone=true
+ }
+ p.call=null
+}
+function towTarget16(){
+ if(current?.condition===0)return current
+ return fleet.filter(p=>p.mine16&&p.condition===0).sort((a,b)=>hypot(x-a.X,z-a.Z)-hypot(x-b.X,z-b.Z))[0]
+}
+function phoneTow16(){
+ let p=towTarget16(),b=$('tow16')
+ b.disabled=!p||!!p.tow16
+ b.textContent=!p?'レッカー ｜ 故障車なし':p.tow16?'レッカー ｜ '+p.tow16.state:'レッカーを呼ぶ'
+ $('towNote16').textContent=p?(p===current?'手配後は降車してください。':(p.special||'故障車')+' ・ '+(p.tow16?'回収後は車両を撤去します':'近くの自分の故障車を回収します')):'運転した車が故障したらここから手配できます。'
+}
+$('tow16').onclick=()=>{
+ let p=towTarget16()
+ if(!p||p.tow16)return
+ if(p===current)Object.assign(p,{X:x,Z:z,a:face})
+ requestTow16(p);phone8(false);tell('レッカーを手配しました　降車してお待ちください',4)
+}
+function requestTow16(q){
+ if(q.tow16)return
+ let start=nodeFor(q.X+(q.X>1700?-160:160),q.Z+(q.Z>0?-85:85)),m=new T.Group()
+ let p={m,X:start.x,Z:start.z,a:0,home:[start.x,start.z],q,speed:0,phase:'in'}
+ S.add(m);moving.push(p);tows16.push(p);q.tow16=p
+ box(m,0,.72,.33,2.07,.24,6.67,0x26323c)
+ box(m,0,1.13,-2.15,2,.85,1.65,0xe6871b)
+ box(m,0,1.83,-2.15,1.89,.65,1.55,0x29445a)
+ box(m,0,2.2,-2.15,2,.13,1.71,0xffa92c)
+ box(m,0,.88,1.23,2.11,.11,4.68,0x949ea2)
+ p.lamp=box(m,0,2.35,-2.14,1.21,.18,.33,0xffb91c)
+ for(let j of [-1,1]){
+ box(m,1.04*j,.93,1.22,.055,.2,4.75,0xf2aa21)
+ box(m,.66*j,1.12,-2.99,.41,.23,.07,0xfff1b0)
+ for(let z of [-2.08,1.73,2.62]){
+ let o=mesh(new T.CylinderGeometry(.46,.46,.27,14),new T.MeshStandardMaterial({color:0x161b1f}),m)
+ o.rotation.z=pi/2;o.position.set(.91*j,.46,z)
+ }}
+ routeCab(p,q.X,q.Z,'現場へ移動中')
+}
+function towStep16(p,dt){
+ let q=p.q
+ if(p.phase==='in'||p.phase==='out'){
+ let end=p.phase==='out'?p.len:Math.max(0,p.len-4)
+ p.speed=Math.min(13,p.speed+dt*5,Math.sqrt(10*Math.max(0,end-p.t))+.35)
+ p.t=Math.min(end,p.t+dt*p.speed)
+ let [u,w]=cabAt(p,p.t),[a,b]=cabAt(p,p.t+1.5),[i,j]=cabAt(p,p.t-1)
+ p.a=atan2(a-i,j-b);p.X=u-cos(p.a);p.Z=w-sin(p.a)
+ if(p.t>=end){
+ if(p.phase==='out'){
+ for(let o of [p,q]){S.remove(o.m);drop16(moving,o)}
+ p.m.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}})
+ release16(q);drop16(tows16,p);q.removed=true;q.tow16=null
+ if(q.mine16)tell('レッカー搬送が完了しました',3)
+ return
+ }
+ p.phase='wait';p.speed=0
+ }
+ }
+ p.m.visible=hypot(p.X-x,p.Z-z)<sizes[quality]
+ p.m.position.set(p.X,height11(p.X,p.Z)+.04,p.Z);p.m.rotation.y=-p.a
+ p.lamp.material.emissive.setHex(Math.floor(cityTime*5)%2?0xff9b00:0x553000)
+ if(p.phase==='wait'){
+ if(q===current||q===ride||q===chooser||q.flight){p.state='降車待ち';return}
+ if(hypot(q.X-p.goal[0],q.Z-p.goal[1])>hypot(q.X-nodeFor(q.X,q.Z).x,q.Z-nodeFor(q.X,q.Z).z)+12){routeCab(p,q.X,q.Z,'再配車中');p.phase='in';return}
+ p.phase='load';p.state='積み込み中';p.load=0;p.begin=q.m.position.clone();p.angle=q.a
+ drop16(fleet,q);moving.push(q)
+ }
+ if(p.phase==='load'||p.phase==='out'){
+ let t=p.phase==='out'?1:Math.min(1,p.load+=dt/4),k=t*t*(3-2*t)
+ let dest=new V(-1.26*sin(p.a),.956,1.26*cos(p.a)).add(p.m.position)
+ q.m.position.lerpVectors(p.begin,dest,k);q.m.position.y+=.46*sin(pi*t)
+ q.X=q.m.position.x;q.Z=q.m.position.z;q.a=p.angle+angle(p.a-p.angle)*k;q.m.rotation.set(0,-q.a,0);q.m.visible=p.m.visible
+ if(t>=1&&p.phase==='load'){p.phase='out';routeCab(p,...p.home,'搬送中')}
+ }
+}
+function breakdown16(){
+ for(let p of [...traffic,...cabs,...units14]){
+ if(p.condition!==0||p.flight||p===chooser||extraction?.p===p)continue
+ if(units14.includes(p))parkUnit16(p,true)
+ else {
+ if(p===taxi)taxi=null
+ for(let list of [traffic,cabs,moving])drop16(list,p)
+ p.speed=0;p.driver=false;p.driverParts.forEach(o=>o.visible=false);p.seats[0]=null;p.merge13=null;fleet.push(p);park(p)
+ let exit=exitPoint(p,1.8)
+ if(exit){
+ let w=p.worker||person()
+ w.hidden10=false;w.returning=true;w.panicUntil=cityTime+4;w.panicX=p.X;w.panicZ=p.Z
+ placePerson(w,...exit,p.a,0)
+ for(let c of calls14)if(c.suspect===p)c.suspect=w
+ }
+ }
+ }
+ for(let p of fleet)if(p!==current&&p.condition===0&&!p.mine16&&!p.flight&&!p.tow16)requestTow16(p)
+}
+
 function unit14(c,med){
  let start=origin15(c,med)
- let m=new T.Group();S.add(m)
+ let m=base16.clone();m.visible=false;S.add(m)
  let p={m,X:start.x,Z:start.z,a:0,med,call:c,stage:'route',speed:0,light:[],staff:[],since:cityTime,base:start.name,home:[start.x,start.z]}
  moving.push(p);units14.push(p)
- box(m,0,.77,0,1.9,1.05,4.48,0xf6fafb)
- box(m,0,1.51,-.17,1.76,.59,2.91,0x20364a)
- box(m,0,1.82,-.17,1.85,.11,3.07,0xf8faf9)
- if(med)box(m,0,1.65,.7,1.96,1.57,3.13,0xf3f6f5)
- for(let j of [-1,1]){
- box(m,j*.97,.85,0,.065,med?.18:.62,4.46,med?0xea3034:0x121f30)
- if(med){
- box(m,j*.99,1.69,.91,.06,.65,.21,0xe83633);box(m,j*.99,1.69,.91,.06,.21,.65,0xe83633)
- }
- for(let k of [-1,1]){
- let wheel=mesh(new T.CylinderGeometry(.37,.37,.235,12),new T.MeshStandardMaterial({color:0x16212b}),m)
- wheel.position.set(.9*j,.39,1.38*k);wheel.rotation.z=pi/2
- box(m,.65*j,.96,k*2.25,.44,.2,.055,k>0?0xd4292c:0xfffbd1)
- }
- p.light.push(box(m,j*.38,med?2.53:2,-.33,.72,.2,.35,0xff2820))
- }
+ service16(p)
  if(med){
  p.bed={m:new T.Group(),X:0,Z:0};S.add(p.bed.m);p.bed.m.visible=false;moving.push(p.bed)
  box(p.bed.m,0,.74,0,.68,.14,1.96,0xf7a338);box(p.bed.m,0,.84,0,.64,.1,1.93,0xf3f3ef)
  }
- for(let g of [p.m,p.bed?.m])if(g)g.traverse(o=>{if(o.geometry)o.geometry.userData.emergency14=true})
- if(!med){
- box(m,0,.47,0,1.97,.48,4.56,0x10141b)
- box(m,0,.87,-2.25,1.03,.34,.048,0x11171e)
- for(let i=0;i<4;i++)box(m,0,.77+i*.065,-2.284,.97,.012,.014,0x8895a0)
- box(m,0,.91,-2.3,.13,.13,.03,0xe4b446).rotation.z=.785
- box(m,0,1.91,-.33,1.37,.08,.31,0x212833)
- for(let j of [-1,1]){
- for(let k of [-1,1]){
- let hub=mesh(new T.CylinderGeometry(.22,.22,.04,14),new T.MeshStandardMaterial({color:0xb2bac1}),m)
- hub.rotation.z=pi/2;hub.position.set(j*1.015,.39,1.38*k)
- }
- for(let z of [-1.59,-.24,1.23])box(m,.89*j,1.51,z,.08,.59,.105,0xf3f5f8)
- box(m,.98*j,.83,0,.05,.47,4.48,0x10141b)
- box(m,j*.99,1.34,-1.28,.28,.14,.19,0x10141b)
- let label=canvas(512,160);label.fillStyle='#10141b';label.fillRect(0,0,512,160);label.textAlign='center';label.fillStyle='white';label.font='bold 78px sans-serif';label.fillText('群馬県警察',256,82);label.font='bold 51px sans-serif';label.fillText('P O L I C E',256,144)
- let badge=mesh(new T.PlaneGeometry(1.45,.45),new T.MeshBasicMaterial({map:tex(label)}),m)
- badge.position.set(1.01*j,.829,-.04);badge.rotation.y=j*pi/2
- p.light.push(box(m,j*.39,.9,-2.302,.15,.09,.03,0xff3023))
- }
- p.nextPath=cityTime+2
- }
+ if(p.bed)p.bed.m.traverse(o=>{if(o.geometry)o.geometry.userData.emergency14=true})
  routeCab(p,c.X,c.Z,'出動')
  return p
 }
 function remove14(o){
+ release16(o)
  o.m.traverse(q=>{if(q.geometry&&q.geometry.userData.emergency14){q.geometry.dispose();q.material.map?.dispose();q.material.dispose()}})
 
  S.remove(o.m);o.m.visible=false
  for(let list of [moving,crew14,units14]){let i=list.indexOf(o);if(i>=0)list.splice(i,1)}
 }
 function finish14(p){
+ if(p===ride||p===chooser){parkUnit16(p,false);return}
  for(let a of p.staff)remove14(a)
  if(p.bed)remove14(p.bed)
  remove14(p)
@@ -2288,7 +2463,7 @@ function finish14(p){
  else p.call.copDone=true
 }
 function travel14(p,dt){
- let target=p.stage==='away'?p.len:Math.max(0,p.len-(p.med?7:4))
+ let target=p.stage==='away'?p.len:Math.max(0,p.len-(p.med?7:4+4.7*(p.rank16||0)))
  p.speed=Math.min(p.speed+6*dt,18,Math.sqrt(12*Math.max(0,target-p.t))+.45)
  p.t=Math.min(target,p.t+p.speed*dt)
  let [u,w]=cabAt(p,p.t),[a,b]=cabAt(p,p.t+2),[i,j]=cabAt(p,p.t-1)
@@ -2388,6 +2563,7 @@ function ambulance14(p,dt){
 }
 function arrest14(){
  if(dead)return
+ clear16()
  if(riding)leave(true)
  if(avatar13.flight)settle13(avatar13)
  if(drive)leave(true)
@@ -2410,6 +2586,10 @@ function end14(dt){
 }
 function police14(p,dt){
  let c=p.call,q=c.suspect
+ if(c===chase16&&c.lost){
+ let o=p.staff[0]
+ foot14(o,c.lastX,c.lastZ,3,dt);show14(o,o.X,o.Z,o.a||0,true);p.hold=0;return
+ }
  if(q===avatar13)q=player13()
  if(!q||q.removed||q.down||q.caught14||q!==avatar13&&car13(q)&&!q.driver){
  if(cityTime-p.since>5)finish14(p);return
@@ -2438,14 +2618,14 @@ function police14(p,dt){
 function stepUnit14(p,dt){
  let c=p.call
  if(resume13(p,dt))return
-
+ if(p===chooser||extraction?.p===p||p===ride&&p.stopNow){p.speed=0;return}
  if(p.stage==='route'||p.stage==='away'){
  if(!p.med&&c.suspect&&c.suspect!==avatar13&&car13(c.suspect)&&gap14(c.suspect,p)<18){
  let carTarget=c.suspect
  carTarget.stunned=cityTime+3;carTarget.speed=0
  if(!p.pullingOver){p.pullingOver=true;routeCab(p,carTarget.X,carTarget.Z,'停車要請')}
  }
- if(p.stage==='route'&&!p.med&&c.suspect&&!c.suspect.removed&&p.nextPath&&cityTime>p.nextPath){
+ if(p.stage==='route'&&!p.med&&!c.lost&&c.suspect&&!c.suspect.removed&&p.nextPath&&cityTime>p.nextPath){
  let q=c.suspect===avatar13?player13():c.suspect
  if(hypot(q.X-p.goal[0],q.Z-p.goal[1])>12)routeCab(p,q.X,q.Z,'追跡')
  p.nextPath=cityTime+1.5
@@ -2459,11 +2639,14 @@ function stepUnit14(p,dt){
  }
  }else if(p.med)ambulance14(p,dt)
  else police14(p,dt)
- if(p.stage==='away')for(let o of p.staff)o.m.visible=false
  if(!units14.includes(p))return
+ if(p.stage==='away')for(let o of p.staff)o.m.visible=false
+ p.driver=p.stage==='route'||p.stage==='away'
+ p.seats[0]=p.driver?'npc':null
+ p.driverParts.forEach(o=>o.visible=p.driver)
  p.m.visible=hypot(x-p.X,z-p.Z)<sizes[quality]
  p.m.position.set(p.X,height11(p.X,p.Z)+.05,p.Z);p.m.rotation.y=-p.a
- p.light.forEach((o,i)=>{let lit=(Math.floor(cityTime*4)+i)%2;o.material.color.setHex(lit?0xff291c:0x8d1214);o.material.emissive.setHex(lit?0xc42b1c:0x120000)})
+ p.light.forEach((o,i)=>{let lit=(Math.floor(cityTime*4)+(i>>1))%2;o.material.color.setHex(lit?0xff291c:0x8d1214);o.material.emissive.setHex(lit?0xc42b1c:0x120000)})
 }
 function exitDriver14(p){
  let point=exitPoint(p,1.74)||exitPoint(p,-2.14)
@@ -2481,10 +2664,13 @@ function exitDriver14(p){
  injure(patient,p.injury14,culprit)
 }
 function response14(dt){
+ for(let p of [...tows16])towStep16(p,dt)
+ search16(dt)
  for(let p of [...traffic,...cabs])if(p.driver&&p.injury14>=70&&!p.flight&&p!==chooser){
  p.merge13=null;exitDriver14(p)
  }
 
+ breakdown16()
  split14(dt)
  for(let c of calls14){
  if(c.reported)continue
@@ -2496,7 +2682,11 @@ function response14(dt){
  }
  if(c.caller&&cityTime>=c.ready){
  c.caller.call14=null;c.caller.returning=true;c.reported=true
- unit14(c,false);unit14(c,true)
+ if(c.suspect===avatar13){
+ if(!c.charged16)crime16(c.pending16||1)
+ c.copDone=true
+ }else if(!c.copDone)unit14(c,false)
+ unit14(c,true)
  tell('通報受理　前橋警察署方面からパトカー・高崎日高病院方面から救急車',4)
  }
  }
@@ -2507,11 +2697,14 @@ function response14(dt){
  }
  if(cityTime>=update14){
  update14=cityTime+.22
- let hud=$('response14'),q=units14.find(p=>!p.med&&p.call.suspect===avatar13),med=units14.find(p=>p.med),pol=units14.find(p=>!p.med)
+ let hud=$('response14'),q=chase16,med=units14.find(p=>p.med),pol=units14.find(p=>!p.med&&p.stage!=='away')
  let line=[]
- if(q)line.push((q.stage==='route'?'パトカー追跡中　':'警察官が追跡中　')+Math.round(gap14(q.stage==='pursuit'?q.staff[0]:q,{X:x,Z:z}))+' m')
- else if(pol)line.push(pol.call.suspect?'警察がNPCを追跡中':'警察が現場へ出動')
- if(med)line.push(({route:'救急車 あと '+Math.ceil(med.len-med.t)+' m',reach:'救急隊が接近中',assist:'救護中',return:'担架で移動中',load:'収容中',away:med.call.patients.length?'救急搬送中':'救急車が帰署中'})[med.stage])
+ if(q)line.push('手配 '+ '★'.repeat(q.level)+'　'+(q.lost>0?'捜索終了まで '+Math.ceil(q.limit-q.lost)+'秒':'追跡中'))
+ else if(pol)line.push(pol.call.suspect?'警察がNPCを追跡中':'パトカー出動中')
+ if(med)line.push(({route:'救急車出動中',reach:'救急隊が接近中',assist:'救護中',return:'担架で移動中',load:'収容中',away:med.call.patients.length?'救急搬送中':'救急車が帰署中'})[med.stage])
+ let tow=tows16.find(p=>p.q.mine16)
+ if(tow)line.push('レッカー '+tow.state)
+ else if(current?.condition===0)line.push('走行不能　スマホでレッカー手配')
  if(calls14.some(c=>!c.reported&&c.caller))line.push('目撃者が通報中')
  hud.hidden=!line.length;hud.textContent=line.join('　/　');hud.classList.toggle('wanted',!!q)
  }
@@ -2837,7 +3030,7 @@ function motor(dt,a,f,brake){
  steer+=(ask-steer)*(1-Math.exp(-dt*(a?6:9)))
  let dir=reverse?-1:1,limit=reverse?6.5:27
  let drag=.26+.005*speed*speed+(grip<1?1:0)
- if(current.condition===0){throttle=0;slow=1;tell('故障　修理まで '+Math.ceil(current.repair-cityTime)+' 秒',.3)}
+ if(current.condition===0){v=0;steer=0;return}
  let acc=throttle*(reverse?3:5.6)*Math.max(0,1-(speed/limit)**3)*grip-9.81*slope*dir
  let next=Math.max(0,speed+(acc-drag-slow*10.5*grip)*dt)
  v=dir*Math.min(limit,next)
@@ -3083,7 +3276,6 @@ function tick(now){
  if(dead)return fall12(0);if(phoneOpen||seatOpen||extraction){v=0}
  let a=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),f=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),len=Math.max(1,hypot(a,f)),boost=sprint||keys.ShiftLeft
  a/=len;f/=len
- for(let p of fleet)if(p.condition===0&&cityTime>=p.repair){p.condition=100;p.dents14={};skin14(p.m);if(p===current)skin14(car)}
  if(avatar13.flight){sync13(avatar13)}else if(riding){
  x=ride.X;z=ride.Z;v=ride.speed||0;face=ride.a
  if(!looking&&v>.2)yaw+=angle(face-yaw)*Math.min(1,dt*4)
@@ -3150,6 +3342,7 @@ function tick(now){
  }
  timer-=dt;if(timer<=0&&counter%6===0)$('msg').textContent=riding?(ride===taxi?ride.state==='停車'?'到着　降車できます':destinations8[ride.dest][0]+'　残り '+Math.ceil(ride.len-ride.t)+' m':ride.parked?'駐車中　'+ride.task+'　残り約 '+Math.max(0,Math.ceil(ride.duration+.75-ride.elapsed))+' 秒':ride.jobs&&ride.goal?ride.task+'　あと '+Math.ceil(Math.abs(ride.goal-ride.s))+' m':'同乗中　席移動・降車ができます'):taxi?(taxi.ready?'タクシー到着　':'配車中　')+Math.ceil(hypot(taxi.X-x,taxi.Z-z))+' m':(x< -542||x>2378||Math.abs(z)>542)?'探索エリアの端です':seen.size===spots.length?'全スポット発見！':'探索　'+seen.size+' / '+spots.length
  let frame=[Math.floor(cityTime*(R.isWebGLRenderer?30:16)),x,z,yaw,pitch,drive,first,face,innerWidth,innerHeight,quality,step,v].join('/')
+ for(let p of fleet)if(p.special&&p.m.visible)p.light.forEach((o,i)=>o.material.emissive.setHex((Math.floor(cityTime*4)+(i>>1))%2?0xff241e:0x180000))
  if(frame!==previous){visibleArea();dashboard10();R.render(S,C);previous=frame}
 
 }
