@@ -33,7 +33,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #veil8{z-index:9;background:linear-gradient(#050c150f,#08131bc9);backdrop-filter:none}
 #veil8>div{animation:reveal12 .58s ease-out both;background:#0a1522d9;border-radius:20px;padding:18px 30px;max-width:90vw;border:1px solid #ffffff25}
 #veil8 h2{margin:6px 0;font-size:clamp(21px,7vh,34px);letter-spacing:3px}#veil8 small{color:#ffa89e;letter-spacing:5px}#body8{font-size:12px;color:#c9d9e8}#restart8{font-size:14px}
-@keyframes reveal12{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style><div id=fade12 hidden></div>
+@keyframes reveal12{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}#response14{position:fixed;top:50px;left:50%;transform:translateX(-50%);width:max-content;max-width:39vw;pointer-events:none;z-index:3;text-align:center;font-size:clamp(10px,2.6vh,14px);border:1px solid #9be4ff80;color:#dbf5ff;background:#0f2947ea;border-radius:12px;padding:6px 12px}#response14.wanted{background:#701f28ed;border-color:#ffb09c;color:white}</style><div id=fade12 hidden></div>
 <style>
 #phoneKey{position:absolute;top:7px;left:calc(50% + 47px);font-size:12px;background:#075e55;padding:8px 12px}
 #vitals{margin-top:6px;display:flex;align-items:center;gap:7px;font:700 11px system-ui}
@@ -71,7 +71,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 <div class=shade8 id=seats9 hidden><div id=car9><button id=cancel9>閉じる</button><small>SEAT　/　04</small><h2 id=vehicle9>座席選択</h2><div id=seatGrid><button id=seat1></button><button id=seat0></button><button id=seat2></button><button id=seat3></button></div><p id=seatNote></p></div></div>
 <div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><h2>タクシー配車</h2><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p>水色が現在地、数字が車両番号。到着したら助手席か後部座席を選択。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・F 攻撃・P スマホ・R シフト・W 加速・S 制動</p><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
 <div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
-<canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=ui><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
+<canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=ui><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　09</small><h2>行き先を選択</h2><div id=places></div></aside></div>
 <div id=rotate><b>↻</b>スマホを横向きにしてください<p>画面の回転ロックを解除して遊んでね</p></div>
 <script>/*The MIT License
@@ -1333,10 +1333,9 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域'][quality]+'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%3;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent='描画　'+['軽量','標準','広域'][quality]+' '+sizes[quality]+'m';R.setPixelRatio(Math.min(devicePixelRatio,[1,1.4,1.65][quality]));resize()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v12.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v14.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
-let playerPhysVX=0,playerPhysVZ=0,playerPhysSpin=0;
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
 function park(p){
  p.road=nearest(p.X,p.Z)
@@ -1411,6 +1410,7 @@ function exitPoint(p,side){
  }
 }
 function leave(force=false){
+ if(!force&&(avatar13.flight||ride?.flight))return
  if(!drive&&!riding)return
  let p=drive?current:ride
  if(riding&&p.speed>.35&&!force){p.stopNow=true;tell('停車します　停止後にもう一度降車');return}
@@ -1432,9 +1432,10 @@ function closeChoice(){
  $('seats9').hidden=true;seatOpen=false;chooser=null;clearControls()
 }
 function mode(){
- if(dead||phoneOpen||!panel.hidden||extraction)return
+ if(dead||phoneOpen||!panel.hidden||extraction||avatar13.flight||ride?.flight)return
  if(drive)return leave()
  let [p,d]=riding?[ride,0]:nearCar()
+ if(p?.flight||p?.merge13){tell("車が止まるまで待とう");return}
  if(!p||d>(taxiNear()?5:4.3)){tell('車に近づこう');return}
  if(p===taxi&&!p.ready&&!riding){tell('お迎えの車が止まるまで待とう');return}
  chooser=p;seatOpen=true;clearControls();$('seats9').hidden=false
@@ -1456,6 +1457,7 @@ function takeSeat(i){
  actor.X=p.X;actor.Z=p.Z;actor.pull={start:cityTime,X,Z,src:p}
  p.driverParts.forEach(o=>o.visible=false)
  p.speed=0;p.stopNow=true
+ for(let c of calls14)if(c.suspect===p)c.suspect=actor
  extraction={p,actor};$('seats9').hidden=true;seatOpen=false
  first=false;$('cam').textContent='一人称';yaw=atan2(p.X-x,z-p.Z);pitch=.28
  tell('運転手を引き出しています',1)
@@ -1476,8 +1478,8 @@ function finishSeat(p,i){
  fleet.push(p);p.stopNow=false;p.speed=0
  if(taxi===p)taxi=null
  }
- reverse=false;steer=0;current=p;drive=true;playerPhysVX=p.physVX||0;playerPhysVZ=p.physVZ||0;playerPhysSpin=p.physSpin||0;p.physVX=p.physVZ=p.physSpin=0;impulseBodies.delete(p)
- paintCar(car,p.i);playerTrim.forEach(o=>o.visible=!!p.cab)
+ reverse=false;steer=0;current=p;drive=true
+ paintCar(car,p.i);skin14(car,p.dents14);playerTrim.forEach(o=>o.visible=!!p.cab)
  tell('運転席　左でハンドル・右でアクセル',3)
  }else{
  ride=p;riding=true
@@ -1492,7 +1494,7 @@ function finishSeat(p,i){
 $('cancel9').onclick=closeChoice
 for(let i=0;i<4;i++)$('seat'+i).onclick=()=>takeSeat(i)
 pointer('mode',()=>{if(drive)gas=true},()=>gas=false);$('mode').onclick=()=>{if(!drive)mode()}
-$('cam').onclick=()=>{first=!first;$('cam').textContent=first?'三人称':'一人称';pitch=first&&(drive||riding)?.105:first?.045:.11}
+$('cam').onclick=()=>{if(avatar13.flight||dead)return;first=!first;$('cam').textContent=first?'三人称':'一人称';pitch=first&&(drive||riding)?.105:first?.045:.11}
 onkeydown=e=>{
  if(dead){if(!e.repeat&&e.code==='Enter')respawn();return}
  if(extraction)return
@@ -1566,6 +1568,7 @@ function draw(all=false){
  function dot(p,r,color){c.fillStyle=color;c.beginPath();c.arc(p[1]*k,p[2]*k,r,0,7);c.fill()}
  if(all)spots.forEach(p=>dot(p,7,'white'))
  dot(target,all?9:8,'#ffb827')
+ if(!all)for(let p of units14)if(hypot(p.X-x,p.Z-z)<170)dot(['',p.X,p.Z],7,p.med?'#ff7979':'#62bbff')
  if(taxi&&!all&&!riding){dot(['',taxi.X,taxi.Z],13,'#ffe26b');c.fillStyle='#122d38';c.font='bold 18px sans-serif';c.textAlign='center';c.fillText(taxi.id,taxi.X*k,taxi.Z*k+6);dot(['',...taxi.goal],7,'#ffc539')}
  if(all){c.font='bold 26px sans-serif';c.fillStyle='#ffffff';c.strokeStyle='#142839';c.lineWidth=8;c.textAlign='center'
  for(let [p,l,dy] of [[spots[0],'群馬高専',-48],[west,'新前橋駅 西口',-32],[station,'新前橋駅 東口',50]]){c.strokeText(l,p[1]*k,p[2]*k+dy);c.fillText(l,p[1]*k,p[2]*k+dy)}}
@@ -1589,8 +1592,7 @@ function person(){
  m.scale.setScalar(.89+.035*(i%5));m.visible=false;S.add(m);walkers.push(p);moving.push(p);return p
 }
 function placePerson(p,X,Z,a,gait,talk=false){
- if(p.isCorpse)return;
- X+=(p.physDX||0);Z+=(p.physDZ||0);p.X=X;p.Z=Z;let m=p.m;m.visible=hypot(X-x,Z-z)<sizes[quality]*.78
+ p.X=X;p.Z=Z;let m=p.m;m.visible=hypot(X-x,Z-z)<sizes[quality]*.78
  if(!m.visible)return
  m.position.set(X,.07+(X>1460&&X<1810&&Z>-90&&Z<310?height11(X,Z):0)+Math.abs(gait)*.044,Z);m.rotation.y=-a
  let [l,r,u,w]=p.limbs;l.rotation.x=gait*.47;u.rotation.x=-gait*.47;r.rotation.x=-gait*.39;w.rotation.x=gait*.39
@@ -1662,8 +1664,6 @@ function newDriver(s,dir,i){
 }
 for(let i=0;i<20;i++)newDriver(50+i*132,1,i)
 for(let i=0;i<18;i++)newDriver(98+i*145,-1,i+3)
-// NPC longitudinal dynamics: finite acceleration, reaction distance and braking.
-// Distances are metres, speeds m/s. No position clamping to an obstacle.
 function npcBrakeStep(p,dt,freeDistance,limit,accel=2.3,decel=6.8){
  const v=Math.max(0,p.speed||0);
  const distance=Math.max(0,freeDistance);
@@ -1681,6 +1681,7 @@ function simulate(dt){
  cityTime+=dt;daylight10(dt);updateLights()
  let [self,off]=nearest(x,z)
  for(let p of traffic){
+ if(resume13(p,dt))continue
  let {s,dir}=p,outer=!p.jobs&&p.i%2===1
  if(!p.active){
  let spawn=dir===1?17:2652
@@ -1700,7 +1701,12 @@ function simulate(dt){
  let delta=line-3.1-s
  if(delta<-.01||delta>35||p.passed.has(line))continue
  gap=Math.min(gap,delta)
- if(delta<.35&&p.speed<.35){p.wait+=dt;if(p.wait>=1.6){p.passed.add(line);p.wait=0}}
+ if(delta<.12){p.wait+=dt;if(p.wait>=1.6){p.passed.add(line);p.wait=0}}
+ }
+ if(p.m.visible)for(let q of [...walkers,...units14]){
+ if(!q.m.visible||q.removed||q.carried||q.flight)continue
+ let u=q.X-p.X,w=q.Z-p.Z,l=u*sin(p.a)-w*cos(p.a)
+ if(l>0&&l<16&&Math.abs(u*cos(p.a)+w*sin(p.a))<(q.limbs?1.14:1.8))gap=Math.min(gap,l-(q.limbs?3.1:5))
  }
  if(!riding&&off<16&&(self-s)*dir>0&&(self-s)*dir<45){
  let [X,Z]=trafficPoint(self,dir,outer)
@@ -1714,8 +1720,8 @@ function simulate(dt){
  let bend=Math.abs(angle(bearing(s+dir*14)-bearing(s)))
  let limit=s<1090?7.4:s>2570?6:10.6
  gap=Math.max(0,gap)
- let distance=npcBrakeStep(p,dt,gap,bend>.45?4.2:limit)
- p.s+=dir*distance
+ let speed=Math.min(bend>.45?4.2:limit,Math.sqrt(6*gap),gap*2)
+ let dist14=npcBrakeStep(p,dt,gap,limit);p.speed=Math.min(speed,p.speed);p.s+=dir*Math.min(gap,dist14,p.speed*dt)
  if(p.s>2654||p.s<15){
  if(p===ride||p===chooser){p.s=Math.max(15,Math.min(2654,p.s));p.stopNow=true;p.speed=0}
  else{p.goal=null;p.depart=null;p.active=false;p.m.visible=false;continue}}
@@ -1726,15 +1732,15 @@ function simulate(dt){
  X-=cos(a)*offset*u*u*(3-2*u);Z-=sin(a)*offset*u*u*(3-2*u)
  a+=(Math.abs(p.depart-p.s)<13?1:-1)*Math.atan(offset*6*u*(1-u)/13)
  }
- if(p.goal&&!p.parked&&Math.abs(p.goal-p.s)<.4&&p.speed<.4&&p!==chooser&&!p.stopNow){p.s=p.goal;p.speed=0;startJob(p)}
- X+=(p.physDX||0);Z+=(p.physDZ||0);p.X=X;p.Z=Z;p.a=a
+ if(p.goal&&!p.parked&&Math.abs(p.goal-p.s)<.045&&p!==chooser&&!p.stopNow){p.s=p.goal;p.speed=0;startJob(p)}
+ p.X=X;p.Z=Z;p.a=a
  p.m.visible=hypot(X-x,Z-z)<sizes[quality];if(p===starter)for(let o of p.driverParts)o.visible=p.driver&&!p.boarding&&extraction?.p!==p
  if(p.m.visible){
  p.m.position.set(X,lift(p.s)+.075,Z);p.m.rotation.order='YXZ';p.m.rotation.y=-a;p.m.rotation.x=grade(p.s)*dir
- for(let o of p.lights)o.material.color.setHex(p.braking?0xff2112:0x9d231b)
+ for(let o of p.lights)o.material.color.setHex(speed<limit*.7?0xff2112:0x9d231b)
  }
  }
- for(let p of walkers)updatePerson(p,dt);updateTaxi(dt)
+ for(let p of walkers)updatePerson(p,dt);updateTaxi(dt);nearby13();if(!dead){physics13(dt);response14(dt)}
 }
 // At the gate, a pedestrian approaches the stopped vehicle before it joins the lane.
 let starter=traffic[0],driver7=person()
@@ -1840,9 +1846,9 @@ for(let [i,[X,Z,k]] of [[...onRoad(64),10],[31,-76,11],[...onRoad(614),1],[...on
  p.driverParts=[box(m,.38,1.15,-.28,.45,.4,.32,0x304564),box(m,.38,1.4,-.28,.29,.29,.28,0xd6a17c),box(m,.38,1.51,-.28,.31,.1,.31,0x21232a)]
  cabin(p);moving.push(p);cabs.push(p);roam(p)
 }
-function freeCabs(){return cabs.filter(c=>c.driver&&c!==ride&&c!==chooser&&c.state==='巡回').sort((a,b)=>hypot(a.X-x,a.Z-z)-hypot(b.X-x,b.Z-z))}
+function freeCabs(){return cabs.filter(c=>!c.flight&&!c.merge13&&c.driver&&c!==ride&&c!==chooser&&c.state==='巡回').sort((a,b)=>hypot(a.X-x,a.Z-z)-hypot(b.X-x,b.Z-z))}
 function phone8(on){
- if(dead||extraction||seatOpen)return
+ if(dead||extraction||seatOpen||avatar13.flight)return
  phoneOpen=on;$('phone8').hidden=!on;clearControls()
  if(!on)return
  $('destination8').innerHTML=destinations8.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')
@@ -1889,6 +1895,7 @@ function requestTaxi(dest){
 function taxiNear(){return taxi&&taxi.ready&&!riding&&hypot(x-taxi.X,z-taxi.Z)<5}
 function updateTaxi(dt){
  for(let p of cabs){
+ if(resume13(p,dt)||p.stunned>cityTime)continue
  if(!p.driver)continue
  let [s,d]=nearest(p.X,p.Z)
  if(p!==chooser&&p.state!=='到着'&&p.state!=='停車'&&!p.stopNow){
@@ -1901,13 +1908,18 @@ function updateTaxi(dt){
  let delta=line-3.1-s
  if(delta<-.05||delta>25||p.stops.has(line))continue
  gap=Math.min(gap,Math.max(0,delta))
- if(delta<.35&&p.speed<.35){p.wait+=dt;if(p.wait>1.5){p.stops.add(line);p.wait=0}}
+ if(delta<.25){p.wait+=dt;if(p.wait>1.5){p.stops.add(line);p.wait=0}}
  }}
  let lead=Infinity
- for(let q of [...traffic,...fleet,...cabs]){
+ for(let q of [...traffic,...fleet,...cabs,...units14]){
  if(q===p||q===current||q.active===false||!q.m.visible&&hypot(q.X-p.X,q.Z-p.Z)>28)continue
  let dx=q.X-p.X,dz=q.Z-p.Z,L=dx*sin(a)-dz*cos(a)
  if(L>0&&L<24&&Math.abs(dx*cos(a)+dz*sin(a))<1.65&&(!q.driver||cos(q.a-a)>.1))lead=Math.min(lead,L-5.1)
+ }
+ if(p.m.visible)for(let q of walkers){
+ if(!q.m.visible||q.removed||q.carried)continue
+ let u=q.X-p.X,w=q.Z-p.Z,l=u*sin(a)-w*cos(a)
+ if(l>0&&l<14&&Math.abs(u*cos(a)+w*sin(a))<1.13)lead=Math.min(lead,l-3.2)
  }
  if(!riding&&p.state!=='迎車'){
  let u=x-p.X,w=z-p.Z,l=u*sin(a)-w*cos(a)
@@ -1918,8 +1930,8 @@ function updateTaxi(dt){
  let limit=p.X<133?5.4:d<5&&s>1090?12:8
  let [F,G]=cabAt(p,p.t+9)
  if(Math.abs(angle(atan2(F-A,B-G)-a))>.5)limit=4.5
- let travel=npcBrakeStep(p,dt,gap,limit,2.65,7.2)
- p.t+=travel
+ p.speed=Math.min(p.speed+2.65*dt,limit,Math.sqrt(gap*6),gap*2)
+ p.t+=Math.min(gap,p.speed*dt)
  let [X,Z]=cabAt(p,p.t)
  let laneOff=(d<6&&s>1090?1.52:1.06)*Math.min(1,p.t/9,(p.len-p.t)/10)
  let [ss,dd]=nearest(X,Z),aa=bearing(ss,1),align=cos(a-aa),side=signed11(ss,X,Z)-center11(ss)
@@ -1930,7 +1942,7 @@ function updateTaxi(dt){
  if(hit(X-laneOff*cos(a),Z-laneOff*sin(a),.95))laneOff=0
  p.X=X-laneOff*cos(a);p.Z=Z-laneOff*sin(a)
  p.a+=angle(a-p.a)*Math.min(1,dt*6)
- if(p.len-p.t<.4&&p.speed<.4){
+ if(p.len-p.t<.06){
  p.speed=0
  if(p.state==='迎車'){p.state='到着';p.ready=true;tell('T'+p.id+' 到着　車のそばで座席を選択',4)}
  else if(p===ride){p.state='停車';tell('目的地に到着　降車できます',6)}
@@ -1990,7 +2002,7 @@ function harm(amount){
  if(hp>0)return
  dead=true;closeChoice();phone8(false);clearControls();v=0;removeTaxi();rival=null
  let spot=recovery12(x,z)
- ending12={time:0,spot,first,yaw,ready:false}
+ ending12={time:0,spot,first:avatar13.flight?avatar13.restore:first,yaw,ready:false}
  $('veil8').hidden=true;$('restart8').disabled=true
  $('dash10').hidden=true;$('ui').style.visibility='hidden';$('hp8').textContent='0';$('health').style.width='0%'
  $('fade12').hidden=false;$('fade12').style.opacity='0'
@@ -2002,6 +2014,8 @@ function harm(amount){
 function fall12(dt){
  let e=ending12
  if(!e||e.ready)return
+ if(e.arrest)return end14(dt)
+ if(e.time<2.85)physics13(dt)
  let t=e.time+=dt,fall=blend11(t,.1,1.24),out=blend11(t,0,2.85),base=height11(x,z)
  $('flash8').style.opacity=String(Math.max(0,1-t*1.8))
  $('game').style.filter='grayscale('+out+') brightness('+(1-out*.34)+')'
@@ -2014,21 +2028,29 @@ function fall12(dt){
  human.position.y+=fall*.17
  for(let i=0;i<2;i++){legs[i].rotation.x=sin(pi*fall)*.45;arms[i].rotation.x=fall*.28;arms[i].rotation.z=(i?1:-1)*fall*.59}
  }
+ if(avatar13.flight)pose13(avatar13)
  yaw=e.yaw+out*.46
  let radius=(drive?6.2:3.4)+out*1.55
  for(let j=.45;j<radius;j+=.23)if(hit(x-sin(yaw)*j,z+cos(yaw)*j,.2,true)){radius=Math.max(.32,j-.24);break}
- let h=base+(drive?1.08:1.08-fall*.74),rise=(drive?2.25:1.22)+out*3
+ let h=base+(avatar13.flight?.h||0)*.7+(drive?1.08:1.08-fall*.74),rise=(drive?2.25:1.22)+out*3
  if(x>245&&x<320&&Math.abs(z+58)<10)rise=Math.min(3.25,rise)
  C.position.set(x-sin(yaw)*radius,h+rise,z+cos(yaw)*radius)
  C.lookAt(x,h,z);C.rotateZ(.04*sin(t*10)*Math.exp(-2*t));cameraPitch=Math.atan2(rise,radius)
  dome.position.copy(C.position);visibleArea();R.render(S,C)
  if(t>=2.85){
+ if(avatar13.flight){
+ e.spot=recovery12(x,z)
+ $('body8').textContent=e.spot.name+'まで約'+e.spot.d+' m　・　探索記録はそのまま'
+ $('restart8').textContent=e.spot.name+'で復活'
+ }
  e.ready=true;$('veil8').hidden=false;$('restart8').disabled=false
  }
 }
 function respawn(){
  if(!dead||!ending12?.ready)return
  let {spot,first:oldFirst}=ending12
+ if(avatar13.flight)settle13(avatar13)
+ for(let c of calls14)if(c.suspect===avatar13)c.suspect=null
  if(drive)leave(true)
  hp=100;flash=shock=0;immune=cityTime+4;dead=false;ending12=null
  first=oldFirst;human.rotation.set(0,0,0);arms.forEach(o=>o.rotation.set(0,0,0));legs.forEach(o=>o.rotation.set(0,0,0))
@@ -2040,23 +2062,388 @@ function respawn(){
  tell(spot.name+'で復活しました　HP 100')
 }
 $('restart8').onclick=respawn
-// Nearby witnesses react to accidents and fights, without overriding collision physics.
-const incidentMemory=[];
-function reportIncident(X,Z,radius=24,intensity=1){
- if(!Number.isFinite(X)||!Number.isFinite(Z))return;
- incidentMemory.push({X,Z,radius,until:cityTime+10,intensity});
- if(incidentMemory.length>12)incidentMemory.shift();
- for(const w of walkers){
-  if(w.isCorpse||w.deadUntil||w.pull)continue;
-  const d=Math.hypot(w.X-X,w.Z-Z);
-  if(d>radius)continue;
-  // People closest to the event react first; distant witnesses may hesitate.
-  w.panicUntil=Math.max(w.panicUntil||0,cityTime+5+intensity*2+Math.random()*3);
-  w.panicX=X;w.panicZ=Z;
-  w.panicDelay=cityTime+Math.random()*(d>radius*.65?1.2:.5);
-  w.angry=0;w.returning=false;
+// Incident records keep their participants, dispatch and patients together.
+const calls14=[],units14=[],crew14=[],cases14=new Set()
+let update14=0
+const gap14=(p,q)=>hypot(p.X-q.X,p.Z-q.Z)
+function visible14(p){return p.m.visible&&!p.flight&&!p.down&&!p.removed&&!p.pull&&!p.hidden10}
+function events14(X,Z,suspect,patient=null){
+ if(!Number.isFinite(X+Z))return
+ let c=calls14.find(c=>cityTime-c.time<16&&hypot(c.X-X,c.Z-Z)<26&&(!c.suspect||!suspect||c.suspect===suspect)&&!c.closed&&!c.medDone)
+ if(!c){
+ c={X,Z,time:cityTime,suspect,patients:[],next:0,medDone:false,copDone:false,reported:false}
+ calls14.push(c)
+ }else if(!c.suspect)c.suspect=suspect
+ if(patient&&!patient.case14){patient.case14=c;c.patients.push(patient)}
+ if(c.alerted&&cityTime-c.alerted<2)return
+ c.alerted=cityTime
+ let witnesses=walkers.filter(w=>visible14(w)&&w!==suspect&&w!==patient&&gap14(w,c)<39&&!w.call14)
+ witnesses.sort((a,b)=>gap14(a,c)-gap14(b,c))
+ if(!c.reported&&!c.caller)c.caller=witnesses.find(w=>gap14(w,c)>4)||witnesses[0]
+ if(c.caller&&!c.reported){c.caller.call14=c;c.ready=cityTime+1.65}
+ for(let p of witnesses){
+ if(p===c.caller)continue
+ p.panicUntil=cityTime+6+p.i%4;p.panicDelay=cityTime+.08*(p.i%6)
+ p.panicX=X;p.panicZ=Z;p.angry=0;p.returning=true
  }
 }
+function caseStep14(p,dt){
+ if(p.removed){p.m.visible=false;return true}
+ if(p.down){
+ if(!p.carried){
+ p.m.visible=gap14(p,{X:x,Z:z})<sizes[quality]
+ p.fall14=Math.min(1,(p.fall14||0)+dt*2.8)
+ p.m.rotation.set(-1.53*p.fall14,-(p.a||0),.08*p.fall14,'YXZ')
+ p.m.position.set(p.X,height11(p.X,p.Z)+.07+p.fall14*.2,p.Z)
+ }
+ return true
+ }
+ if(p.call14){
+ placePerson(p,p.X,p.Z,atan2(p.call14.X-p.X,p.Z-p.call14.Z),0)
+ p.limbs[3].rotation.x=2.55
+ if(!p.phone14)p.phone14=box(p.m,.23,1.55,-.09,.055,.22,.13,0x102538)
+ p.phone14.visible=true;return true
+ }
+ if(p.phone14)p.phone14.visible=false
+ if(fleeIncident(p,dt))return true
+ if(p.panicUntil){p.returning=true;p.panicUntil=0;p.m.rotation.x=0}
+ return false
+}
+function split14(dt){
+ let people=walkers.filter(p=>visible14(p)&&hypot(p.X-x,p.Z-z)<62)
+ for(let i=0;i<people.length;i++)for(let j=0;j<i;j++){
+ let a=people[i],b=people[j],d=gap14(a,b)
+ if(d>.65)continue
+ let nx=d?(a.X-b.X)/d:1,nz=d?(a.Z-b.Z)/d:0
+ for(let p of [a,b]){
+ let t=(p===a?1:-1)*(.66-d)*.51,u=p.X+t*nx,w=p.Z+t*nz
+ if(!hit(u,w,.27)){p.m.position.x=p.X=u;p.m.position.z=p.Z=w}
+ }
+ }
+}
+function dent14(p,nx,nz,speed){
+ if(!p||!car13(p)||speed<1.8)return
+ let a=p.a||0,u=nx*cos(a)+nz*sin(a),w=-nx*sin(a)+nz*cos(a)
+ let q=p===avatar13?current:p
+ if(!q)return
+ let key=Math.abs(u)>Math.abs(w)?(u>0?'right':'left'):(w>0?'rear':'front')
+ let damage=q.dents14??={};damage[key]=Math.min(1,(damage[key]||0)+speed/25)
+ q.condition=Math.max(0,(q.condition??100)-Math.round(speed*1.8))
+ if(!q.condition)q.repair=cityTime+25
+ skin14(q.m,damage)
+ if(q===current)skin14(car,damage)
+}
+function skin14(m,d={}){
+ let b=m.children[0]
+ if(!b.original14){
+ b.geometry=b.geometry.clone();b.original14=b.geometry.attributes.position.array.slice()
+ m.cuts14=[]
+ for(let i of [-1,1]){
+ let mark=box(m,i*.89,.67,0,.04,.165,1.48,0x414448);mark.rotation.x=.1*i
+ m.cuts14.push([mark,i>0?'right':'left'])
+ for(let j of [-1,1]){
+ let lip=box(m,j*.38,.65,i*1.93,.79,.32,.15,0x343b42)
+ lip.rotation.z=j*.19;lip.rotation.y=.15*j
+ m.cuts14.push([lip,i>0?'rear':'front'])
+ }
+ }
+ }
+ let attr=b.geometry.attributes.position
+ for(let i=0;i<attr.count;i++){
+ let [u,y,w]=b.original14.subarray(i*3,i*3+3),f=d[w<0?'front':'rear']||0,l=d[u<0?'left':'right']||0
+ attr.setXYZ(i,u*(1-l*.27),y+f*(u>0?.16:-.1),w*(1-f*(u>0?.23:.12)))
+ }
+ attr.needsUpdate=true;b.geometry.computeVertexNormals()
+ for(let [o,k] of m.cuts14){o.visible=!!d[k];o.scale.y=.5+(d[k]||0);o.position.y=.58+.12*(d[k]||0)}
+}
+function culprit14(a,b,nx,nz,ax,az,bx,bz){
+ let A=car13(a)&&(a===avatar13||a.driver),B=car13(b)&&(b===avatar13||b.driver)
+ if(!A&&!B)return null
+ return A&&(!B||ax*nx+az*nz>=-bx*nx-bz*nz)?a:b
+}
+function uniform14(med){
+ let p=person();walkers.pop()
+ p.service=true
+ for(let o of p.m.children)if(o.material&&o.position.y>.85&&o.position.y<1.35)tint(o,med?0xdceff6:0x1a3454)
+ box(p.m,0,1.83,-.03,.46,.15,.48,med?0xe6f7ff:0x142544)
+ box(p.m,0,1.26,-.186,.42,.08,.08,med?0xff553b:0xfcd44d)
+ crew14.push(p);return p
+}
+function unit14(c,med){
+ let dest=nodeFor(c.X,c.Z),sx=med?-1:1
+ let start=nodeFor(dest.x+sx*78,dest.z+(med?63:-74))
+ if(hypot(start.x-dest.x,start.z-dest.z)<40)start=nodeFor(dest.x-sx*124,dest.z+80)
+ let m=new T.Group();S.add(m)
+ let p={m,X:start.x,Z:start.z,a:0,med,call:c,stage:'route',speed:0,light:[],staff:[],since:cityTime,home:[start.x,start.z]}
+ moving.push(p);units14.push(p)
+ box(m,0,.77,0,1.9,1.05,4.48,0xf6fafb)
+ box(m,0,1.51,-.17,1.76,.59,2.91,0x20364a)
+ box(m,0,1.82,-.17,1.85,.11,3.07,0xf8faf9)
+ if(med)box(m,0,1.65,.7,1.96,1.57,3.13,0xf3f6f5)
+ for(let j of [-1,1]){
+ box(m,j*.97,.85,0,.065,med?.18:.62,4.46,med?0xea3034:0x121f30)
+ if(med){
+ box(m,j*.99,1.69,.91,.06,.65,.21,0xe83633);box(m,j*.99,1.69,.91,.06,.21,.65,0xe83633)
+ }
+ for(let k of [-1,1]){
+ let wheel=mesh(new T.CylinderGeometry(.37,.37,.235,12),new T.MeshStandardMaterial({color:0x16212b}),m)
+ wheel.position.set(.9*j,.39,1.38*k);wheel.rotation.z=pi/2
+ box(m,.65*j,.96,k*2.25,.44,.2,.055,k>0?0xd4292c:0xfffbd1)
+ }
+ p.light.push(box(m,j*.38,med?2.53:2,-.33,.72,.2,.35,0xff2820))
+ }
+ if(med){
+ p.bed={m:new T.Group(),X:0,Z:0};S.add(p.bed.m);p.bed.m.visible=false;moving.push(p.bed)
+ box(p.bed.m,0,.74,0,.68,.14,1.96,0xf7a338);box(p.bed.m,0,.84,0,.64,.1,1.93,0xf3f3ef)
+ }
+ for(let g of [p.m,p.bed?.m])if(g)g.traverse(o=>{if(o.geometry)o.geometry.userData.emergency14=true})
+ routeCab(p,c.X,c.Z,'出動')
+ return p
+}
+function remove14(o){
+ o.m.traverse(q=>{if(q.geometry&&q.geometry.userData.emergency14){q.geometry.dispose();q.material.dispose()}})
+
+ S.remove(o.m);o.m.visible=false
+ for(let list of [moving,crew14,units14]){let i=list.indexOf(o);if(i>=0)list.splice(i,1)}
+}
+function finish14(p){
+ for(let a of p.staff)remove14(a)
+ if(p.bed)remove14(p.bed)
+ remove14(p)
+ if(p.med)p.call.medDone=true
+ else p.call.copDone=true
+}
+function travel14(p,dt){
+ let target=p.stage==='away'?p.len:Math.max(0,p.len-(p.med?7:4))
+ p.speed=Math.min(p.speed+6*dt,18,Math.sqrt(12*Math.max(0,target-p.t))+.45)
+ p.t=Math.min(target,p.t+p.speed*dt)
+ let [u,w]=cabAt(p,p.t),[a,b]=cabAt(p,p.t+2),[i,j]=cabAt(p,p.t-1)
+ p.a=atan2(a-i,j-b)
+ let lane=p.med?1.06:.94
+ p.X=u-lane*cos(p.a);p.Z=w-lane*sin(p.a)
+ if(p.t>=target-.01){p.speed=0;return true}
+ return false
+}
+// A short-lived grid path lets responders walk around buildings and barriers.
+function detour14(o,X,Z){
+ const step=.85,dist=hypot(X-o.X,Z-o.Z),gx=(X-o.X)/step,gz=(Z-o.Z)/step
+ let open=[{i:0,j:0,d:0,cost:0}],seen=new Set([0]),best=open[0],mind=dist
+ for(let it=0;it<2200&&open.length;it++){
+ let idx=0;for(let j=1;j<open.length;j++)if(open[j].cost<open[idx].cost)idx=j
+ let cur=open[idx];open[idx]=open[open.length-1];open.pop()
+ let d=hypot(gx-cur.i,gz-cur.j)*step
+ if(d<mind){mind=d;best=cur}
+ if(d<.78)break
+ for(let [u,w] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]]){
+ let i=cur.i+u,j=cur.j+w,k=i*4096+j
+ if(seen.has(k))continue
+ let px=o.X+i*step,pz=o.Z+j*step
+ if(hit(px,pz,.32)||hit(px-u*step*.5,pz-w*step*.5,.26))continue
+ seen.add(k)
+ let next=cur.d+(u*w?1.414:1)
+ open.push({i,j,d:next,cost:next+1.12*hypot(gx-i,gz-j),prev:cur})
+ }
+ }
+ let result=[]
+ for(let a=best;a.prev;a=a.prev)result.push([o.X+a.i*step,o.Z+a.j*step])
+ return result
+}
+function foot14(o,X,Z,speed,dt){
+ let d=hypot(X-o.X,Z-o.Z)
+ if(d<.35)return true
+ if(o.plan14&&hypot(X-o.goal14[0],Z-o.goal14[1])>2.2)o.plan14=null
+ if(!o.plan14?.length&&cityTime>=(o.next14||0)){
+ let test=Math.min(d,1.2)/d
+ if(hit(o.X+(X-o.X)*test,o.Z+(Z-o.Z)*test,.32)){
+ o.plan14=detour14(o,X,Z);o.goal14=[X,Z];o.next14=cityTime+1
+ }
+ }
+ let [gx,gz]=o.plan14?.at(-1)||[X,Z],remain=hypot(gx-o.X,gz-o.Z)
+ let a=atan2(gx-o.X,o.Z-gz),step=Math.min(remain,speed*dt)
+ let u=o.X+step*sin(a),w=o.Z-step*cos(a)
+ if(!hit(u,w,.22)){o.X=u;o.Z=w;o.a=a;if(remain<step+.05)o.plan14?.pop()}
+ else if(cityTime>=(o.next14||0)){o.plan14=detour14(o,X,Z);o.goal14=[X,Z];o.next14=cityTime+1}
+ return false
+}
+function show14(o,X,Z,a,walk){
+ placePerson(o,X,Z,a,walk?sin(cityTime*11):0)
+ o.m.position.y=height11(X,Z)+.07
+}
+function ambulance14(p,dt){
+ let c=p.call,victim=p.victim
+ if(!victim){
+ victim=p.victim=c.patients.find(w=>!w.removed&&!w.carried&&!w.flight)
+ if(!victim){
+ if(cityTime-p.since<3||c.patients.some(w=>!w.removed))return
+ p.stage='away'
+ let end=nodeFor(p.X<1150?-480:2350,p.Z>0?475:-480)
+ routeCab(p,end.x,end.z,'搬送');return
+ }
+ p.stage='reach'
+ }
+ let b=p.bed
+ if(p.stage==='reach'||p.stage==='return'){
+ let back=p.stage==='return',X=back?p.X+2.65*sin(-p.a):victim.X,Z=back?p.Z+2.65*cos(p.a):victim.Z
+ if(back&&hit(X,Z,.32)){X=p.X;Z=p.Z}
+ if(foot14(b,X,Z,back?1.95:3.4,dt)||hypot(X-b.X,Z-b.Z)<.76){
+ p.stage=back?'load':'assist';p.since=cityTime
+ }
+ }
+ let lift=0
+ if(p.stage==='assist'){
+ lift=blend11(cityTime-p.since,.6,1.8)
+ if(cityTime-p.since>1.8){victim.carried=true;p.stage='return';lift=1}
+ }
+ if(victim.carried)lift=1
+ let a=b.a||0
+ b.m.visible=hypot(x-b.X,z-b.Z)<sizes[quality];b.m.position.set(b.X,height11(b.X,b.Z)-.62*(1-lift),b.Z);b.m.rotation.y=-a
+ for(let [i,o] of p.staff.entries()){
+ let q=i?1.16:-1.16
+ show14(o,b.X+q*sin(a),b.Z-q*cos(a),a,p.stage==='reach'||p.stage==='return')
+ o.limbs[1].rotation.x=o.limbs[3].rotation.x=.94
+ }
+ if(lift>0){
+ victim.m.visible=b.m.visible
+ victim.m.position.set(b.X-.78*sin(a),height11(b.X,b.Z)+.24+.89*lift,b.Z+.78*cos(a))
+ victim.m.rotation.set(-pi/2,-a,0,'YXZ')
+ victim.X=b.X;victim.Z=b.Z
+ }
+ if(p.stage==='load'&&cityTime-p.since>.85){
+ victim.removed=true;victim.m.visible=false;victim.carried=false;b.m.visible=false;p.victim=null
+ p.stage='reach';tell(victim.hp?'救急隊が負傷者を収容しました':'救急隊が搬送のため収容しました',2)
+ }
+}
+function arrest14(){
+ if(dead)return
+ if(riding)leave(true)
+ if(avatar13.flight)settle13(avatar13)
+ if(drive)leave(true)
+ menu(false);closeChoice();phone8(false);clearControls();removeTaxi()
+ let spot=recovery12(x,z)
+ dead=true;ending12={arrest:true,time:0,first,yaw,spot,ready:false}
+ $('dash10').hidden=true;$('ui').style.visibility='hidden';$('fade12').hidden=false
+ $('flag8').textContent='GAME OVER';$('title8').textContent='逮捕されました'
+ $('body8').textContent='探索記録を引き継いで再開できます'
+ $('restart8').textContent=spot.name+'で再開';$('restart8').disabled=true
+ $('response14').hidden=true
+ for(let c of calls14)if(c.suspect===avatar13)c.suspect=null
+}
+function end14(dt){
+ let e=ending12;if(e.ready)return
+ let t=e.time+=dt
+ $('game').style.filter='grayscale('+blend11(t,.2,1.9)+')'
+ $('fade12').style.opacity=String(blend11(t,0,2.1))
+ if(t>=2.1){e.ready=true;$('veil8').hidden=false;$('restart8').disabled=false}
+}
+function police14(p,dt){
+ let c=p.call,q=c.suspect
+ if(q===avatar13)q=player13()
+ if(!q||q.removed||q.down||q.caught14||q!==avatar13&&car13(q)&&!q.driver){
+ if(cityTime-p.since>5)finish14(p);return
+ }
+ let officer=p.staff[0],d=gap14(q,p)
+ if(d>17&&gap14(officer,q)>15&&hypot(p.goal[0]-q.X,p.goal[1]-q.Z)>10&&Math.abs(q===avatar13&&riding?v:q.speed||0)>3){
+ officer.m.visible=false;p.stage='route';routeCab(p,q.X,q.Z,'追跡');p.nextPath=cityTime+1.5;return
+ }
+ if(q!==avatar13&&car13(q)&&gap14(officer,q)<20){q.stunned=cityTime+1.8;q.speed=0}
+ foot14(officer,q.X,q.Z,5.9,dt);show14(officer,officer.X,officer.Z,officer.a||0,true)
+ let range=car13(q)||q===avatar13&&riding?2.75:1.35
+ if(gap14(officer,q)<range&&!hit((officer.X+q.X)/2,(officer.Z+q.Z)/2,.12)&&!q.flight&&Math.abs(q===avatar13&&riding?v:q.speed||0)<3.2)p.hold+=dt
+ else p.hold=0
+ if(p.hold>.8){
+ if(q===avatar13){arrest14();finish14(p);return}
+ q.caught14=true
+ if(car13(q)){
+ q.stopNow=true;q.speed=0;q.driver=false;q.seats[0]=null;q.driverParts.forEach(o=>o.visible=false)
+ if(taxi===q)taxi=null
+ for(let list of [traffic,cabs,moving]){let i=list.indexOf(q);if(i>=0)list.splice(i,1)}
+ if(!fleet.includes(q))fleet.push(q);park(q)
+ }else{q.removed=true;q.m.visible=false}
+ tell('警察がNPCを確保しました',3);c.suspect=null;finish14(p)
+ }
+}
+function stepUnit14(p,dt){
+ let c=p.call
+ if(resume13(p,dt))return
+ if(p.stage==='away'&&p.t>145&&hypot(p.X-x,p.Z-z)>sizes[quality]+5){finish14(p);return}
+ if(p.stage==='route'||p.stage==='away'){
+ if(!p.med&&c.suspect&&c.suspect!==avatar13&&car13(c.suspect)&&gap14(c.suspect,p)<18){
+ let carTarget=c.suspect
+ carTarget.stunned=cityTime+3;carTarget.speed=0
+ if(!p.pullingOver){p.pullingOver=true;routeCab(p,carTarget.X,carTarget.Z,'停車要請')}
+ }
+ if(!p.med&&c.suspect&&p.nextPath&&cityTime>p.nextPath){
+ let q=c.suspect===avatar13?player13():c.suspect
+ if(hypot(q.X-p.goal[0],q.Z-p.goal[1])>12)routeCab(p,q.X,q.Z,'追跡')
+ p.nextPath=cityTime+1.5
+ }
+ if(travel14(p,dt)){
+ if(p.stage==='away'){finish14(p);return}
+ p.stage=p.med?'reach':'pursuit';p.since=cityTime;p.hold=0
+ if(!p.staff.length)for(let i=0;i<(p.med?2:1);i++)p.staff.push(uniform14(p.med))
+ for(let o of p.staff){o.X=p.X;o.Z=p.Z}
+ if(p.med)Object.assign(p.bed,{X:p.X,Z:p.Z,a:p.a})
+ }
+ }else if(p.med)ambulance14(p,dt)
+ else police14(p,dt)
+ if(p.stage==='away')for(let o of p.staff)o.m.visible=false
+ if(!units14.includes(p))return
+ p.m.visible=hypot(x-p.X,z-p.Z)<sizes[quality]
+ p.m.position.set(p.X,height11(p.X,p.Z)+.05,p.Z);p.m.rotation.y=-p.a
+ p.light.forEach((o,i)=>{let lit=(Math.floor(cityTime*4)+i)%2;o.material.color.setHex(lit?0xff291c:0x8d1214);o.material.emissive.setHex(lit?0xc42b1c:0x120000)})
+}
+function exitDriver14(p){
+ let point=exitPoint(p,1.74)||exitPoint(p,-2.14)
+ if(!point)return
+ let patient=person()
+ patient.update=()=>{}
+ placePerson(patient,point[0],point[1],p.a,0)
+ p.driver=false;p.speed=0;p.stopNow=true;p.seats[0]=null;p.driverParts.forEach(o=>o.visible=false)
+ if(p===taxi)taxi=null
+ for(let list of [traffic,cabs,moving]){let i=list.indexOf(p);if(i>=0)list.splice(i,1)}
+ if(!fleet.includes(p))fleet.push(p)
+ park(p)
+ let culprit=p.blame14===p?patient:p.blame14
+ for(let c of calls14)if(c.suspect===p)c.suspect=patient
+ injure(patient,p.injury14,culprit)
+}
+function response14(dt){
+ for(let p of [...traffic,...cabs])if(p.driver&&p.injury14>=70&&!p.flight&&p!==chooser){
+ p.merge13=null;exitDriver14(p)
+ }
+
+ split14(dt)
+ for(let c of calls14){
+ if(c.reported)continue
+ if(c.caller&&(c.caller.down||c.caller.removed||c.caller.flight)){c.caller.call14=null;c.caller=null}
+ if(!c.caller&&cityTime>=c.next){
+ c.next=cityTime+1
+ c.caller=walkers.find(p=>visible14(p)&&!p.call14&&p!==c.suspect&&gap14(p,c)<38)||[...traffic,...cabs].find(p=>p.active&&p.driver&&p!==c.suspect&&gap14(p,c)<48)
+ if(c.caller){c.ready=cityTime+1.6;if(c.caller.limbs)c.caller.call14=c}
+ }
+ if(c.caller&&cityTime>=c.ready){
+ c.caller.call14=null;c.caller.returning=true;c.reported=true
+ unit14(c,false);unit14(c,true)
+ tell('通報を受理　警察と救急車が出動',3)
+ }
+ }
+ for(let p of [...units14]){stepUnit14(p,dt);if(dead)return}
+ for(let i=calls14.length-1;i>=0;i--){
+ let c=calls14[i]
+ if(c.medDone&&c.copDone||!c.reported&&!c.patients.length&&cityTime-c.time>32)calls14.splice(i,1)
+ }
+ if(cityTime>=update14){
+ update14=cityTime+.22
+ let hud=$('response14'),q=units14.find(p=>!p.med&&p.call.suspect===avatar13),med=units14.find(p=>p.med),pol=units14.find(p=>!p.med)
+ let line=[]
+ if(q)line.push('警察が追跡中　'+Math.round(gap14(q.stage==='pursuit'?q.staff[0]:q,{X:x,Z:z}))+' m')
+ else if(pol)line.push(pol.call.suspect?'警察がNPCを追跡中':'警察が現場へ出動')
+ if(med)line.push(({route:'救急車が出動',reach:'救急隊が接近中',assist:'救護中',return:'担架で移動中',load:'収容中',away:med.call.patients.length?'救急搬送中':'救急車が帰署中'})[med.stage])
+ if(calls14.some(c=>!c.reported&&c.caller))line.push('目撃者が通報中')
+ hud.hidden=!line.length;hud.textContent=line.join('　/　');hud.classList.toggle('wanted',!!q)
+ }
+}
+
 function fleeIncident(p,dt){
  if(!(p.panicUntil>cityTime)||p.isCorpse||p.deadUntil||p.pull)return false;
  if((p.physVX||0)**2+(p.physVZ||0)**2>.09)return true;
@@ -2079,19 +2466,23 @@ function fleeIncident(p,dt){
  else placePerson(p,p.X,p.Z,a,0);
  return true;
 }
-function injure(p,amount){
- if(p.deadUntil)return
- reportIncident(p.X,p.Z,22,1)
- p.hp=Math.max(0,(p.hp??100)-amount);p.angry=cityTime+14;p.hurt=cityTime+.25
- p.strike=Math.max(p.strike||0,cityTime+.56);rival=p
- if(!p.hp){p.deadUntil=Infinity;p.isCorpse=true;p.angry=0;p.pull=null;rival=null;p.m.visible=true;p.corpseTilt=Math.random()<.5?1:-1;tell('NPCが死亡しました')}
+function injure(p,amount,blame=avatar13){
+ if(p.removed||p.hp===0||p.carried)return
+ p.hp=Math.max(0,(p.hp??100)-amount)
+ p.angry=blame===avatar13?cityTime+14:0;p.strike=cityTime+.7;p.hurt=cityTime+.25
+ if(p.hp<=30){
+ p.down=true;p.deadUntil=Infinity;p.angry=0;p.isCorpse=p.hp===0;p.returning=false;rival=null
+ if(p.phone14)p.phone14.visible=false
+ tell(p.hp?'NPCが倒れました':'NPCが死亡しました',2)
+ }else if(blame===avatar13)rival=p
+ events14(p.X,p.Z,blame,p.down?p:null)
 }
 function punch(){
- if(dead||riding||drive||phoneOpen||extraction||seatOpen||!panel.hidden||cityTime<nextPunch)return
+ if(dead||avatar13.flight||riding||drive||phoneOpen||extraction||seatOpen||!panel.hidden||cityTime<nextPunch)return
  nextPunch=cityTime+.49;swing=cityTime+.34
  let best=2.35,enemy
  for(let p of walkers){
- if(!p.m.visible||p.deadUntil)continue
+ if(!p.m.visible||p.isCorpse||p.carried||p.flight)continue
  let d=hypot(x-p.X,z-p.Z),angleTo=atan2(p.X-x,z-p.Z)
  if(d<best&&Math.abs(angle(angleTo-yaw))<1.4&&!hit((p.X+x)/2,(p.Z+z)/2,.12)){best=d;enemy=p}
  }
@@ -2100,18 +2491,11 @@ function punch(){
  else tell('正面の相手に近づいて攻撃',1)
 }
 function updatePerson(p,dt){
- if(p.isCorpse){
-  p.m.visible=hypot(p.X-x,p.Z-z)<sizes[quality]*.85;
-  p.m.rotation.x=Math.min(Math.PI/2,(p.m.rotation.x||0)+dt*4);
-  p.m.rotation.z=p.corpseTilt*.12;
-  for(const limb of p.limbs)limb.rotation.x*=Math.exp(-dt*3);
-  return;
+ if(p.flight||caseStep14(p,dt))return
+ if(p.deadUntil){
+ if(cityTime<p.deadUntil){p.m.visible=false;return}
+ p.deadUntil=0;p.hp=100;p.m.rotation.x=0
  }
- if(Math.hypot(p.physVX||0,p.physVZ||0)>.22){
-  p.m.visible=true;
-  return;
- }
- if(fleeIncident(p,dt))return;
  if(p.pull){
  let {start,X,Z,src}=p.pull,t=Math.min(1,(cityTime-start)/1.15),q=t*t*(3-2*t)
  placePerson(p,src.X+(X-src.X)*q,src.Z+(Z-src.Z)*q,src.a-pi/2,sin(t*10))
@@ -2119,6 +2503,7 @@ function updatePerson(p,dt){
  if(t>=1){p.pull=null;p.angry=cityTime+18;p.strike=cityTime+1;extraction=null;finishSeat(src,0)}
  return
  }
+ if(p.removed||p.down)return
  if(p.angry>cityTime&&(drive||riding||hypot(p.X-x,p.Z-z)>=13)){
  let a=atan2(x-p.X,p.Z-z);placePerson(p,p.X,p.Z,a,0)
  p.m.rotation.x=0;return
@@ -2129,7 +2514,7 @@ function updatePerson(p,dt){
  let h=Math.max(0,Math.min(d-1.2,dt*2.45)),X=p.X+h*sin(a),Z=p.Z-h*cos(a)
  if(hit(X,Z,.27)||occupied(X,Z,.32)){X=p.X;Z=p.Z}
  placePerson(p,X,Z,a,h?sin(cityTime*9):0)
- if(d<1.85&&cityTime>=p.strike&&!hit((X+x)/2,(Z+z)/2,.13)){p.strike=cityTime+1.08;p.punch=cityTime+.35;harm(18)}
+ if(!avatar13.flight&&d<1.85&&cityTime>=p.strike&&!hit((X+x)/2,(Z+z)/2,.13)){p.strike=cityTime+1.08;p.punch=cityTime+.35;events14(x,z,p);harm(18)}
  if(p.punch>cityTime)p.limbs[3].rotation.x=1.45
  p.m.rotation.x=p.hurt>cityTime?-.25:0
  return
@@ -2159,127 +2544,216 @@ function gear(){
  reverse=!reverse;v=0;setupControls()
 }
 $('off').onclick=()=>leave();$('extra').onclick=gear
-// Lightweight impulse physics for pedestrians and vehicles.
-const impulseBodies=new Set();
-function addImpulse(body,ix,iz,spin=0){
- if(!body||!body.m)return;
- body.physVX=(body.physVX||0)+ix;
- body.physVZ=(body.physVZ||0)+iz;
- body.physSpin=(body.physSpin||0)+spin;
- body.physUntil=cityTime+2.5;
- impulseBodies.add(body);
+// Impulses use metres, seconds and kilograms. AI yields control to the body until it settles.
+const avatar13={},bodies13=new Set()
+function player13(){
+ Object.assign(avatar13,{X:x,Z:z,a:face,m:drive?car:human,isCar:drive,speed:drive?v:0})
+ return avatar13
 }
-function collisionImpulse(body,speed){
- if(!body||!body.m||speed<.6)return;
- let bx=body.X??body.m.position.x,bz=body.Z??body.m.position.z;
- let dx=bx-x,dz=bz-z,d=Math.hypot(dx,dz)||1;
- let forwardX=Math.sin(face),forwardZ=-Math.cos(face);
- let nx=dx/d,nz=dz/d;
- let direction=Math.sign(nx*forwardX+nz*forwardZ)||1;
- // Approximate momentum transfer with finite contact time and strong ground friction.
- let strength=Math.min(6.5,Math.max(0,(speed-.6)*.27));
- let pedestrian=!!body.limbs;
- addImpulse(body,(nx*.55+forwardX*.45*direction)*strength*(pedestrian?1:.72),
- (nz*.55+forwardZ*.45*direction)*strength*(pedestrian?1:.72),
- (Math.random()-.5)*strength*(pedestrian?.045:.025));
- if(pedestrian){body.physFall=Math.min(.85,.18+speed*.018);body.physAir=0;}
- else {body.speed=Math.max(0,(body.speed||0)*.25);body.stunned=cityTime+1.8;}
- shock=Math.max(shock,Math.min(.5,speed*.022));
+function car13(p){return p===avatar13?p.isCar:!p.limbs}
+function mass13(p){return car13(p)?(p.cab?1530:1320):73}
+function velocity13(p){
+ if(p.flight)return [p.flight.vx,p.flight.vz]
+ let a=p.a||0,k=p.speed||0
+ return [sin(a)*k,-cos(a)*k]
 }
-function stepImpulses(dt){
- for(const body of impulseBodies){
-  if(!body.m||(!body.m.visible&&!body.isCorpse)){impulseBodies.delete(body);continue;}
-  let vx=body.physVX||0,vz=body.physVZ||0,spin=body.physSpin||0;
-  if(Math.hypot(vx,vz)<.12&&Math.abs(spin)<.04){
-   body.physVX=body.physVZ=body.physSpin=0;
-   if(body.limbs){body.m.rotation.z*=Math.exp(-dt*5);body.m.rotation.x*=Math.exp(-dt*5);}
-   impulseBodies.delete(body);continue;
-  }
-  let X=(body.X??body.m.position.x)+vx*dt,Z=(body.Z??body.m.position.z)+vz*dt;
-  if(!hit(X,Z,body.limbs?.24:.85)){
-   if(body.limbs){body.physDX=(body.physDX||0)+vx*dt;body.physDZ=(body.physDZ||0)+vz*dt;}
-   body.X=X;body.Z=Z;body.m.position.x=X;body.m.position.z=Z;
-  }else {vx*=-.27;vz*=-.27;}
-  body.physVX=vx*Math.exp(-dt*(body.limbs?5.5:2.8));
-  body.physVZ=vz*Math.exp(-dt*(body.limbs?5.5:2.8));
-  body.physSpin=spin*Math.exp(-dt*3);
-  body.m.rotation.y+=spin*dt;
-  if(body.limbs){
-   body.m.rotation.z=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*.75;
-   body.m.rotation.x=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*.25;
-   body.physFall=Math.max(0,(body.physFall||0)-dt*.7);
-   body.physAir=Math.max(0,(body.physAir||0)-dt);
-   // No accumulated vertical displacement: contact remains on the ground.
-   body.m.position.y=body.physBaseY??(body.physBaseY=body.m.position.y);
-  }else body.m.rotation.z=Math.max(-.12,Math.min(.12,spin*.045));
+function launch13(p,vx,vz,force,spin=0){
+ let auto=car13(p),m=p.m,prev=p.flight
+ if(p.merge13)p.merge13=null
+ let limit=auto?14:8.6,factor=Math.min(1,limit/(hypot(vx,vz)||1))
+ let up=auto?Math.min(3.55,Math.max(0,(force-6)*.235)):Math.min(4.45,Math.max(.3,force*.33))
+ let sh=m.children.find(o=>o.geometry?.type==='CircleGeometry')
+ if(sh)sh.visible=false
+ p.flight={vx:vx*factor,vz:vz*factor,vy:Math.max(prev?.vy||0,up),h:prev?.h||0,age:0,force,
+  spin:Math.min(3.1,Math.max(-3.1,spin)),sh,slide:atan2(vx,-vz),home:prev?.home||[p.X,p.Z,p.a||0],
+  grounded:false,still:0,tilt:0}
+ bodies13.add(p)
+ if(p===avatar13){
+ if(!prev){p.restore=first;p.oldPitch=pitch}
+ first=false;pitch=.16;$('cam').textContent='一人称';clearControls()
+ }else if(!auto)p.m.visible=true
+}
+function sync13(p){
+ if(p===avatar13){x=p.X;z=p.Z;face=p.a;v=p.flight&&drive?hypot(p.flight.vx,p.flight.vz):0}
+ if(p===ride){x=p.X;z=p.Z;face=p.a}
+}
+function settle13(p){
+ let b=p.flight
+ if(!b)return
+ if(b.sh)b.sh.visible=true
+ p.m.rotation.x=p.m.rotation.z=0
+ p.m.position.y=.07+height11(p.X,p.Z)
+ p.flight=null;bodies13.delete(p);p.speed=0;p.cool13=cityTime+.48
+ if(p===avatar13){
+ sync13(p);steer=0;first=p.restore;pitch=p.oldPitch
+ $('cam').textContent=first?'三人称':'一人称'
+ for(let limb of [...legs,...arms])limb.rotation.set(0,0,0)
+ }else if(!car13(p)){
+ for(let limb of p.limbs)limb.rotation.set(0,0,0)
+ if(p.down){p.m.visible=true;p.fall14=1;p.m.position.y+=.2;p.m.rotation.x=-1.53}
+ else if(!p.angry)p.returning=true
+ }else if(fleet.includes(p)){park(p)}
+ else p.merge13=b.home
+}
+function blocked13(p,X,Z,a){
+ if(!car13(p))return hit(X,Z,.34)
+ for(let d of [0,-1.08,1.08])if(hit(X+d*sin(a),Z-d*cos(a),.89))return true
+ return false
+}
+function pose13(p){
+ let b=p.flight,m=p.m,auto=car13(p)
+ let [s]=nearest(p.X,p.Z),deck=deck11(s,p.X,p.Z),base=deck?lift(s):0
+ m.visible=hypot(p.X-x,p.Z-z)<sizes[quality]
+ m.position.set(p.X,base+.07+b.h,p.Z)
+ m.rotation.order='YXZ'
+ if(auto){
+ let bank=Math.min(.38,b.force*.022)*Math.exp(-b.age*2.9)*sin(11*b.age)
+ m.rotation.set((deck?grade(s)*cos(p.a-bearing(s)):0)+bank*.46,-p.a,bank*(b.spin<0?-1:1),'YXZ')
+ m.position.y+=Math.abs(bank)*.47
+ }else{
+ let fall=Math.min(1,b.force/5)*blend11(b.age,0,.43)*(dead&&p===avatar13||p.deadUntil?1:1-blend11(b.still,0,.42))
+ b.tilt=fall
+ m.rotation.set(-1.49*fall,-b.slide,.22*sin(8*b.age)*fall,'YXZ')
+ m.position.y+=fall*.21
+ let limbs=p===avatar13?[...legs,...arms]:p.limbs
+ limbs.forEach((o,i)=>{o.rotation.x=fall*(i%2?.65:-.47);o.rotation.z=(i<2?-.34:.34)*fall})
  }
 }
-// Persistent, visible vehicle collision damage (all vehicle types).
-function vehicleDamage(carBody, speed, side=1){
- if(!carBody||!carBody.m||carBody.limbs||speed<1.7)return;
- const severity=Math.min(38,Math.max(1,(speed-1.5)*2.1));
- carBody.condition=Math.max(0,(carBody.condition??100)-severity);
- if(!carBody.crumple){
-  const m=carBody.m;
-  const mat=(color,opacity=1)=>new T.MeshStandardMaterial({color,roughness:.95,transparent:opacity<1,opacity,depthWrite:opacity===1,side:T.DoubleSide});
-  const dent=mat(0x30343a),scratch=mat(0x111318),glass=mat(0x6d8791,.75),smoke=mat(0x55575a,.42);
-  const parts=[];
-  function part(x,y,z,w,h,d,material){let mesh=new T.Mesh(new T.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);m.add(mesh);parts.push(mesh);return mesh}
-  // Crumpled bumper, uneven bonnet, cracked windshield and side scratches.
-  let bumper=part(0,.51,-1.94,1.68,.19,.17,dent);
-  let bonnet=part(0,1.02,-1.28,1.48,.045,.86,dent);
-  let crack=part(0,1.57,-.52,1.04,.022,.05,glass);
-  let left=part(-.91,.85,-.7,.035,.14,1.22,scratch);
-  let right=part(.91,.85,-.7,.035,.14,1.22,scratch);
-  let rear=part(0,.51,1.94,1.68,.17,.16,dent);
-  let plume=part(0,1.58,-1.4,.46,.55,.43,smoke);
-  carBody.crumple={parts,bumper,bonnet,crack,left,right,rear,plume};
+function physics13(dt){
+ if(!bodies13.size)return
+ for(let p of bodies13){
+ let b=p.flight,auto=car13(p)
+ for(let rem=dt;rem>1e-6;rem-=1/90){
+ let h=Math.min(rem,1/90)
+ b.age+=h
+ let A=(p.a||0)+b.spin*h
+ if(!blocked13(p,p.X,p.Z,A))p.a=A
+ else b.spin*=-.28
+ let u=p.X+b.vx*h,w=p.Z+b.vz*h
+ if(!blocked13(p,u,p.Z,p.a))p.X=u
+ else b.vx*=-.24
+ if(!blocked13(p,p.X,w,p.a))p.Z=w
+ else b.vz*=-.24
+ b.vy-=9.81*h;b.h+=b.vy*h
+ if(b.h<=0){
+ b.h=0;b.vy=b.vy< -2?-b.vy*(auto?.21:.16):0
+ b.grounded=b.vy===0
  }
- const c=carBody.crumple,amount=1-carBody.condition/100;
- c.bumper.visible=amount>.03;c.bumper.position.z=-1.94+Math.min(.35,amount*.42);c.bumper.rotation.y=side*amount*.23;
- c.bonnet.visible=amount>.10;c.bonnet.rotation.x=-amount*.32;c.bonnet.position.y=1.02+amount*.10;
- c.crack.visible=amount>.22;c.crack.rotation.z=amount*.14;
- c.left.visible=amount>.13&&side<0;c.right.visible=amount>.13&&side>=0;
- c.rear.visible=amount>.48;c.rear.rotation.y=-side*amount*.26;
- c.plume.visible=amount>.72;c.plume.scale.setScalar(.65+amount*.9);
- if(carBody.condition<=0){carBody.speed=0;carBody.stunned=Infinity;carBody.repair=Infinity;carBody.parked=true;}
+ let k=hypot(b.vx,b.vz),drag=b.h>0?.19:(auto?7.6:11.3)
+ let f=Math.max(0,1-h*drag/(k||1))
+ b.vx*=f;b.vz*=f;b.spin*=Math.exp(-h*(b.h>0?.9:4))
+ if(b.grounded&&k<.25)b.still+=h
+ }
+ sync13(p);pose13(p)
+ if((b.still>(auto?.08:.43)||b.age>3.65)&&!(dead&&p===avatar13))settle13(p)
+ }
 }
-function restoreVehicleDamage(p){
- if(!p)return;p.condition=100;
- if(p.crumple){for(const mesh of p.crumple.parts){mesh.geometry.dispose();p.m.remove(mesh)}p.crumple=null;}
+function resume13(p,dt){
+ if(p.flight)return true
+ if(!p.merge13)return false
+ let [X,Z,a]=p.merge13,d=hypot(X-p.X,Z-p.Z)
+ if(d<.06&&Math.abs(angle(a-p.a))<.04){p.merge13=null;return false}
+ let k=Math.min(1,dt*3.2/(d||.001))
+ p.X+=(X-p.X)*k;p.Z+=(Z-p.Z)*k;p.a+=angle(a-p.a)*Math.min(1,dt*5)
+ p.m.visible=hypot(x-p.X,z-p.Z)<sizes[quality];park(p)
+ return true
 }
+// Approximate each vehicle with three circles along its wheelbase.
+function contact13(a,b){
+ let ac=car13(a),bc=car13(b),best=Infinity,result
+ for(let i of ac?[-1.08,0,1.08]:[0])for(let j of bc?[-1.08,0,1.08]:[0]){
+ let ax=a.X+i*sin(a.a||0),az=a.Z-i*cos(a.a||0),bx=b.X+j*sin(b.a||0),bz=b.Z-j*cos(b.a||0)
+ let dx=bx-ax,dz=bz-az,d=dx*dx+dz*dz
+ if(d<best){best=d;result=[dx,dz,i,j]}
+ }
+ return [...result,Math.sqrt(best),(ac?.92:.32)+(bc?.92:.32)]
+}
+function collide13(a,b,forced=false){
+ if(a.cool13>cityTime||b.cool13>cityTime||a.deadUntil||b.deadUntil||a.pull||b.pull||a===chooser||b===chooser)return false
+ let [dx,dz,la,lb,d,r]=contact13(a,b)
+ if(!forced&&d>r)return false
+ let [ax,az]=velocity13(a),[bx,bz]=velocity13(b),ux=ax-bx,uz=az-bz
+ if(d<.001){dx=ux;dz=uz;d=hypot(dx,dz)||1}
+ let nx=dx/d,nz=dz/d,closing=ux*nx+uz*nz
+ if(closing<1.65)return false
+ let ma=mass13(a),mb=mass13(b),J=1.32*closing/(1/ma+1/mb)
+ function kick(p,m,vx,vz,arm,sign){
+ let impulse=sign*J/m,offset=arm*(nx*cos(p.a||0)+nz*sin(p.a||0))
+ let strength=car13(p)?closing:Math.max(closing,Math.abs(impulse)*.9)
+ if(car13(p)&&Math.abs(impulse)<1.7){
+ if(p!==avatar13){p.stunned=cityTime+.88;p.speed=0}
+ return
+ }
+ launch13(p,vx+impulse*nx,vz+impulse*nz,strength,impulse*offset/1.78)
+ }
+ kick(a,ma,ax,az,la,-1);kick(b,mb,bx,bz,lb,1)
+ a.cool13=b.cool13=cityTime+.48
+ let hero=a===avatar13||b===avatar13
+ let suspect=culprit14(a,b,nx,nz,ax,az,bx,bz)
+ dent14(a,nx,nz,closing);dent14(b,-nx,-nz,closing)
+ if(car13(a)&&car13(b))for(let p of [a,b])if(p!==avatar13&&p.driver&&closing>8){
+ p.injury14=(p.injury14||0)+Math.round(Math.max(0,closing-7)*5.6);p.blame14=suspect
+ }
+ if(closing>3.5)events14((a.X+b.X)/2,(a.Z+b.Z)/2,suspect)
+ for(let p of [a,b])if(p!==avatar13&&!car13(p)){
+ injure(p,Math.round(closing*8),suspect);p.m.visible=true
+ if(!hero)p.angry=0
+ }
+ if(hero)impact(drive?closing:closing*1.8,b===avatar13?a:b)
+ return true
+}
+function crash13(other){
+ let a=player13()
+ if(other!==true)return collide13(a,other,true)
+ let k=Math.abs(v)
+ if(k<1.65)return false
+ let dir=v<0?-1:1,ux=sin(face)*dir,uz=-cos(face)*dir
+ let X=x+ux*1.29,Z=z+uz*1.29,gx=0,gz=0
+ for(let i=0;i<12;i++){
+ let dx=cos(i*pi/6),dz=sin(i*pi/6)
+ if(hit(X+dx*.89,Z+dz*.89,.24)){gx+=dx;gz+=dz}
+ }
+ let L=hypot(gx,gz),nx=L?gx/L:ux,nz=L?gz/L:uz
+ let normal=ux*nx+uz*nz
+ if(normal<.08){nx=ux;nz=uz;normal=1}
+ launch13(a,k*(ux-1.37*normal*nx)*.72,k*(uz-1.37*normal*nz)*.72,k*normal,k*.16*(ux*nz-uz*nx))
+ dent14(a,nx,nz,k*normal);if(k*normal>5)events14(x,z,null);impact(k*normal,true);return true
+}
+function nearby13(){
+ if(dead||extraction||seatOpen)return
+ let cars=[...traffic,...cabs,...fleet].filter(p=>p!==current&&p.active!==false&&!p.boarding&&!p.merge13&&hypot(p.X-x,p.Z-z)<55)
+ let persons=walkers.filter(p=>p.m.visible&&!p.pull&&!p.deadUntil&&hypot(p.X-x,p.Z-z)<58)
+ if(!riding&&!avatar13.flight){
+ let me=player13()
+ for(let p of cars)if((p.speed>1.65||p.flight)&&hypot(p.X-x,p.Z-z)<4.3&&collide13(p,me))break
+ }
+ if(dead)return
+ for(let i=0;i<cars.length;i++){
+ let a=cars[i]
+ for(let j=i+1;j<cars.length;j++){
+ let b=cars[j]
+ if(hypot(a.X-b.X,a.Z-b.Z)<4.2)collide13(a,b)
+ }
+ if(a.speed>2||a.flight)for(let p of persons)if(hypot(a.X-p.X,a.Z-p.Z)<2.6&&!p.flight)collide13(a,p)
+ }
+}
+
 function impact(speed,p){
- if(speed>2.2){
-  const ix=p?.X??p?.m?.position.x??x,iz=p?.Z??p?.m?.position.z??z;
-  reportIncident(ix,iz,Math.min(35,17+speed*.7),Math.min(2,speed/8));
- }
- if(cityTime-crashTime<.18&&!p?.limbs)return
+ if(cityTime-crashTime<.55)return
  crashTime=cityTime
- if(p&&p.limbs)injure(p,Math.max(5,Math.round(speed*9)))
- collisionImpulse(p,speed)
- if(p&&!p.limbs)vehicleDamage(p,speed,Math.sign(Math.sin(face-(p.a||0)))||1)
- if(p&&p.speed!==undefined){p.speed=Math.max(0,(p.speed||0)*.2);p.stunned=cityTime+1.2}
  if(speed<1.6)return
  shock=Math.min(.35,speed*.018)
  let damage=Math.round(Math.max(0,speed-3)**1.44*.92)
- if(drive){
-  vehicleDamage(current,speed,Math.sign(Math.sin(face-(p?.a||0)))||1);
-  // Apply equal-and-opposite collision impulse to the player's car.
-  let px=p?.X??p?.m?.position.x??(x+Math.sin(face)),pz=p?.Z??p?.m?.position.z??(z-Math.cos(face));
-  let nx=px-x,nz=pz-z,dist=Math.hypot(nx,nz)||1;nx/=dist;nz/=dist;
-  let strength=Math.min(9,Math.max(0,speed*.32));
-  playerPhysVX-=nx*strength;playerPhysVZ-=nz*strength;
-  playerPhysSpin+=(Math.random()-.5)*Math.min(2.4,speed*.12);
- }
  tell('衝突　'+Math.round(speed*3.6)+' km/h',1.7)
  harm(damage)
 }
 function obstacle(X,Z,r){
  if(hit(X,Z,r))return true
+ for(let p of units14)if(p.m.visible&&carContains(p,X,Z,r))return p
  for(let p of fleet)if(p!==current&&carContains(p,X,Z,r))return p
  for(let cab of cabs)if(cab.m.visible&&carContains(cab,X,Z,r))return cab
  for(let p of traffic)if(p.active&&p.m.visible&&carContains(p,X,Z,r))return p
- for(let p of walkers)if(p.m.visible&&!p.isCorpse&&hypot(p.X-X,p.Z-Z)<r+.26)return p
+ for(let p of walkers)if(p.m.visible&&!p.down&&!p.carried&&!p.flight&&hypot(p.X-X,p.Z-Z)<r+.26)return p
  return false
 }
 function motor(dt,a,f,brake){
@@ -2290,9 +2764,9 @@ function motor(dt,a,f,brake){
  steer+=(ask-steer)*(1-Math.exp(-dt*(a?6:9)))
  let dir=reverse?-1:1,limit=reverse?6.5:27
  let drag=.26+.005*speed*speed+(grip<1?1:0)
- if(current.condition===0){throttle=0;slow=0;tell('車両大破・走行不能',.3)}
+ if(current.condition===0){throttle=0;slow=1;tell('故障　修理まで '+Math.ceil(current.repair-cityTime)+' 秒',.3)}
  let acc=throttle*(reverse?3:5.6)*Math.max(0,1-(speed/limit)**3)*grip-9.81*slope*dir
- let next=current.condition===0?0:Math.max(0,speed+(acc-drag-slow*10.5*grip)*dt)
+ let next=Math.max(0,speed+(acc-drag-slow*10.5*grip)*dt)
  v=dir*Math.min(limit,next)
  let turn=Math.max(-7.3*grip,Math.min(7.3*grip,v*v*Math.tan(steer)/2.58))/(Math.abs(v)||1)*dir
  let n=Math.max(1,Math.ceil(Math.abs(v)*dt/.23))
@@ -2301,27 +2775,15 @@ function motor(dt,a,f,brake){
  for(let q of [1.08*dir,0,-1.08*dir]){
  let u=X+q*sin(A),w=Z-q*cos(A)
  collision=obstacle(u,w,.9)
- if(!collision){
-  for(const pedestrian of walkers){
-   if(pedestrian.isCorpse||pedestrian.hp===0||!pedestrian.m.visible)continue;
-   if(Math.hypot(pedestrian.X-u,pedestrian.Z-w)<1.32){collision=pedestrian;break;}
-  }
- }
  if(collision&&obstacle(x+q*sin(face),z-q*cos(face),.9)===collision&&q*dir<0)collision=false
  if(collision)break
  }
  if(collision){
- let relative=Math.abs(v-(collision.speed||0)*cos(face-(collision.a||0)))
- impact(relative,collision);v*=.18;steer*=.4;break
+ let before=v
+ let struck=crash13(collision)
+ v=struck&&collision.limbs&&!dead?before*.67:0;steer=0;break
  }
  face=A;x=X;z=Z
- }
- // Player car uses the same momentum/friction model as NPC collision bodies.
- if(Math.hypot(playerPhysVX,playerPhysVZ)>.025||Math.abs(playerPhysSpin)>.01){
-  let nx=x+playerPhysVX*dt,nz=z+playerPhysVZ*dt;
-  if(!hit(nx,nz,.85)){x=nx;z=nz}else{playerPhysVX*=-.24;playerPhysVZ*=-.24}
-  face+=playerPhysSpin*dt;
-  let friction=Math.exp(-dt*1.75);playerPhysVX*=friction;playerPhysVZ*=friction;playerPhysSpin*=Math.exp(-dt*3);
  }
  if(!looking&&Math.abs(v)>.1)yaw+=angle(face-yaw)*Math.min(1,dt*5)
  for(let o of car.children)if(o.geometry?.type==='CylinderGeometry'&&o.position.z<0)o.rotation.y=-steer
@@ -2377,7 +2839,7 @@ function nextJob(p,start){
 function job10(p,dt){
  if(!p.parked)return
  let w=p.worker
- if(p===chooser||w.deadUntil||w.angry>cityTime||w.returning)return
+ if(p===chooser||w.removed||w.call14||w.flight||w.panicUntil>cityTime||w.deadUntil||w.angry>cityTime||w.returning)return
  p.elapsed+=dt
  if(p.elapsed<.75)return
  if(w.hidden10){
@@ -2549,30 +3011,35 @@ setupControls();tell('スマホでタクシー配車　／　地図で移動先�
 function tick(now){
  let dt=Math.min(.18,(now-then)/1000);then=now;requestAnimationFrame(tick);if(dead)return fall12(dt)
  if(!panel.hidden){previous="";counter=0;return}
- for(let rem=dt;rem>0;rem-=.06)simulate(Math.min(rem,.06))
+ for(let rem=dt;rem>0&&!dead;rem-=.06)simulate(Math.min(rem,.06))
  if(dead)return fall12(0);if(phoneOpen||seatOpen||extraction){v=0}
  let a=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),f=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),len=Math.max(1,hypot(a,f)),boost=sprint||keys.ShiftLeft
  a/=len;f/=len
- // Damaged vehicles remain damaged; no automatic repair.
- if(riding){
+ for(let p of fleet)if(p.condition===0&&cityTime>=p.repair){p.condition=100;p.dents14={};skin14(p.m);if(p===current)skin14(car)}
+ if(avatar13.flight){sync13(avatar13)}else if(riding){
  x=ride.X;z=ride.Z;v=ride.speed||0;face=ride.a
  if(!looking&&v>.2)yaw+=angle(face-yaw)*Math.min(1,dt*4)
  }else if(drive){
- for(let rem=dt;rem>0&&!dead;rem-=.033)motor(Math.min(rem,.033),a,f,boost)
+ for(let rem=dt;rem>0&&!dead&&!avatar13.flight;rem-=.033)motor(Math.min(rem,.033),a,f,boost)
  }else{
  v=hypot(a,f)*(boost?8:3.9);if(v)face=yaw+atan2(a,f);step+=dt*v*2.3
  for(let i=0;i<2;i++){legs[i].rotation.x=v?sin(step+i*pi)*.57:0;arms[i].rotation.x=-legs[i].rotation.x*.77}
  if(extraction){let t=Math.min(1,(cityTime-extraction.actor.pull.start)/1.15);face=yaw;arms[0].rotation.x=arms[1].rotation.x=1.42-.85*t;arms[0].rotation.z=-.12;arms[1].rotation.z=.12}else{arms[0].rotation.z=arms[1].rotation.z=0} if(swing>cityTime)arms[1].rotation.x=1.62*sin((swing-cityTime)*pi/.34)
  let parts=Math.max(1,Math.ceil(v*dt/.28)),dx=sin(face)*v*dt/parts,dz=-cos(face)*v*dt/parts
  for(let n=0;n<parts;n++){
- if(!obstacle(x+dx,z,.35))x+=dx
+ let wallX=obstacle(x+dx,z,.35),wallZ=obstacle(x,z+dz,.35)
+ let object=wallX||wallZ
+ if(object&&v>5.8){
+ if(object!==true&&object.limbs&&!object.flight){
+ launch13(object,sin(face)*v*.6,-cos(face)*v*.6,v*.54)
+ }else if(object!==true&&object.speed>1.65){if(collide13(object,player13(),true))break}
+ launch13(player13(),-sin(face)*v*.37,cos(face)*v*.37,v*.46)
+ shock=.07;break
+ }
+ if(!wallX)x+=dx
  if(!obstacle(x,z+dz,.35))z+=dz
  }
  }
- if(!riding&&!extraction)for(let p of [...traffic,...cabs])if(p.active&&p.m.visible&&p.speed>1.7&&carContains(p,x,z,drive?1.05:.3)){
- impact(drive?Math.abs(v-p.speed*cos(p.a-face)):p.speed*1.8,p);v=0
- }
- stepImpulses(dt);
  if(dead)return fall12(0);flash=Math.max(0,flash-dt*2.3);shock=Math.max(0,shock-dt*1.2)
  $('flash8').style.opacity=flash;$('hp8').textContent=hp;$('health').style.width=hp+'%';$('health').style.background=hp<31?'#ff625d':'#5ee0b4'
  $('rival8').hidden=!(rival&&rival.angry>cityTime&&rival.m.visible&&!drive)
@@ -2585,10 +3052,11 @@ function tick(now){
  }else $('run').textContent=v>.35?'停車':'降車'
  car.visible=drive;human.visible=!drive&&!riding;let obj=drive?car:human;let [here,apart]=nearest(x,z),raised11=deck11(here,x,z),roadY=raised11?lift(here):0,incline=raised11?grade(here):0
  let tangent=incline?bearing(here):face
- obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0; if(drive) obj.rotation.z=Math.max(-.18,Math.min(.18,playerPhysSpin*.085))
+ obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0;obj.rotation.z=0
+ if(avatar13.flight)pose13(avatar13)
 
  let l=first?.02:(drive||riding)?7.7:4.25,cy=first?((drive||riding)?1.42:1.62):(drive||riding)?1.85:1.39,ang=pitch+((drive||riding)&&!first?.09:0)
- cy+=roadY+.065+shock*sin(cityTime*53);ang-=incline*cos(yaw-tangent)
+ cy+=(avatar13.flight?.h||ride?.flight?.h||0)*.7+roadY+.065+shock*sin(cityTime*53);ang-=incline*cos(yaw-tangent)
  if(here>133&&here<205&&apart<5)ang=Math.min(ang,Math.atan(2.65/l))
  cameraPitch=ang
  for(let j=.32;j<l;j+=.32)if(hit(x-sin(yaw)*j,z+cos(yaw)*j,.16,true)){l=Math.max(.15,j-.3);break}
