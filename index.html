@@ -1333,7 +1333,7 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域'][quality]+'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%3;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent='描画　'+['軽量','標準','広域'][quality]+' '+sizes[quality]+'m';R.setPixelRatio(Math.min(devicePixelRatio,[1,1.4,1.65][quality]));resize()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v12.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v12.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -1588,7 +1588,7 @@ function person(){
  m.scale.setScalar(.89+.035*(i%5));m.visible=false;S.add(m);walkers.push(p);moving.push(p);return p
 }
 function placePerson(p,X,Z,a,gait,talk=false){
- p.X=X;p.Z=Z;let m=p.m;m.visible=hypot(X-x,Z-z)<sizes[quality]*.78
+ X+=(p.physDX||0);Z+=(p.physDZ||0);p.X=X;p.Z=Z;let m=p.m;m.visible=hypot(X-x,Z-z)<sizes[quality]*.78
  if(!m.visible)return
  m.position.set(X,.07+(X>1460&&X<1810&&Z>-90&&Z<310?height11(X,Z):0)+Math.abs(gait)*.044,Z);m.rotation.y=-a
  let [l,r,u,w]=p.limbs;l.rotation.x=gait*.47;u.rotation.x=-gait*.47;r.rotation.x=-gait*.39;w.rotation.x=gait*.39
@@ -1660,6 +1660,21 @@ function newDriver(s,dir,i){
 }
 for(let i=0;i<20;i++)newDriver(50+i*132,1,i)
 for(let i=0;i<18;i++)newDriver(98+i*145,-1,i+3)
+// NPC longitudinal dynamics: finite acceleration, reaction distance and braking.
+// Distances are metres, speeds m/s. No position clamping to an obstacle.
+function npcBrakeStep(p,dt,freeDistance,limit,accel=2.3,decel=6.8){
+ const v=Math.max(0,p.speed||0);
+ const distance=Math.max(0,freeDistance);
+ const reaction=.30; // account for perception/control delay
+ const available=Math.max(0,distance-v*reaction);
+ const target=Math.min(limit,Math.sqrt(2*decel*available));
+ const a=target<v?-decel:accel;
+ const next=Math.max(0,Math.min(limit,v+a*dt));
+ p.braking=next<v-.01;
+ p.speed=next;
+ // integrate actual travel; a late braking decision can overshoot a stop line.
+ return Math.max(0,(v+next)*.5*dt);
+}
 function simulate(dt){
  cityTime+=dt;daylight10(dt);updateLights()
  let [self,off]=nearest(x,z)
@@ -1683,7 +1698,7 @@ function simulate(dt){
  let delta=line-3.1-s
  if(delta<-.01||delta>35||p.passed.has(line))continue
  gap=Math.min(gap,delta)
- if(delta<.12){p.wait+=dt;if(p.wait>=1.6){p.passed.add(line);p.wait=0}}
+ if(delta<.35&&p.speed<.35){p.wait+=dt;if(p.wait>=1.6){p.passed.add(line);p.wait=0}}
  }
  if(!riding&&off<16&&(self-s)*dir>0&&(self-s)*dir<45){
  let [X,Z]=trafficPoint(self,dir,outer)
@@ -1697,9 +1712,8 @@ function simulate(dt){
  let bend=Math.abs(angle(bearing(s+dir*14)-bearing(s)))
  let limit=s<1090?7.4:s>2570?6:10.6
  gap=Math.max(0,gap)
- let speed=Math.min(bend>.45?4.2:limit,Math.sqrt(6*gap),gap*2)
- p.speed=Math.min(speed,p.speed+2.3*dt)
- p.s+=dir*Math.min(gap,p.speed*dt)
+ let distance=npcBrakeStep(p,dt,gap,bend>.45?4.2:limit)
+ p.s+=dir*distance
  if(p.s>2654||p.s<15){
  if(p===ride||p===chooser){p.s=Math.max(15,Math.min(2654,p.s));p.stopNow=true;p.speed=0}
  else{p.goal=null;p.depart=null;p.active=false;p.m.visible=false;continue}}
@@ -1710,12 +1724,12 @@ function simulate(dt){
  X-=cos(a)*offset*u*u*(3-2*u);Z-=sin(a)*offset*u*u*(3-2*u)
  a+=(Math.abs(p.depart-p.s)<13?1:-1)*Math.atan(offset*6*u*(1-u)/13)
  }
- if(p.goal&&!p.parked&&Math.abs(p.goal-p.s)<.045&&p!==chooser&&!p.stopNow){p.s=p.goal;p.speed=0;startJob(p)}
- p.X=X;p.Z=Z;p.a=a
+ if(p.goal&&!p.parked&&Math.abs(p.goal-p.s)<.4&&p.speed<.4&&p!==chooser&&!p.stopNow){p.s=p.goal;p.speed=0;startJob(p)}
+ X+=(p.physDX||0);Z+=(p.physDZ||0);p.X=X;p.Z=Z;p.a=a
  p.m.visible=hypot(X-x,Z-z)<sizes[quality];if(p===starter)for(let o of p.driverParts)o.visible=p.driver&&!p.boarding&&extraction?.p!==p
  if(p.m.visible){
  p.m.position.set(X,lift(p.s)+.075,Z);p.m.rotation.order='YXZ';p.m.rotation.y=-a;p.m.rotation.x=grade(p.s)*dir
- for(let o of p.lights)o.material.color.setHex(speed<limit*.7?0xff2112:0x9d231b)
+ for(let o of p.lights)o.material.color.setHex(p.braking?0xff2112:0x9d231b)
  }
  }
  for(let p of walkers)updatePerson(p,dt);updateTaxi(dt)
@@ -1885,7 +1899,7 @@ function updateTaxi(dt){
  let delta=line-3.1-s
  if(delta<-.05||delta>25||p.stops.has(line))continue
  gap=Math.min(gap,Math.max(0,delta))
- if(delta<.25){p.wait+=dt;if(p.wait>1.5){p.stops.add(line);p.wait=0}}
+ if(delta<.35&&p.speed<.35){p.wait+=dt;if(p.wait>1.5){p.stops.add(line);p.wait=0}}
  }}
  let lead=Infinity
  for(let q of [...traffic,...fleet,...cabs]){
@@ -1902,8 +1916,8 @@ function updateTaxi(dt){
  let limit=p.X<133?5.4:d<5&&s>1090?12:8
  let [F,G]=cabAt(p,p.t+9)
  if(Math.abs(angle(atan2(F-A,B-G)-a))>.5)limit=4.5
- p.speed=Math.min(p.speed+2.65*dt,limit,Math.sqrt(gap*6),gap*2)
- p.t+=Math.min(gap,p.speed*dt)
+ let travel=npcBrakeStep(p,dt,gap,limit,2.65,7.2)
+ p.t+=travel
  let [X,Z]=cabAt(p,p.t)
  let laneOff=(d<6&&s>1090?1.52:1.06)*Math.min(1,p.t/9,(p.len-p.t)/10)
  let [ss,dd]=nearest(X,Z),aa=bearing(ss,1),align=cos(a-aa),side=signed11(ss,X,Z)-center11(ss)
@@ -1914,7 +1928,7 @@ function updateTaxi(dt){
  if(hit(X-laneOff*cos(a),Z-laneOff*sin(a),.95))laneOff=0
  p.X=X-laneOff*cos(a);p.Z=Z-laneOff*sin(a)
  p.a+=angle(a-p.a)*Math.min(1,dt*6)
- if(p.len-p.t<.06){
+ if(p.len-p.t<.4&&p.speed<.4){
  p.speed=0
  if(p.state==='迎車'){p.state='到着';p.ready=true;tell('T'+p.id+' 到着　車のそばで座席を選択',4)}
  else if(p===ride){p.state='停車';tell('目的地に到着　降車できます',6)}
@@ -2095,16 +2109,104 @@ function gear(){
  reverse=!reverse;v=0;setupControls()
 }
 $('off').onclick=()=>leave();$('extra').onclick=gear
+// Lightweight impulse physics for pedestrians and vehicles.
+const impulseBodies=new Set();
+function addImpulse(body,ix,iz,spin=0){
+ if(!body||!body.m)return;
+ body.physVX=(body.physVX||0)+ix;
+ body.physVZ=(body.physVZ||0)+iz;
+ body.physSpin=(body.physSpin||0)+spin;
+ body.physUntil=cityTime+2.5;
+ impulseBodies.add(body);
+}
+function collisionImpulse(body,speed){
+ if(!body||!body.m||speed<.6)return;
+ let bx=body.X??body.m.position.x,bz=body.Z??body.m.position.z;
+ let dx=bx-x,dz=bz-z,d=Math.hypot(dx,dz)||1;
+ let forwardX=Math.sin(face),forwardZ=-Math.cos(face);
+ let nx=dx/d,nz=dz/d;
+ let direction=Math.sign(nx*forwardX+nz*forwardZ)||1;
+ let strength=Math.min(29,Math.max(5,speed*1.25));
+ let pedestrian=!!body.limbs;
+ addImpulse(body,(nx*.55+forwardX*.45*direction)*strength*(pedestrian?1:.72),
+ (nz*.55+forwardZ*.45*direction)*strength*(pedestrian?1:.72),
+ (Math.random()-.5)*strength*(pedestrian?.17:.045));
+ if(pedestrian){body.physFall=Math.min(1.15,.35+speed*.045);body.physAir=Math.min(1.2,speed*.075);}
+ else {body.speed=Math.max(0,(body.speed||0)*.25);body.stunned=cityTime+1.8;}
+ shock=Math.max(shock,Math.min(.5,speed*.022));
+}
+function stepImpulses(dt){
+ for(const body of impulseBodies){
+  if(!body.m||!body.m.visible||body.deadUntil){impulseBodies.delete(body);continue;}
+  let vx=body.physVX||0,vz=body.physVZ||0,spin=body.physSpin||0;
+  if(Math.hypot(vx,vz)<.12&&Math.abs(spin)<.04){
+   body.physVX=body.physVZ=body.physSpin=0;
+   if(body.limbs){body.m.rotation.z*=Math.exp(-dt*5);body.m.rotation.x*=Math.exp(-dt*5);}
+   impulseBodies.delete(body);continue;
+  }
+  let X=(body.X??body.m.position.x)+vx*dt,Z=(body.Z??body.m.position.z)+vz*dt;
+  if(!hit(X,Z,body.limbs?.24:.85)){
+   body.physDX=(body.physDX||0)+vx*dt;body.physDZ=(body.physDZ||0)+vz*dt;
+   body.X=X;body.Z=Z;body.m.position.x=X;body.m.position.z=Z;
+  }else {vx*=-.27;vz*=-.27;}
+  body.physVX=vx*Math.exp(-dt*(body.limbs?1.25:1.75));
+  body.physVZ=vz*Math.exp(-dt*(body.limbs?1.25:1.75));
+  body.physSpin=spin*Math.exp(-dt*3);
+  body.m.rotation.y+=spin*dt;
+  if(body.limbs){
+   body.m.rotation.z=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*1.15;
+   body.m.rotation.x=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*.38;
+   body.physFall=Math.max(0,(body.physFall||0)-dt*.7);
+   body.physAir=Math.max(0,(body.physAir||0)-dt);
+   body.m.position.y+=Math.sin(Math.PI*Math.min(1,body.physAir||0))*.55;
+  }else body.m.rotation.z=Math.max(-.12,Math.min(.12,spin*.045));
+ }
+}
+// Persistent, visible vehicle collision damage (all vehicle types).
+function vehicleDamage(carBody, speed, side=1){
+ if(!carBody||!carBody.m||carBody.limbs||speed<1.7)return;
+ const severity=Math.min(38,Math.max(1,(speed-1.5)*2.1));
+ carBody.condition=Math.max(0,(carBody.condition??100)-severity);
+ if(!carBody.crumple){
+  const m=carBody.m;
+  const mat=(color,opacity=1)=>new T.MeshStandardMaterial({color,roughness:.95,transparent:opacity<1,opacity,depthWrite:opacity===1,side:T.DoubleSide});
+  const dent=mat(0x30343a),scratch=mat(0x111318),glass=mat(0x6d8791,.75),smoke=mat(0x55575a,.42);
+  const parts=[];
+  function part(x,y,z,w,h,d,material){let mesh=new T.Mesh(new T.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);m.add(mesh);parts.push(mesh);return mesh}
+  // Crumpled bumper, uneven bonnet, cracked windshield and side scratches.
+  let bumper=part(0,.51,-1.94,1.68,.19,.17,dent);
+  let bonnet=part(0,1.02,-1.28,1.48,.045,.86,dent);
+  let crack=part(0,1.57,-.52,1.04,.022,.05,glass);
+  let left=part(-.91,.85,-.7,.035,.14,1.22,scratch);
+  let right=part(.91,.85,-.7,.035,.14,1.22,scratch);
+  let rear=part(0,.51,1.94,1.68,.17,.16,dent);
+  let plume=part(0,1.58,-1.4,.46,.55,.43,smoke);
+  carBody.crumple={parts,bumper,bonnet,crack,left,right,rear,plume};
+ }
+ const c=carBody.crumple,amount=1-carBody.condition/100;
+ c.bumper.visible=amount>.03;c.bumper.position.z=-1.94+Math.min(.35,amount*.42);c.bumper.rotation.y=side*amount*.23;
+ c.bonnet.visible=amount>.10;c.bonnet.rotation.x=-amount*.32;c.bonnet.position.y=1.02+amount*.10;
+ c.crack.visible=amount>.22;c.crack.rotation.z=amount*.14;
+ c.left.visible=amount>.13&&side<0;c.right.visible=amount>.13&&side>=0;
+ c.rear.visible=amount>.48;c.rear.rotation.y=-side*amount*.26;
+ c.plume.visible=amount>.72;c.plume.scale.setScalar(.65+amount*.9);
+ if(carBody.condition<=0){carBody.speed=0;carBody.stunned=cityTime+8;carBody.repair=cityTime+20;}
+}
+function restoreVehicleDamage(p){
+ if(!p)return;p.condition=100;
+ if(p.crumple){for(const mesh of p.crumple.parts){mesh.geometry.dispose();p.m.remove(mesh)}p.crumple=null;}
+}
 function impact(speed,p){
- if(cityTime-crashTime<.55)return
+ if(cityTime-crashTime<.18)return
  crashTime=cityTime
  if(p&&p.limbs)injure(p,Math.max(5,Math.round(speed*7)))
+ collisionImpulse(p,speed)
+ if(p&&!p.limbs)vehicleDamage(p,speed,Math.sign(Math.sin(face-(p.a||0)))||1)
  if(p&&p.speed!==undefined){p.speed=0;p.stunned=cityTime+1.2}
  if(speed<1.6)return
  shock=Math.min(.35,speed*.018)
  let damage=Math.round(Math.max(0,speed-3)**1.44*.92)
- if(drive){current.condition=Math.max(0,(current.condition??100)-Math.round(speed*1.45))
- if(!current.condition)current.repair=cityTime+20}
+ if(drive){vehicleDamage(current,speed,Math.sign(Math.sin(face-(p?.a||0)))||1)}
  tell('衝突　'+Math.round(speed*3.6)+' km/h',1.7)
  harm(damage)
 }
@@ -2374,7 +2476,7 @@ function tick(now){
  if(dead)return fall12(0);if(phoneOpen||seatOpen||extraction){v=0}
  let a=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),f=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),len=Math.max(1,hypot(a,f)),boost=sprint||keys.ShiftLeft
  a/=len;f/=len
- for(let p of fleet)if(p.condition===0&&cityTime>=p.repair)p.condition=100
+ for(let p of [...fleet,...traffic,...cabs])if(p.condition===0&&cityTime>=p.repair)restoreVehicleDamage(p)
  if(riding){
  x=ride.X;z=ride.Z;v=ride.speed||0;face=ride.a
  if(!looking&&v>.2)yaw+=angle(face-yaw)*Math.min(1,dt*4)
@@ -2393,6 +2495,7 @@ function tick(now){
  if(!riding&&!extraction)for(let p of [...traffic,...cabs])if(p.active&&p.m.visible&&p.speed>1.7&&carContains(p,x,z,drive?1.05:.3)){
  impact(drive?Math.abs(v-p.speed*cos(p.a-face)):p.speed*1.8,p);v=0
  }
+ stepImpulses(dt);
  if(dead)return fall12(0);flash=Math.max(0,flash-dt*2.3);shock=Math.max(0,shock-dt*1.2)
  $('flash8').style.opacity=flash;$('hp8').textContent=hp;$('health').style.width=hp+'%';$('health').style.background=hp<31?'#ff625d':'#5ee0b4'
  $('rival8').hidden=!(rival&&rival.angry>cityTime&&rival.m.visible&&!drive)
