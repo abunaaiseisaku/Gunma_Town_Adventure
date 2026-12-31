@@ -33,7 +33,13 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #veil8{z-index:9;background:linear-gradient(#050c150f,#08131bc9);backdrop-filter:none}
 #veil8>div{animation:reveal12 .58s ease-out both;background:#0a1522d9;border-radius:20px;padding:18px 30px;max-width:90vw;border:1px solid #ffffff25}
 #veil8 h2{margin:6px 0;font-size:clamp(21px,7vh,34px);letter-spacing:3px}#veil8 small{color:#ffa89e;letter-spacing:5px}#body8{font-size:12px;color:#c9d9e8}#restart8{font-size:14px}
-@keyframes reveal12{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}#response14{position:fixed;top:50px;left:50%;transform:translateX(-50%);width:max-content;max-width:39vw;pointer-events:none;z-index:3;text-align:center;font-size:clamp(10px,2.6vh,14px);border:1px solid #9be4ff80;color:#dbf5ff;background:#0f2947ea;border-radius:12px;padding:6px 12px}#response14.wanted{background:#701f28ed;border-color:#ffb09c;color:white}</style><div id=fade12 hidden></div>
+@keyframes reveal12{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}#response14{position:fixed;top:50px;left:50%;transform:translateX(-50%);width:max-content;max-width:39vw;pointer-events:none;z-index:3;text-align:center;font-size:clamp(10px,2.6vh,14px);border:1px solid #9be4ff80;color:#dbf5ff;background:#0f2947ea;border-radius:12px;padding:6px 12px}#response14.wanted{background:#701f28ed;border-color:#ffb09c;color:white}#record18{margin-top:10px;padding:9px 12px;border-radius:12px;background:#152e41;border:1px solid #729bac69;color:white}
+#record18 summary{font-weight:700;cursor:pointer;color:#a2eddf;min-height:25px;line-height:25px}
+#device8 #record18 button{display:block;width:100%;font-size:13px;margin:5px 0;background:#28475d;color:white;border-radius:9px;min-height:36px}
+#device8 #record18 #save18{background:#7ce4ca;color:#102b31}
+#record18 div{display:flex;gap:6px}#device8 #record18 button:disabled{opacity:.48}#device8 #record18 p{font-size:12px;line-height:1.5;margin:5px 0}
+#hurt18{pointer-events:none;position:fixed;inset:0;opacity:0;z-index:3;background:radial-gradient(ellipse 7px 10px at 6% 21%,#902632 60%,transparent 85%),radial-gradient(circle 4px at 7% 25%,#972534 60%,transparent 95%),radial-gradient(ellipse 6px 8px at 93% 68%,#851e2d 55%,transparent 95%),radial-gradient(circle 4px at 91% 69%,#84212f 60%,transparent 95%),radial-gradient(ellipse at center,transparent 59%,#84162780)}
+</style><div id=fade12 hidden></div>
 <style>
 #phoneKey{position:absolute;top:7px;left:calc(50% + 47px);font-size:12px;background:#075e55;padding:8px 12px}
 #vitals{margin-top:6px;display:flex;align-items:center;gap:7px;font:700 11px system-ui}
@@ -55,7 +61,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 @media(max-height:450px){#actions.motoring #mode{height:72px;width:57px}#actions.motoring #run{width:59px}#extra{width:52px;height:52px;bottom:95px}#off{right:83px;bottom:101px}#device8{padding:10px 16px}#info{min-width:140px}#radar{top:6px;width:clamp(77px,25vh,113px)}#nav{max-width:28vw}#vitals{margin-top:3px}}
 @media(max-width:680px){#phoneKey{left:59%}#info{max-width:38vw}#msg{font-size:10px;padding:6px;max-width:37vw}}
 </style>
-<div id=flash8></div>
+<div id=hurt18></div><div id=flash8></div>
 <style>
 #car9{border:1px solid #6b8698;border-radius:26px;background:#102736;width:min(360px,86vw);padding:15px;box-shadow:0 25px 60px #0006}
 #seatGrid{background:#203f51;border-radius:38px 38px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:18px 12px 12px;margin:10px 0}
@@ -69,7 +75,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #speed{font-size:clamp(14px,4.4vh,23px)}
 </style>
 <div class=shade8 id=seats9 hidden><div id=car9><button id=cancel9>閉じる</button><small>SEAT　/　04</small><h2 id=vehicle9>座席選択</h2><div id=seatGrid><button id=seat1></button><button id=seat0></button><button id=seat2></button><button id=seat3></button></div><p id=seatNote></p></div></div>
-<div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><h2>車両サービス</h2><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p><strong>タクシー配車</strong><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p>水色が現在地、数字が車両番号。到着したら助手席か後部座席を選択。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・F 攻撃・P スマホ・R シフト・W 加速・S 制動</p><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
+<div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><details id=record18><summary>セーブ・再開</summary><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人や交通は再生成されます。</p></details><h2>車両サービス</h2><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p><strong>タクシー配車</strong><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p>水色が現在地、数字が車両番号。到着したら助手席か後部座席を選択。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・F 攻撃・P スマホ・R シフト・W 加速・S 制動</p><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
 <div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
 <canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=ui><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　09</small><h2>行き先を選択</h2><div id=places></div></aside></div>
@@ -177,6 +183,13 @@ function software(){
  for(let [,ps,col] of decks.sort((a,b)=>b[0]-a[0])){
  path(c,ps);c.fillStyle=col;c.fill()
  }
+ for(let p of marks18)if(p.m.visible){
+ let pos=p.m.position,[u,d]=view(pos.x,pos.z)
+ if(d<.3||d>44)continue
+ let k=F/d,w=p.m.scale.x*k,h1=w*Math.min(1,Math.abs(alt-pos.y)/d)
+ c.globalAlpha=p.m.material.opacity;c.drawImage(ink18.canvas,u*k-w/2,h+(alt-pos.y)*k-h1/2,w,h1)
+ }
+ c.globalAlpha=1
  for(let o of nearby){
  let {a,b,e,f,p,h:t}=o
  let [side,forward]=view((a+b)/2,(e+f)/2),radius=(b-a+f-e)/2
@@ -1490,7 +1503,7 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域'][quality]+'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%3;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent='描画　'+['軽量','標準','広域'][quality]+' '+sizes[quality]+'m';R.setPixelRatio(Math.min(devicePixelRatio,[1,1.4,1.65][quality]));resize()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v17.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v18.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -2013,6 +2026,7 @@ function phone8(on){
  if(dead||extraction||seatOpen||avatar13.flight)return
  phoneOpen=on;$('phone8').hidden=!on;clearControls()
  if(!on)return
+ info18();$('info18').textContent='自動セーブはプレイ中30秒ごと';
  $('destination8').innerHTML=destinations8.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')
  let idx=destinations8.findIndex(d=>d[0].includes(target[0]))
  $('destination8').value=String(taxi?taxi.dest:idx>=1?idx:6)
@@ -2159,9 +2173,50 @@ function recovery12(X,Z){
  }
  return chosen||{u:111,w:-108,name:'正門',facing:-pi/2,d:Math.round(hypot(X-111,Z+108))}
 }
+// Small, short-lived ground marks. Reuse a fixed number of meshes.
+const marks18=[],ink18=canvas(128)
+let blood18=true,edge18=0
+try{blood18=localStorage.getItem('toba.blood')!=='off'}catch{}
+for(let [a,b,r] of [[57,64,18],[74,61,10],[51,78,7],[88,46,5],[37,47,4],[101,59,3],[71,94,3],[43,89,2]]){
+ ink18.fillStyle='#822d35';ink18.beginPath();ink18.arc(a,b,r,0,pi*2);ink18.fill()
+}
+const stainMap18=tex(ink18),plane18=new T.PlaneGeometry(1,1)
+for(let i=0;i<14;i++){
+ let m=mesh(plane18,new T.MeshBasicMaterial({map:stainMap18,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}))
+ m.rotation.x=-pi/2;m.visible=false
+ marks18.push({m,end:-1})
+}
+function mark18(X,Z,amount){
+ if(!blood18||amount<8||!Number.isFinite(X+Z))return
+ let p=marks18.reduce((a,b)=>a.end<b.end?a:b)
+ p.end=cityTime+14;p.m.position.set(X,height11(X,Z)+.09,Z)
+ p.m.rotation.z=cityTime*2.4
+ p.m.scale.setScalar(.36+Math.min(1,amount/75)*.46)
+ p.m.material.opacity=.8;p.m.visible=true
+}
+function clearMarks18(){
+ edge18=0;$('hurt18').style.opacity=0
+ for(let p of marks18){p.end=-1;p.m.visible=false}
+}
+function effects18(dt){
+ edge18=Math.max(0,edge18-dt)
+ $('hurt18').style.opacity=blood18?Math.min(.7,edge18*.7):0
+ for(let p of marks18)if(p.m.visible){
+ p.m.visible=blood18&&p.end>cityTime
+ p.m.material.opacity=Math.min(.8,Math.max(0,(p.end-cityTime)/4))
+ }
+}
+function bloodLabel18(){$('blood18').textContent='流血表現　'+(blood18?'オン':'オフ')}
+$('blood18').onclick=()=>{
+ blood18=!blood18;clearMarks18();bloodLabel18()
+ try{localStorage.setItem('toba.blood',blood18?'on':'off')}catch{}
+}
+bloodLabel18()
+
 function harm(amount){
  if(dead||extraction||riding||cityTime<immune||amount<=0)return
- hp=Math.max(0,hp-amount);flash=1;immune=cityTime+.58
+ if(blood18&&amount>=6){edge18=Math.min(1.6,.65+amount*.025);if(!drive)mark18(x,z,amount)}
+ hp=Math.max(0,hp-amount);flash=Math.min(1,.26+amount*.04);immune=cityTime+.58
  if(hp>0)return
  dead=true;closeChoice();phone8(false);clearControls();v=0;removeTaxi();rival=null
  let spot=recovery12(x,z)
@@ -2216,7 +2271,7 @@ function respawn(){
  if(avatar13.flight)settle13(avatar13)
  for(let c of calls14)if(c.suspect===avatar13)c.suspect=null
  if(drive)leave(true)
- hp=100;flash=shock=0;immune=cityTime+4;dead=false;ending12=null
+ clearMarks18();hp=100;flash=shock=0;immune=cityTime+4;dead=false;ending12=null
  first=oldFirst;human.rotation.set(0,0,0);arms.forEach(o=>o.rotation.set(0,0,0));legs.forEach(o=>o.rotation.set(0,0,0))
  $('cam').textContent=first?'三人称':'一人称'
  $('game').style.filter='';$('ui').style.visibility='';$('fade12').hidden=true;$('veil8').hidden=true
@@ -2300,7 +2355,7 @@ function dent14(p,nx,nz,speed,arm=0){
  let hits=damage.hits??=[]
  hits.push({x:.9*u,z:-arm+.9*w,key,p:Math.min(1,speed/21)})
  if(hits.length>24)hits.shift()
- q.condition=Math.max(0,(q.condition??100)-Math.round(speed*1.8))
+ q.condition=Math.max(0,(q.condition??100)-Math.round(Math.max(0,speed-2.6)*1.02))
  if(!q.condition){q.speed=0;if(q===current)tell('走行不能　スマホでレッカーを呼べます',4)}
  skin14(q.m,damage)
  if(q===current&&q.m!==car)skin14(car,damage)
@@ -2876,6 +2931,10 @@ function fleeIncident(p,dt){
 }
 function injure(p,amount,blame=avatar13){
  if(p.removed||p.hp===0||p.carried)return
+ if(blood18&&amount>=8){
+ if(p.flight)p.drop18=amount
+ else mark18(p.X,p.Z,amount)
+ }
  p.hp=Math.max(0,(p.hp??100)-amount)
  p.angry=blame===avatar13?cityTime+14:0;p.strike=cityTime+.7;p.hurt=cityTime+.25
  if(p.hp<=30){
@@ -2991,6 +3050,7 @@ function settle13(p){
  if(b.sh)b.sh.visible=true
  p.m.rotation.x=p.m.rotation.z=0
  p.m.position.y=.07+height11(p.X,p.Z)
+ if(p.drop18){mark18(p.X,p.Z,p.drop18);p.drop18=0}
  p.flight=null;bodies13.delete(p);p.speed=0;p.cool13=cityTime+.48
  if(p===avatar13){
  sync13(p);steer=0;first=p.restore;pitch=p.oldPitch
@@ -3098,16 +3158,17 @@ function collide13(a,b,forced=false){
  a.cool13=b.cool13=cityTime+.48
  let hero=a===avatar13||b===avatar13
  let suspect=culprit14(a,b,nx,nz,ax,az,bx,bz)
- dent14(a,nx,nz,closing,la);dent14(b,-nx,-nz,closing,lb)
+ let dv18=p=>Math.min(closing,J/(p===a?ma:mb))
+ dent14(a,nx,nz,dv18(a),la);dent14(b,-nx,-nz,dv18(b),lb)
  if(car13(a)&&car13(b))for(let p of [a,b])if(p!==avatar13&&p.driver&&closing>8){
- p.injury14=(p.injury14||0)+Math.round(Math.max(0,closing-7)*5.6);p.blame14=suspect
+ p.injury14=(p.injury14||0)+Math.round(Math.max(0,dv18(p)-6)*4.2);p.blame14=suspect
  }
  if(closing>3.5)events14((a.X+b.X)/2,(a.Z+b.Z)/2,suspect)
  for(let p of [a,b])if(p!==avatar13&&!car13(p)){
- injure(p,Math.round(closing*8),suspect);p.m.visible=true
+ injure(p,Math.round(Math.max(0,closing-1.5)*5.2),suspect);p.m.visible=true
  if(!hero)p.angry=0
  }
- if(hero)impact(drive?closing:closing*1.8,b===avatar13?a:b)
+ if(hero)impact(closing,b===avatar13?a:b,drive?dv18(avatar13):closing)
  return true
 }
 function crash13(other){
@@ -3146,12 +3207,12 @@ function nearby13(){
  }
 }
 
-function impact(speed,p){
+function impact(speed,p,change=speed){
  if(cityTime-crashTime<.55)return
  crashTime=cityTime
  if(speed<1.6)return
- shock=Math.min(.35,speed*.018)
- let damage=Math.round(Math.max(0,speed-3)**1.44*.92)
+ shock=Math.min(.29,change*.015)
+ let damage=drive?Math.round(Math.max(0,change-5)**1.4*.55):Math.round(Math.max(0,change-1.5)*5.2)
  tell('衝突　'+Math.round(speed*3.6)+' km/h',1.7)
  harm(damage)
 }
@@ -3222,7 +3283,7 @@ function shade17(){
  if(sun.castShadow!==enabled){sun.castShadow=enabled;stamp17=-1}
  if(!enabled){
  let t=(lastMin/60-6)*pi/12
- sun.target.position.set(0,0,0);if(!shadows17||!quality||light<=.08)sun.position.set(-84*cos(t),Math.max(8,82*sin(t)),36);return
+ sun.target.position.set(0,0,0);sun.position.set(-84*cos(t),Math.max(8,82*sin(t)),36);return
  }
  let X=Math.round(x/4)*4,Z=Math.round(z/4)*4
  if(stamp17===lastMin&&X===X17&&Z===Z17)return
@@ -3454,10 +3515,139 @@ function dashboard10(){
 }
 let cameraPitch=.045,previous="",then=performance.now(),counter=0
 setupControls();tell('スマホでタクシー配車　／　地図で移動先を選択',7)
+// Checkpoints are versioned plain data. Never serialize scene or DOM objects.
+const prefix18='toba.drive.18.'
+let nextAuto18=30,active18=false,loading18=false
+function snapshot18(){
+ if(dead||extraction||avatar13.flight||ride?.flight||hp<=0)return null
+ let [X,Z]=riding?(exitPoint(ride,1.85)||[ride.X+2*cos(ride.a),ride.Z+2*sin(ride.a)]):[x,z]
+ let saved=fleet.filter(q=>q!==ride||!q.driver)
+ return {version:18,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[...seen],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
+ cars:saved.map(q=>({X:q===current?x:q.X,Z:q===current?z:q.Z,a:q===current?face:q.a,i:q.i,kind:q.special|| (q.cab?'taxi':'car'),mine:!!q.mine16,condition:q.condition??100,trip:q.travel10||0,hits:q.dents14?.hits||[],tow:!!q.tow16}))}
+}
+function valid18(d){
+ let n=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b,at=(x,z)=>n(x,-590,2490)&&n(z,-590,590)
+ return d?.version===18&&at(d.X,d.Z)&&n(d.stamp,0,9e15)&&n(d.hp,1,100)&&n(d.minutes,0,1e9)&&[d.face,d.yaw,d.pitch].every(v=>n(v,-1e7,1e7))&&typeof d.first==='boolean'&&Array.isArray(d.goal)&&typeof d.goal[0]==='string'&&d.goal[0].length<70&&at(d.goal[1],d.goal[2])&&Array.isArray(d.seen)&&d.seen.every(i=>Number.isInteger(i)&&i>=0&&i<spots.length)&&Number.isInteger(d.level)&&n(d.level,0,5)&&Array.isArray(d.cars)&&d.cars.length<=500&&Number.isInteger(d.driver)&&n(d.driver,-1,d.cars.length-1)&&d.cars.every(q=>q&&at(q.X,q.Z)&&n(q.a,-1e7,1e7)&&n(q.trip,0,1e10)&&n(q.condition,0,100)&&Number.isInteger(q.i)&&n(q.i,0,5)&&['car','taxi','パトカー','救急車'].includes(q.kind)&&Array.isArray(q.hits)&&q.hits.length<=24&&q.hits.every(h=>h&&['left','right','front','rear'].includes(h.key)&&n(h.x,-3,3)&&n(h.z,-3,3)&&n(h.p,0,1)))
+}
+function read18(slot){
+ try{let d=JSON.parse(localStorage.getItem(prefix18+slot));if(valid18(d))return d}catch{}
+ return null
+}
+function write18(slot){
+ let d=snapshot18()
+ if(!valid18(d))return false
+ try{
+ let s=JSON.stringify(d);localStorage.setItem(prefix18+slot,s)
+ return localStorage.getItem(prefix18+slot)===s
+ }catch{return false}
+}
+function auto18(){
+ if(loading18||dead||!active18||seatOpen||extraction||avatar13.flight||phoneOpen)return
+ nextAuto18=cityTime+30;write18('auto')
+}
+function info18(){
+ for(let name of ['manual','auto']){
+ let d=read18(name),el=$(name+'18')
+ el.disabled=!d
+ let time=d?new Date(d.stamp).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''
+ el.textContent=(name==='auto'?'自動':'手動')+(d?'　'+time+'　HP '+d.hp+'　再開':'　記録なし')
+ }
+}
+function rebuild18(data){
+ let {X,Z,a,i,kind,condition}=data,m=base16.clone(),q={X,Z,a,i,m,condition,active:true,speed:0,mine16:!!data.mine,travel10:data.trip,driver:false}
+ S.add(m)
+ if(kind==='パトカー'||kind==='救急車'){
+ q.med=kind==='救急車';q.light=[];service16(q);q.driver=false;q.seats[0]=null;q.driverParts.forEach(o=>o.visible=false)
+ }else{
+ q.cab=kind==='taxi';paintCar(m,i)
+ if(q.cab)for(let o of m.children.slice(-4))o.visible=true
+ cabin(q)
+ }
+ if(data.hits.length){
+ let d=q.dents14={hits:data.hits.slice()}
+ for(let h of d.hits)d[h.key]=Math.min(1,(d[h.key]||0)+h.p*.84)
+ skin14(m,d)
+ }
+ park(q);fleet.push(q)
+ return q
+}
+function restore18(d){
+ if(!valid18(d))return false
+ if(avatar13.flight)settle13(avatar13)
+ if(drive||riding)leave(true)
+ clear16();clearMarks18();removeTaxi();closeChoice()
+ for(let p of [...tows16]){
+ drop16(moving,p);drop16(moving,p.q);S.remove(p.m,p.q.m)
+ }
+ tows16.length=0
+ for(let p of fleet){bodies13.delete(p);S.remove(p.m)}
+ fleet.length=0
+ let cars=d.cars.map(rebuild18)
+ let goal=spots.find(o=>o[1]===d.goal[1]&&o[2]===d.goal[2])||d.goal.slice(0,3)
+ warp(d.X,d.Z,d.face,goal)
+ if(d.driver>=0)finishSeat(cars[d.driver],0)
+ for(let [i,q] of cars.entries())if(d.cars[i].tow&&q.condition===0)requestTow16(q)
+ minutes=d.minutes;lastMin=-1;stamp17=-1;hp=d.hp;seen=new Set(d.seen)
+ first=d.first;yaw=d.yaw;pitch=d.pitch;face=d.face;flash=shock=0;immune=cityTime+3
+ if(d.level)crime16(d.level)
+ $('cam').textContent=first?'三人称':'一人称'
+ planned8=null;oldX8=-9999;lastX=-9999;previous='';counter=0
+ phoneOpen=false;$('phone8').hidden=true;halt();setupControls();active18=true;nextAuto18=cityTime+30
+ tell('セーブから再開　発見 '+seen.size+' / '+spots.length,3)
+ return true
+}
+function load18(d){
+ if(!valid18(d)){$('info18').textContent='このデータは読み込めません。';return}
+ if(dead||avatar13.flight||extraction)return
+ if(!confirm('今の進行を終了し、記録した地点から再開しますか？'))return
+ let s=JSON.stringify(d)
+ try{
+ sessionStorage.setItem(prefix18+'resume',s)
+ if(sessionStorage.getItem(prefix18+'resume')===s){
+ loading18=true;location.reload();return
+ }
+ }catch{loading18=false}
+ restore18(d)
+}
+$('save18').onclick=()=>{
+ if(read18('manual')&&!confirm('手動セーブを上書きしますか？'))return
+ let ok=write18('manual');info18()
+ $('info18').textContent=ok?'手動セーブ完了　発見 '+seen.size+' / '+spots.length:'端末保存ができません。ファイル保存をお試しください。'
+}
+for(let k of ['auto','manual'])$(k+'18').onclick=()=>load18(read18(k))
+$('export18').onclick=()=>{
+ let d=snapshot18()
+ if(!valid18(d)){$('info18').textContent='停止してからもう一度お試しください。';return}
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}))
+ a.download='TobaDrive_'+d.stamp+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+$('import18').onclick=()=>$('file18').click()
+$('file18').onchange=async e=>{
+ let f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{if(f.size>1500000)throw Error();load18(JSON.parse(await f.text()))}catch{$('info18').textContent='セーブ用のJSONファイルを選んでください。'}
+}
+if(typeof window!=='undefined'){
+ window.addEventListener('pagehide',auto18)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)auto18()})
+}
+function boot18(){
+ let d
+ try{d=JSON.parse(sessionStorage.getItem(prefix18+'resume'));sessionStorage.removeItem(prefix18+'resume')}catch{}
+ if(valid18(d))restore18(d)
+ else if(read18('manual')||read18('auto'))tell('スマホの「セーブ・再開」から続きが遊べます',7)
+}
+
 function tick(now){
  let dt=Math.min(.18,(now-then)/1000);then=now;requestAnimationFrame(tick);if(dead)return fall12(dt)
  if(!panel.hidden){previous="";counter=0;return}
  for(let rem=dt;rem>0&&!dead;rem-=.06)simulate(Math.min(rem,.06))
+ effects18(dt)
+ if(!dead&&!phoneOpen&&!seatOpen){
+ if(drive||riding||Math.abs(x-131)+Math.abs(z+108)>1||seen.size||hp<100)active18=true
+ if(active18&&cityTime>=nextAuto18)auto18()
+ }
  if(dead)return fall12(0);if(phoneOpen||seatOpen||extraction){v=0}
  let a=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),f=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),len=Math.max(1,hypot(a,f)),boost=sprint||keys.ShiftLeft
  a/=len;f/=len
@@ -3531,5 +3721,5 @@ function tick(now){
  if(frame!==previous){visibleArea();shade17();dashboard10();R.render(S,C);previous=frame}
 
 }
-tick(then)
+boot18();tick(then)
 </script></html>
