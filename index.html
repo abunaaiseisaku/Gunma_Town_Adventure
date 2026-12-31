@@ -2040,8 +2040,48 @@ function respawn(){
  tell(spot.name+'で復活しました　HP 100')
 }
 $('restart8').onclick=respawn
+// Nearby witnesses react to accidents and fights, without overriding collision physics.
+const incidentMemory=[];
+function reportIncident(X,Z,radius=24,intensity=1){
+ if(!Number.isFinite(X)||!Number.isFinite(Z))return;
+ incidentMemory.push({X,Z,radius,until:cityTime+10,intensity});
+ if(incidentMemory.length>12)incidentMemory.shift();
+ for(const w of walkers){
+  if(w.isCorpse||w.deadUntil||w.pull)continue;
+  const d=Math.hypot(w.X-X,w.Z-Z);
+  if(d>radius)continue;
+  // People closest to the event react first; distant witnesses may hesitate.
+  w.panicUntil=Math.max(w.panicUntil||0,cityTime+5+intensity*2+Math.random()*3);
+  w.panicX=X;w.panicZ=Z;
+  w.panicDelay=cityTime+Math.random()*(d>radius*.65?1.2:.5);
+  w.angry=0;w.returning=false;
+ }
+}
+function fleeIncident(p,dt){
+ if(!(p.panicUntil>cityTime)||p.isCorpse||p.deadUntil||p.pull)return false;
+ if((p.physVX||0)**2+(p.physVZ||0)**2>.09)return true;
+ if(cityTime<(p.panicDelay||0))return true;
+ const dx=p.X-p.panicX,dz=p.Z-p.panicZ;
+ let a=Math.atan2(dx,-dz);
+ if(Math.hypot(dx,dz)<.3)a=p.i*2.399;
+ // Try alternate paths when a wall or another obstacle blocks the escape.
+ const choices=[0,.45,-.45,1.0,-1.0,1.6,-1.6,Math.PI];
+ const speed=2.8+(p.i%4)*.18;
+ let best=null,score=-Infinity;
+ for(const offset of choices){
+  const heading=a+offset,nx=p.X+Math.sin(heading)*speed*dt,nz=p.Z-Math.cos(heading)*speed*dt;
+  if(hit(nx,nz,.3)||occupied(nx,nz,.3))continue;
+  const away=(nx-p.panicX)**2+(nz-p.panicZ)**2;
+  const value=away-Math.abs(offset)*1.8;
+  if(value>score){score=value;best={nx,nz,heading};}
+ }
+ if(best){placePerson(p,best.nx,best.nz,best.heading,Math.sin(cityTime*14+p.i));p.m.rotation.x=.08;}
+ else placePerson(p,p.X,p.Z,a,0);
+ return true;
+}
 function injure(p,amount){
  if(p.deadUntil)return
+ reportIncident(p.X,p.Z,22,1)
  p.hp=Math.max(0,(p.hp??100)-amount);p.angry=cityTime+14;p.hurt=cityTime+.25
  p.strike=Math.max(p.strike||0,cityTime+.56);rival=p
  if(!p.hp){p.deadUntil=Infinity;p.isCorpse=true;p.angry=0;p.pull=null;rival=null;p.m.visible=true;p.corpseTilt=Math.random()<.5?1:-1;tell('NPCが死亡しました')}
@@ -2071,6 +2111,7 @@ function updatePerson(p,dt){
   p.m.visible=true;
   return;
  }
+ if(fleeIncident(p,dt))return;
  if(p.pull){
  let {start,X,Z,src}=p.pull,t=Math.min(1,(cityTime-start)/1.15),q=t*t*(3-2*t)
  placePerson(p,src.X+(X-src.X)*q,src.Z+(Z-src.Z)*q,src.a-pi/2,sin(t*10))
@@ -2208,6 +2249,10 @@ function restoreVehicleDamage(p){
  if(p.crumple){for(const mesh of p.crumple.parts){mesh.geometry.dispose();p.m.remove(mesh)}p.crumple=null;}
 }
 function impact(speed,p){
+ if(speed>2.2){
+  const ix=p?.X??p?.m?.position.x??x,iz=p?.Z??p?.m?.position.z??z;
+  reportIncident(ix,iz,Math.min(35,17+speed*.7),Math.min(2,speed/8));
+ }
  if(cityTime-crashTime<.18&&!p?.limbs)return
  crashTime=cityTime
  if(p&&p.limbs)injure(p,Math.max(5,Math.round(speed*9)))
