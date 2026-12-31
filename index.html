@@ -2135,12 +2135,13 @@ function collisionImpulse(body,speed){
  let forwardX=Math.sin(face),forwardZ=-Math.cos(face);
  let nx=dx/d,nz=dz/d;
  let direction=Math.sign(nx*forwardX+nz*forwardZ)||1;
- let strength=Math.min(29,Math.max(5,speed*1.25));
+ // Approximate momentum transfer with finite contact time and strong ground friction.
+ let strength=Math.min(6.5,Math.max(0,(speed-.6)*.27));
  let pedestrian=!!body.limbs;
  addImpulse(body,(nx*.55+forwardX*.45*direction)*strength*(pedestrian?1:.72),
  (nz*.55+forwardZ*.45*direction)*strength*(pedestrian?1:.72),
- (Math.random()-.5)*strength*(pedestrian?.17:.045));
- if(pedestrian){body.physFall=Math.min(1.15,.35+speed*.045);body.physAir=Math.min(1.2,speed*.075);}
+ (Math.random()-.5)*strength*(pedestrian?.045:.025));
+ if(pedestrian){body.physFall=Math.min(.85,.18+speed*.018);body.physAir=0;}
  else {body.speed=Math.max(0,(body.speed||0)*.25);body.stunned=cityTime+1.8;}
  shock=Math.max(shock,Math.min(.5,speed*.022));
 }
@@ -2158,16 +2159,17 @@ function stepImpulses(dt){
    if(body.limbs){body.physDX=(body.physDX||0)+vx*dt;body.physDZ=(body.physDZ||0)+vz*dt;}
    body.X=X;body.Z=Z;body.m.position.x=X;body.m.position.z=Z;
   }else {vx*=-.27;vz*=-.27;}
-  body.physVX=vx*Math.exp(-dt*(body.limbs?1.25:1.75));
-  body.physVZ=vz*Math.exp(-dt*(body.limbs?1.25:1.75));
+  body.physVX=vx*Math.exp(-dt*(body.limbs?5.5:2.8));
+  body.physVZ=vz*Math.exp(-dt*(body.limbs?5.5:2.8));
   body.physSpin=spin*Math.exp(-dt*3);
   body.m.rotation.y+=spin*dt;
   if(body.limbs){
-   body.m.rotation.z=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*1.15;
-   body.m.rotation.x=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*.38;
+   body.m.rotation.z=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*.75;
+   body.m.rotation.x=Math.sin(Math.min(1,body.physFall||0)*Math.PI*.5)*.25;
    body.physFall=Math.max(0,(body.physFall||0)-dt*.7);
    body.physAir=Math.max(0,(body.physAir||0)-dt);
-   body.m.position.y+=Math.sin(Math.PI*Math.min(1,body.physAir||0))*.55;
+   // No accumulated vertical displacement: contact remains on the ground.
+   body.m.position.y=body.physBaseY??(body.physBaseY=body.m.position.y);
   }else body.m.rotation.z=Math.max(-.12,Math.min(.12,spin*.045));
  }
 }
@@ -2220,7 +2222,7 @@ function impact(speed,p){
   // Apply equal-and-opposite collision impulse to the player's car.
   let px=p?.X??p?.m?.position.x??(x+Math.sin(face)),pz=p?.Z??p?.m?.position.z??(z-Math.cos(face));
   let nx=px-x,nz=pz-z,dist=Math.hypot(nx,nz)||1;nx/=dist;nz/=dist;
-  let strength=Math.min(22,Math.max(2,speed*.68));
+  let strength=Math.min(9,Math.max(0,speed*.32));
   playerPhysVX-=nx*strength;playerPhysVZ-=nz*strength;
   playerPhysSpin+=(Math.random()-.5)*Math.min(2.4,speed*.12);
  }
