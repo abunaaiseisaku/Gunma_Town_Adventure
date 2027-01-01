@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>群馬高専から新前橋駅へ｜鳥羽町ドライブ</title>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>群馬高専から新前橋駅へ｜鳥羽町ドライブ</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#86c5e5;color:white;font:600 14px system-ui,sans-serif}#game,#ui,#look,#panel,#rotate{position:fixed;inset:0}#ui{margin:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left));pointer-events:none}
@@ -134,8 +134,40 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
   <div id="bar19"><button id="again19">撮影に戻る</button><button id="prev19" aria-label="前の写真">‹</button><span id="count19"></span><button id="next19" aria-label="次の写真">›</button><button class="hot" id="save19">写真を保存</button></div>
  </div>
 </div>
-<div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><button id=camera19><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="11" r="4"/></svg>カメラ<span>撮影・写真を見る　›</span></button><details id=record18><summary>セーブ・再開</summary><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人や交通は再生成されます。</p></details><h2>車両サービス</h2><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p><strong>タクシー配車</strong><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p><span id=quote22></span><br>初乗り1kmまで500円、以降250mごとに100円。迎車無料。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・T 会話・B 服屋・G 奪う・F 攻撃・P スマホ・1〜4 シフト（P・R・N・D）・W 加速・S 制動</p><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
-<div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
+<style>#phone8{--ph:min(94vh,570px);--pw:clamp(226px,55vh,310px);background:#04122185;backdrop-filter:blur(5px)}
+#phone8 #device8{width:var(--pw);height:var(--ph);padding:0;border:6px solid #0b1018;border-radius:33px;overflow:hidden;position:relative;background:radial-gradient(circle at 76% 32%,#fff3ba 0 6%,transparent 6.3%),linear-gradient(167deg,#214479,#9ba8d4 28%,#ffb681 46%,#27547e 75%);box-shadow:0 0 0 2px #98a1ae,0 16px 60px #000a}
+#home24{position:absolute;inset:26px 0 20px;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden}
+#home24:before,#home24:after{content:'';position:absolute;inset:20% -10% -10%;background:linear-gradient(#466490,#172f59);clip-path:polygon(0 32%,18% 20%,34% 29%,58% 10%,73% 23%,90% 12%,100% 19%,100% 100%,0 100%)}
+#home24:after{background:linear-gradient(#226584,#071832);clip-path:polygon(0 44%,24% 26%,53% 45%,90% 30%,100% 23%,100% 100%,0 100%)}
+#top24{position:relative;display:flex;align-items:center;justify-content:space-between;padding:6px 16px;font:600 11px system-ui;height:27px}
+#top24 i{background:#090e17;width:31%;border-radius:20px;height:16px;position:absolute;left:34.5%}
+#widget24,#apps24{position:relative;z-index:1;text-align:center;text-shadow:0 2px 6px #14284280}
+#widget24{display:grid;justify-items:center;gap:2px}
+#widget24 b{font:500 clamp(33px,11vh,60px)/1.08 system-ui;letter-spacing:-2px}
+#widget24 small{letter-spacing:1px;color:white;font-size:11px}
+#funds24{background:#10233e82;border:1px solid #ffffff42;border-radius:32px;padding:4px 12px;font-size:12px}
+#apps24{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,3vh,24px) 0;margin:0 7px}
+#device8 #apps24 button{background:none;border:0;box-shadow:none;display:grid;justify-items:center;color:#fff;gap:4px;padding:0;margin:0;font:600 11px system-ui;text-shadow:0 1px 4px #0008}
+#apps24 i{display:grid;place-items:center;background:linear-gradient(#ffffff31,transparent),var(--bg);box-shadow:inset 0 1px 1px #ffffff6b,0 4px 9px #10264559;border-radius:26%;width:clamp(36px,12vh,59px);aspect-ratio:1}
+#apps24 button:active i{transform:scale(.91)}
+#apps24 svg{width:61%;height:61%}
+#device8 #bar24{position:absolute;bottom:0;left:25%;width:50%;height:22px;background:none;border:0;box-shadow:none;padding:0}
+#bar24:before{content:'';display:block;width:80%;height:4px;border-radius:6px;background:white;margin:auto}
+#phone8 #exit8{position:absolute;left:calc(50% + var(--pw)/2 + 14px);top:calc(50% - var(--ph)/2 + 8px);width:41px;height:41px;padding:0;border-radius:100%;font-size:24px}
+#pages24{position:absolute;inset:27px 0 0;background:#102033;padding-bottom:22px;display:flex;flex-direction:column}
+#pages24 header{display:flex;align-items:center;height:38px;border-bottom:1px solid #ffffff22;flex-shrink:0;gap:10px}
+#pages24 #back24{color:#81d3ff;background:none;border:0;box-shadow:none}
+#content24{padding:10px 12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:12px;line-height:1.55}
+#content24 p{margin:6px 0}
+#device8 #content24 button,#device8 #destination8{width:100%;margin:4px 0;float:none}
+#device8 #destination8{font-size:16px}
+#device8 #live9{height:auto;max-height:none}
+#device8 button,#device8 select,#device8 a{touch-action:manipulation}
+@media(max-height:325px){#widget24 b{font-size:26px}#apps24{row-gap:4px}#home24{inset:23px 0 17px}}
+</style><div id=phone8 class=shade8 hidden><div id=device8>
+<div id=top24><b id=time24></b><i></i><svg viewBox="0 0 44 13" width=43 height=13 fill="currentColor"><path d="M0 11V9h3v2zm5 0V7h3v4zm5 0V4h3v7zm5 0V1h3v10zm27-7h2v4h-2z"/><rect x="23" y="1" width="17" height="10" rx="2" stroke="currentColor" fill="none"/><rect x="25" y="3" width="12" height="6" rx="1"/></svg></div>
+<div id=home24><div id=widget24><small id=day24></small><b id=bigTime24></b><span id=funds24></span></div><div id=apps24><button id=taxiApp24 style="--bg:#ffb730"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v-5l3-6h12l3 6v5H3ZM3 12h18M7 17v2m10-2v2M10 3h4M6 14.5h2m8 0h2"/></svg></i>タクシー</button><button id=camera19 style="--bg:#4e617d"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6h5l2-3h6l2 3h5v14H2Z"/><circle cx="12" cy="13" r="4"/></svg></i>カメラ</button><button id=navApp24 style="--bg:#23b997"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15m8-12v15"/></svg></i>マップ</button><button id=towApp24 style="--bg:#f27054"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 16V7h6l3 5v4h11M4 11h4m4 1 6-8 3 2v4q0 3-3 1"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i>レッカー</button><button id=saveApp24 style="--bg:#508bf5"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h13l4 4v14H4ZM8 3v6h8V3M8 21v-8h9v8"/></svg></i>セーブ</button><button id=settingsApp24 style="--bg:#83889f"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></i>設定</button></div></div><div id=pages24 hidden><header><button id=back24>‹ 戻る</button><b id=title24></b></header><main id=content24><section id=taxiPage24 hidden><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p><span id=quote22></span><br>初乗り1kmまで500円、以降250mごとに100円。迎車無料。</p></section><section id=towPage24 hidden><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p></section><section id=savePage24 hidden><div id=record18><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人とタクシーの移動は再開時にリセットされます。</p></div></section><section id=settingsPage24 hidden><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。ギアはタップで選択。走行中でも降車できます。タクシーは乗車後に行き先を選択。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・T 会話・B 服屋・G 奪う・F 攻撃・P スマホ・1〜4 シフト（P・R・N・D）・W 加速・S 制動</p><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></section></main></div>
+<button id=bar24 aria-label="ホームに戻る"></button></div><button id=exit8 aria-label="スマホを閉じる">×</button></div><div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
 <canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=speech23 hidden></div><div id=ui><div id=inter22><button id=shop22 hidden>服屋に入る</button><button id=chat22 hidden>話しかける</button><button id=loot22 hidden>所持金を奪う</button></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=wallet22></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=jump21 class=round>ジャンプ</button><div id=at23 hidden><button id=atP>P</button><button id=atR>R</button><button id=atN>N</button><button id=atD>D</button></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　09</small><h2>行き先を選択</h2><div id=places></div></aside></div>
 <div id=rotate><b>↻</b>スマホを横向きにしてください<p>画面の回転ロックを解除して遊んでね</p></div>
@@ -1769,7 +1801,7 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域','高精細'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%4;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent=rangeLabel();resize();shadowSize21()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v23.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v24.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -1845,25 +1877,61 @@ function exitPoint(p,side){
  if(!hit(X,Z,.36)&&![...fleet,...traffic,...cabs,...units14,...tows16].some(q=>q!==p&&q.active!==false&&q!==current&&carContains(q,X,Z,.36)))return [X,Z]
  }
 }
+function waiting24(){return !!(riding&&ride&&taxi===ride&&ride.driver&&ride.dest==null)}
+function taxiForm24(){
+ let waiting=waiting24(),idx=destinations8.findIndex(d=>d[0].includes(target[0]))
+ $('destination8').hidden=!waiting
+ $('destination8').disabled=!waiting
+ $('destination8').value=String(waiting&&idx>=0?idx:6)
+ $('call8').disabled=drive||(riding&&!waiting)
+ $('call8').textContent=waiting?'ここへ出発':drive||riding?'乗車中':taxi?'配車をキャンセル':'最寄りの車を呼ぶ'
+ $('live9').hidden=$('scope9').hidden=waiting
+ if(waiting)quote22()
+ else $('quote22').textContent=taxi?'到着後、助手席か後部座席へ':'行き先は乗車してから選択'
+}
+function depart24(){
+ if(!waiting24())return
+ let i=Number($('destination8').value),d=destinations8[i]
+ if(!d)return
+ let r=cabPath(ride.X,ride.Z,d[1],d[2]),cost=fare22(r.len)
+ if(money22<cost){$('quote22').textContent='残高不足　あと '+yen22(cost-money22)+' 必要です';return}
+ let p=ride
+ p.dest=i;p.stopNow=false;target=d.slice(0,3)
+ routeCab(p,d[1],d[2],'乗車中')
+ money22-=500;active18=true;meter22={p,paid:500,t:0,distance:0}
+ phone8(false);tell(d[0]+' に向けて出発',4)
+}
+function coast24(dt){
+ for(let p of fleet){
+ if(!p.roll24)continue
+ if(p===current||p.flight||p.tow16||p.condition===0){p.roll24=0;p.speed=0;continue}
+ let n=Math.ceil(Math.abs(p.roll24)*dt/.24)||1
+ for(let i=0;i<n;i++){
+ let k=p.roll24*dt/n,X=p.X+sin(p.a)*k,Z=p.Z-cos(p.a)*k
+ if(blocked13(p,X,Z,p.a)){dent14(p,Math.sign(k)*sin(p.a),-Math.sign(k)*cos(p.a),Math.abs(p.roll24));p.roll24=0;break}
+ p.X=X;p.Z=Z
+ p.roll24=Math.sign(k)*Math.max(0,Math.abs(p.roll24)-dt*6.8/n)
+ }
+ p.speed=Math.abs(p.roll24);park(p)
+ }
+}
+
 function leave(force=false){
  if(!force&&(avatar13.flight||ride?.flight))return
  if(!drive&&!riding)return
  let p=drive?current:ride
- if(riding&&p.speed>.35&&!force){p.stopNow=true;tell('停車します　停止後にもう一度降車');return}
- if(drive&&!force&&shift23!=="P"){tell("停止して P に入れてから降車");return}
- if(drive&&Math.abs(v)>.55&&!force){tell('ブレーキで停車してから降車');return}
  if(drive)Object.assign(p,{X:x,Z:z,a:face})
  let out=exitPoint(p,seat===1||seat===2?-1.72:1.72)
  if(!out&&!force){tell('降りられる場所がありません');p.stopNow=false;return}
- let wasDriving=drive
+ let wasDriving=drive;if(drive&&!force&&Math.abs(v)>.15){p.roll24=v;p.speed=Math.abs(v)}
  if(drive){park(p);drive=false;current=null;car=normal16;car.visible=false}
  p.seats[seat]=null;showSeats(p);seat=-1;ride=null;riding=false;p.stopNow=false
  if(p===taxi)taxi=null
- if(p.cab&&p.driver)roam(p)
+ if(p.cab&&p.driver){p.dest=null;roam(p)}
  if(out)[x,z]=out
  halt();clearControls();setupControls();previous='';counter=0
  yaw=face=p.cab&&hypot(x-2054,z+334)<35?-2.17:p.a
- tell(meter22?'タクシー運賃 '+yen22(meter22.paid)+'　走行 '+Math.round(meter22.distance)+' m':wasDriving?'ここに駐車しました':'降車しました');meter22=null
+ tell(meter22?'タクシー運賃 '+yen22(meter22.paid)+'　走行 '+Math.round(meter22.distance)+' m':wasDriving&&!p.roll24?'ここに駐車しました':'降車しました');meter22=null
 }
 function closeChoice(){
  $('seats9').hidden=true;seatOpen=false;chooser=null;clearControls()
@@ -1881,9 +1949,7 @@ function mode(){
  $('seatNote').textContent=p.driver?'運転席を選ぶと、運転手を車外に引き出します。':'運転するには右前の席を選択'
  for(let i=0;i<4;i++){
  if(p.cab&&p.driver&&!riding){
- let d=p===taxi?destinations8[p.dest]:null
- let cost=d?fare22(cabPath(p.X,p.Z,d[1],d[2]).len):500
- $('seatNote').textContent=(d?'目的地まで '+yen22(cost):'巡回中　初乗り ¥500')+' ／ 所持金 '+yen22(money22)+'　運転席は運転手を降ろします'
+ $('seatNote').textContent='助手席・後部座席で行き先を選択　初乗り ¥500'
  }
  let b=$('seat'+i);b.textContent=labels[i]+'　'+(p.seats[i]==='npc'?'運転手':p.seats[i]==='me'?'あなた':'空席')
  b.disabled=p.seats[i]==='me'||p.condition===0
@@ -1911,22 +1977,18 @@ function takeSeat(i){
  finishSeat(p,i)
 }
 function finishSeat(p,i){
- if(i!==0&&p.cab&&p.driver&&ride!==p){
- let d=p===taxi?destinations8[p.dest]:null
- let cost=d?fare22(cabPath(p.X,p.Z,d[1],d[2]).len):500
- if(money22<cost){closeChoice();tell('運賃が '+yen22(cost-money22)+' 足りません');return}
- money22-=500;active18=true;meter22={p,paid:500,t:d?0:p.t,distance:0}
- }else if(i===0)meter22=null
+ let choose24=i!==0&&p.cab&&p.driver&&ride!==p
+ if(i===0)meter22=null
  if(ride){ride.seats[seat]=null;showSeats(ride)}
  let change=ride===p;ride=null;riding=false
  closeChoice()
  if(p!==taxi&&taxi)removeTaxi()
  if(i===0){
  if(units14.includes(p)){parkUnit16(p,true);crime16()}
- p.mine16=true
+ p.mine16=true;p.roll24=0;p.speed=0
  car=p.special||p.size23?p.m:normal16
  if(p.driver||p.parked){
- if(p.worker&&!p.worker.hidden10){let w=p.worker;w.parcel.visible=w.tape.visible=false;w.update=()=>placePerson(w,w.X,w.Z,p.a,0);w.angry=cityTime+13;w.strike=cityTime+1}
+ if(p.worker&&!p.worker.hidden10&&!p.worker.inside24){let w=p.worker;w.parcel.visible=w.tape.visible=false;w.update=()=>placePerson(w,w.X,w.Z,p.a,0);w.angry=cityTime+13;w.strike=cityTime+1}
  p.parked=false;p.driver=false;p.active=true
  for(let list of [moving,traffic,cabs]){let j=list.indexOf(p);if(j>=0)list.splice(j,1)}
  fleet.push(p);p.stopNow=false;p.speed=0
@@ -1934,16 +1996,16 @@ function finishSeat(p,i){
  }
  shift23="P";reverse=false;steer=0;current=p;drive=true
  paintCar(car,p.i);skin14(car,p.dents14);playerTrim.forEach(o=>o.visible=!!p.cab)
- tell('ブレーキを押しながら D で前進・R で後退',3)
+ tell('タップで切替　D 前進・R 後退・P 駐車',3)
  }else{
  ride=p;riding=true
- if(p.cab&&p.driver&&!change&&p===taxi){
- let dest=destinations8[p.dest];target=[dest[0],dest[1],dest[2]]
- routeCab(p,dest[1],dest[2],'乗車中');tell(dest[0]+' に向けて出発',4)
+ if(choose24){
+ taxi=p;p.dest=null;p.stopNow=true;p.speed=0;p.state='行き先選択';p.ready=false
  }else tell(labels[i]+' に乗車しました')
  }
  seat=i;p.seats[i]='me';showSeats(p);v=0;x=p.X;z=p.Z;face=yaw=p.a
  first=false;pitch=.12;$('cam').textContent='一人称';setupControls();previous='';counter=0
+ if(choose24){phone8(true);app24('taxi');paintPhone()}
 }
 $('cancel9').onclick=closeChoice
 for(let i=0;i<4;i++)$('seat'+i).onclick=()=>takeSeat(i)
@@ -2262,17 +2324,11 @@ function npcBrakeStep(p,dt,freeDistance,limit,accel=2.3,decel=6.8){
  return Math.max(0,(v+next)*.5*dt);
 }
 function simulate(dt){
- cityTime+=dt;daylight10(dt);updateLights()
+ cityTime+=dt;daylight10(dt);updateLights();coast24(dt)
  let [self,off]=nearest(x,z)
  for(let p of traffic){
- if(resume13(p,dt))continue
- let {s,dir}=p,outer=!p.jobs&&p.i%2===1
- if(!p.active){
- let spawn=dir===1?17:2652
- if(Math.abs(self-spawn)<10||traffic.some(q=>q.active&&q.dir===dir&&Math.abs(q.s-spawn)<25))continue
- p.active=true;p.passed.clear();p.wait=0;s=p.s=spawn;p.speed=0
- }
- if(p.jobs&&!p.goal&&(s===17||s===2652))nextJob(p,s+dir*93)
+ if(resume13(p,dt)||turn24(p,dt))continue
+ let {s,dir}=p,outer=false
  job10(p,dt)
  let gap=p.parked||p===chooser||p.stopNow||p.boarding||p.stunned>cityTime?0:redGap(s,dir)
  if(p.goal)gap=Math.min(gap,(p.goal-s)*dir);
@@ -2303,28 +2359,33 @@ function simulate(dt){
  }
  let bend=Math.abs(angle(bearing(s+dir*14)-bearing(s)))
  let limit=(s<1090?7.4:s>2570?6:10.6)*(p.size23?.mass>3000?.81:1)
- gap=Math.max(0,gap)
+ gap=Math.max(0,Math.min(gap,dir>0?2654-s:s-15))
  let speed=Math.min(bend>.45?4.2:limit,Math.sqrt(6*gap),gap*2)
  let dist14=npcBrakeStep(p,dt,gap,limit);p.speed=Math.min(speed,p.speed);p.s+=dir*Math.min(gap,dist14,p.speed*dt)
- if(p.s>2654||p.s<15){
- if(p===ride||p===chooser){p.s=Math.max(15,Math.min(2654,p.s));p.stopNow=true;p.speed=0}
- else{p.goal=null;p.depart=null;p.active=false;p.m.visible=false;continue}}
+ if((dir>0?2654-p.s:p.s-15)<.035&&!p.parked&&!p.stopNow&&p!==chooser){
+ p.s=dir>0?2654:15;p.goal=null;p.depart=null;p.turn24={phase:0};p.speed=0
+ }
  let [X,Z,a]=trafficPoint(p.s,dir,outer)
  let u=Math.max(0,1-Math.min(Math.abs((p.goal??-900)-p.s),Math.abs((p.depart??-900)-p.s))/13)
  if(u>0){
- let offset=(lane(p.s)+.96-laneOffset11(p.s))
+ let offset=lane(p.s)+(p.toHome24||p.fromHome24&&Math.abs(p.depart-p.s)<13?1.56:.96)-laneOffset11(p.s)
  X-=cos(a)*offset*u*u*(3-2*u);Z-=sin(a)*offset*u*u*(3-2*u)
  a+=(Math.abs(p.depart-p.s)<13?1:-1)*Math.atan(offset*6*u*(1-u)/13)
  }
  if(p.goal&&!p.parked&&Math.abs(p.goal-p.s)<.045&&p!==chooser&&!p.stopNow){p.s=p.goal;p.speed=0;startJob(p)}
  p.X=X;p.Z=Z;p.a=a
- p.m.visible=hypot(X-x,Z-z)<sizes[quality];if(p===starter)for(let o of p.driverParts)o.visible=p.driver&&!p.boarding&&extraction?.p!==p
+ p.m.visible=showCar24(X,Z);if(p===starter)for(let o of p.driverParts)o.visible=p.driver&&!p.boarding&&extraction?.p!==p
  if(p.m.visible){
  p.m.position.set(X,lift(p.s)+.075,Z);p.m.rotation.order='YXZ';p.m.rotation.y=-a;p.m.rotation.x=grade(p.s)*dir
  for(let o of p.lights)o.material.color.setHex(speed<limit*.7?0xff2112:0x9d231b)
  }
  }
- for(let p of walkers)updatePerson(p,dt);updateTaxi(dt);nearby13();if(!dead){physics13(dt);response14(dt)}
+ for(let p of walkers)updatePerson(p,dt)
+ if(!homesReady24){
+ for(let p of civilians24){p.resident24=true;house24(p.id20,p.X,p.Z)}
+ homesReady24=true
+ }
+ updateTaxi(dt);nearby13();if(!dead){physics13(dt);response14(dt)}
 }
 // At the gate, a pedestrian approaches the stopped vehicle before it joins the lane.
 let starter=traffic[0],driver7=person(starter.id20=profile20())
@@ -2488,6 +2549,7 @@ function cabAt(p,t){
 }
 const patrol=[[125,-108],[405,-60],[850,-102],[1506,-42],[2053.9,-334.3],[1506,-42],[...onRoad(2180)],[2084.6,-190.8],[...onRoad(2180)],[...onRoad(1400)],[...onRoad(840)],[30,-78]]
 function roam(p){
+ p.stopNow=false;
  p.index=(p.index+1)%patrol.length
  routeCab(p,...patrol[p.index],'巡回')
 }
@@ -2506,24 +2568,48 @@ for(let [i,[X,Z,k]] of [[...onRoad(64),10],[31,-76,11],[...onRoad(614),1],[...on
  cabin(p);moving.push(p);cabs.push(p);roam(p)
 }
 function freeCabs(){return cabs.filter(c=>!c.flight&&!c.merge13&&c.driver&&c!==ride&&c!==chooser&&c.state==='巡回').sort((a,b)=>hypot(a.X-x,a.Z-z)-hypot(b.X-x,b.Z-z))}
+function app24(name=''){
+ let titles={taxi:'タクシー配車',tow:'レッカー',save:'セーブ・再開',settings:'操作・設定'}
+ $('home24').hidden=!!name;$('pages24').hidden=!name
+ for(let key of Object.keys(titles))$(key+'Page24').hidden=key!==name
+ $('title24').textContent=titles[name]||''
+ $('content24').scrollTop=0
+}
+function clock24(){
+ $('time24').textContent=$('bigTime24').textContent=clockLabel
+ $('day24').textContent='鳥羽町　·　'+(Math.floor(minutes/1440)+1)+'日目'
+ $('funds24').textContent='所持金　'+yen22(money22)
+}
+for(let a of ['taxi','tow','settings','save'])$(a+'App24').onclick=()=>{app24(a);paintPhone()}
+$('navApp24').onclick=()=>{phone8(false);menu(true)}
+$('back24').onclick=()=>app24()
+$('bar24').onclick=()=>{$('pages24').hidden?phone8(false):app24()}
+if(typeof window!=='undefined'){
+ let tap24=null
+ document.addEventListener('dblclick',e=>e.preventDefault(),{capture:true,passive:false})
+ document.addEventListener('touchend',e=>{
+ if(e.touches.length||e.changedTouches.length!==1){tap24=null;return}
+ let a=e.changedTouches[0],prev=tap24
+ tap24={t:e.timeStamp,x:a.clientX,y:a.clientY}
+ if(prev&&e.timeStamp-prev.t<350&&hypot(prev.x-a.clientX,prev.y-a.clientY)<32&&!e.target.closest('button,select,input,a,summary'))e.preventDefault()
+ },{capture:true,passive:false})
+}
+
 function phone8(on){
  if(dead||extraction||seatOpen||avatar13.flight)return
  phoneOpen=on;$('phone8').hidden=!on;clearControls()
  if(!on)return
- info18();$('info18').textContent='自動セーブはプレイ中30秒ごと';
+ app24();clock24();info18();$('info18').textContent='自動セーブはプレイ中30秒ごと';
  $('destination8').innerHTML=destinations8.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')
- let idx=destinations8.findIndex(d=>d[0].includes(target[0]))
- $('destination8').value=String(taxi?taxi.dest:idx>=1?idx:6)
- $('destination8').disabled=!!taxi||drive||riding
- $('call8').disabled=drive||riding
- $('call8').textContent=drive||riding?'乗車中':taxi?'配車をキャンセル':'最寄りの車を呼ぶ'
- quote22();paintPhone()
+ taxiForm24();paintPhone()
 }
 let wide9=true
 $('scope9').onclick=()=>{wide9=!wide9;paintPhone()}
 function paintPhone(){
- phoneTow16()
+ clock24();phoneTow16()
+ if($('taxiPage24').hidden)return
  let c=$('live9').getContext('2d'),p=taxi||freeCabs()[0],W=600,H=256,k=wide9?W/3072:.99
+ if(waiting24()){$('status8').textContent='どちらまで行きますか？';return}
  $('scope9').textContent=wide9?'周辺を見る':'全域を見る'
  $('status8').textContent=p?'T'+p.id+'　'+p.state+'　現在地から '+Math.round(hypot(p.X-x,p.Z-z))+' m':'空車なし'
  c.fillStyle='#19394a';c.fillRect(0,0,W,H)
@@ -2541,13 +2627,13 @@ function removeTaxi(){
  let p=taxi;taxi=null
  if(p.driver&&p!==ride)roam(p)
 }
-function requestTaxi(dest){
+function requestTaxi(){
  if(drive||dead||riding)return
  phone8(false)
  if(taxi){removeTaxi();tell('配車をキャンセルしました');return}
  if(money22<500){tell('初乗りに500円必要です');return}
  let p=freeCabs()[0];if(!p){tell('空車がありません');return}
- taxi=p;p.dest=dest
+ taxi=p;p.dest=null
  let pickup=nodeFor(x,z)
  let [s,d]=nearest(pickup.x,pickup.z)
  if(d<6&&s<9)pickup=nodeFor(124,-108)
@@ -2612,14 +2698,14 @@ function updateTaxi(dt){
  else roam(p)
  }
  }else p.speed=0
- p.m.visible=hypot(x-p.X,z-p.Z)<sizes[quality]
+ p.m.visible=showCar24(p.X,p.Z)
  ;[s,d]=nearest(p.X,p.Z);let raised=deck11(s,p.X,p.Z)
  p.m.position.set(p.X,.075+(raised?lift(s):0),p.Z);p.m.rotation.order='YXZ';p.m.rotation.y=-p.a;p.m.rotation.x=raised?grade(s)*cos(p.a-bearing(s)):0
  }
  if(phoneOpen&&Math.floor(cityTime*8)!==Math.floor((cityTime-dt)*8))paintPhone()
 }
 $('phoneKey').onclick=()=>phone8(true);$('exit8').onclick=()=>phone8(false)
-$('call8').onclick=()=>requestTaxi(Number($('destination8').value))
+$('call8').onclick=()=>waiting24()?depart24():requestTaxi()
 let ending12=null
 function recovery12(X,Z){
  let chosen,score=Infinity
@@ -2894,7 +2980,7 @@ function culprit14(a,b,nx,nz,ax,az,bx,bz){
 }
 function uniform14(med,id){
  let p=person(id||profile20(med?'救急隊員':'警察官'));walkers.pop()
- p.service=true
+ p.service=true;house24(p.id20,x,z)
  crew14.push(p);return p
 }
 const bases15=[['前橋警察署',36.3991095,139.0401463],['高崎日高病院',36.3638951,139.0286025]]
@@ -3094,7 +3180,7 @@ function towStep16(p,dt){
  p.phase='wait';p.speed=0
  }
  }
- p.m.visible=hypot(p.X-x,p.Z-z)<sizes[quality]
+ p.m.visible=showCar24(p.X,p.Z)
  p.m.position.set(p.X,height11(p.X,p.Z)+.04,p.Z);p.m.rotation.y=-p.a
  p.lamp.material.emissive.setHex(Math.floor(cityTime*5)%2?0xff9b00:0x553000)
  if(p.phase==='wait'){
@@ -3134,7 +3220,7 @@ function unit14(c,med){
  let m=base16.clone();m.visible=false;S.add(m)
  let p={m,X:start.x,Z:start.z,a:0,med,call:c,stage:'route',speed:0,light:[],staff:[],since:cityTime,base:start.name,home:[start.x,start.z]}
  moving.push(p);units14.push(p)
- service16(p)
+ service16(p);seats24(m)
  if(med){
  p.bed={m:new T.Group(),X:0,Z:0};S.add(p.bed.m);p.bed.m.visible=false;moving.push(p.bed)
  box(p.bed.m,0,.74,0,.68,.14,1.96,0xf7a338);box(p.bed.m,0,.84,0,.64,.1,1.93,0xf3f3ef)
@@ -3343,7 +3429,7 @@ function stepUnit14(p,dt){
  p.driver=p.stage==='route'||p.stage==='away'
  p.seats[0]=p.driver?'npc':null
  p.driverParts.forEach(o=>o.visible=p.driver)
- p.m.visible=hypot(x-p.X,z-p.Z)<sizes[quality]
+ p.m.visible=showCar24(p.X,p.Z)
  p.m.position.set(p.X,height11(p.X,p.Z)+.05,p.Z);p.m.rotation.y=-p.a
  p.light.forEach((o,i)=>{let lit=(Math.floor(cityTime*4)+(i>>1))%2;o.material.color.setHex(lit?0xff291c:0x8d1214);o.material.emissive.setHex(lit?0xc42b1c:0x120000)})
 }
@@ -3561,7 +3647,8 @@ function updatePerson(p,dt){
  return
  }}
  if(p.angry){p.angry=0;p.m.rotation.x=0;p.returning=true}
- let X=p.X,Z=p.Z;p.update(dt)
+ if(homeWalk24(p,dt))return
+ let X=p.X,Z=p.Z;p.update(dt);if(!p.id20.home24)house24(p.id20,p.X,p.Z)
  if(p.returning){
  let dist=hypot(X-p.X,Z-p.Z)
  if(dist<.4)p.returning=false
@@ -3586,12 +3673,6 @@ let shift23='P'
 function gear(g){
  if(!drive)return punch()
  if(!['P','R','N','D'].includes(g)||g===shift23||dead||avatar13.flight||phoneOpen||seatOpen||!panel.hidden)return
- let brake=sprint||keys.KeyS||keys.ArrowDown||joy[1]<-.25
- if(g!=='N'||shift23==='P'){
- if(Math.abs(v)>.12){tell('停止してからシフトを変更');return}
- if(!brake||gas){tell('ブレーキを押したままシフトを選択');return}
- v=0
- }
  shift23=g;reverse=g==='R';setupControls()
  tell(({P:'駐車',R:'後退',N:'ニュートラル',D:'前進'})[g],1.1)
 }
@@ -3658,7 +3739,7 @@ function yield19(p,dt){
 
 function velocity13(p){
  if(p.flight)return [p.flight.vx,p.flight.vz]
- let a=p.a||0,k=p.speed||0
+ let a=p.a||0,k=p.roll24||p.speed||0
  return [sin(a)*k,-cos(a)*k]
 }
 function launch13(p,vx,vz,force,spin=0){
@@ -3762,7 +3843,7 @@ function resume13(p,dt){
  if(d<.06&&Math.abs(angle(a-p.a))<.04){p.merge13=null;return false}
  let k=Math.min(1,dt*3.2/(d||.001))
  p.X+=(X-p.X)*k;p.Z+=(Z-p.Z)*k;p.a+=angle(a-p.a)*Math.min(1,dt*5)
- p.m.visible=hypot(x-p.X,z-p.Z)<sizes[quality];park(p)
+ p.m.visible=showCar24(p.X,p.Z);park(p)
  return true
 }
 // Approximate each vehicle with three circles along its wheelbase.
@@ -3878,10 +3959,12 @@ function motor(dt,a,f,brake){
  let ask=a*.55/(1+speed*speed*.008)
  steer+=(ask-steer)*(1-Math.exp(-dt*(a?6:9)))
  let spec=current.size23
- if(current.condition===0||shift23==='P'){v=0;steer=0;return}
+ if(current.condition===0||shift23==='P'&&speed<.01){v=0;steer=0;return}
  let dir=reverse?-1:1,limit=reverse?6.5:spec?21:27
  let drag=.21+.005*speed*speed+(grip<1?.38:0)
- if(shift23==='N'){
+ if(shift23==='P'||shift23!=='N'&&v*dir<0){
+ dir=Math.sign(v)||1;v=dir*Math.max(0,speed-10.5*dt)
+ }else if(shift23==='N'){
  let coast=v-9.81*slope*dt
  v=Math.sign(coast)*Math.max(0,Math.abs(coast)-(drag+slow*10.5*grip)*dt)
  dir=v<0?-1:1
@@ -3994,7 +4077,7 @@ function purpose(){
 }
 function nextJob(p,start){
  let dir=p.dir
- p.goal=null
+ p.goal=null;p.toHome24=false
  for(let s=start;s>18&&s<2646;s+=dir*7){
  if(s>1548&&s<2075||junction(s)||signals.some(g=>Math.abs(g.s-s)<24)||stops.some(k=>Math.abs(k-s)<18)||Math.abs(angle(bearing(s+7)-bearing(s-7)))>.14)continue
  if(traffic.some(q=>q!==p&&q.dir===dir&&Math.abs(q.goal-s)<14))continue
@@ -4018,27 +4101,290 @@ function job10(p,dt){
  }
  let t=p.elapsed-.75,d=Math.max(0,Math.min(6,t*1.45,(p.duration-t)*1.45))
  let [u,,v]=cross(p.s+d*p.dir,center11(p.s+d*p.dir)-p.dir*(lane(p.s)+2.25))
- w.dest10=[u,v,p.a+(t>p.duration-4.14?pi:0),d>0&&d<6?sin(cityTime*7):0]
+ if(p.toHome24)homeJob24(p,w)
+ else w.dest10=[u,v,p.a+(t>p.duration-4.14?pi:0),d>0&&d<6?sin(cityTime*7):0]
  if(t>=p.duration&&!traffic.some(q=>q!==p&&q.active&&!q.parked&&q.dir===p.dir&&(p.s-q.s)*p.dir>-6&&(p.s-q.s)*p.dir<18)&&(ride===p||hypot(x-p.X,z-p.Z)>(drive?6:2.6))){
  w.hidden10=true;w.m.visible=false;p.driver=true;p.seats[0]='npc';p.driverParts.forEach(o=>o.visible=true)
- p.parked=false;p.depart=p.s;p.stopNow=false;nextJob(p,p.s+p.dir*215)
+ p.fromHome24=!!p.toHome24;p.parked=false;p.depart=p.s;p.stopNow=false;p.goal=null;p.toHome24=false;w.inside24=false
+ if(p.jobs)nextJob(p,p.s+p.dir*215)
  if(ride===p)tell('運転手が戻りました　出発します')
  }
 }
 function startJob(p){
  p.parked=true;p.elapsed=0;p.duration=12+(p.task.includes('休')?15:4)+p.i
+ if(p.toHome24){let h=p.home24;p.duration=35+p.i*7+2*hypot(h.U-h.x,h.V-h.z)/1.35}
  if(!p.worker){
  let w=p.worker=person(p.id20)
  w.parcel=box(w.m,0,1,-.39,.51,.32,.36,0xb58353)
  w.tape=box(w.m,0,1,-.39,.085,.33,.37,0xe8d2a4)
- w.update=()=>{if(w.hidden10){w.m.visible=false;return}placePerson(w,...w.dest10)
+ w.update=()=>{if(w.hidden10||w.inside24){w.m.visible=false;return}placePerson(w,...w.dest10)
  let carry=p.task==='朝の配達'?p.elapsed<6:p.task==='集荷'||p.task==='帰りの買い物'?p.elapsed>p.duration-4:false
  w.parcel.visible=w.tape.visible=carry
  if(carry){w.limbs[1].rotation.x=w.limbs[3].rotation.x=1.12}}
  }
- p.worker.hidden10=true;p.worker.m.visible=false
+ p.worker.inside24=false;p.worker.hidden10=true;p.worker.m.visible=false
 }
 for(let [i,p] of traffic.entries())if(i%3===0||i===20){p.jobs=true;nextJob(p,p.s+p.dir*(i===0?25:i===20?43:76))}
+let homesReady24=false
+const doors24=[],residents24=new Map(),reserved24=[],civilians24=walkers.filter(p=>p!==driver7)
+for(let h of objects)if(h.house&&!h.school&&h.a>-543&&h.b<2380&&h.e>-546&&h.f<546){
+ let doors=[]
+ for(let i=1;i<h.p.length;i++){
+ let [x,z]=h.p[i-1],[u,w]=h.p[i],l=hypot(x-u,z-w)
+ if(l<3)continue
+ for(let side of [-1,1]){
+ let a=x+(u-x)*.28+(w-z)*side/l,b=z+(w-z)*.28-(u-x)*side/l
+ if(!hit(a,b,.38))doors.push([a,b])
+ }}
+ if(doors.length)doors24.push(doors)
+}
+const assigned24=new Set()
+function door24(X,Z,test=false){
+ let best=Infinity,result
+ for(let group of doors24){
+ if(assigned24.has(group))continue
+ for(let [u,w] of group){
+ let d=(X-u)**2+(Z-w)**2
+ if(d>=best||test&&(d>50*50||!clearLine8(X,Z,{x:u,z:w})))continue
+ best=d;result={x:u,z:w,group}
+ }}
+ return result
+}
+function assign24(id,H){
+ if(!H)return
+ assigned24.add(H.group)
+ let home={x:H.x,z:H.z};residents24.set(id.id,home);return id.home24=home
+}
+function bayPlace24(s,dir){
+ let [X,Z,a]=trafficPoint(s,dir),off=lane(s)+1.56-laneOffset11(s)
+ return [X-cos(a)*off,Z-sin(a)*off,a]
+}
+function choose24(p,seed){
+ let best=Infinity,winner=null
+ for(let s=48;s<2628;s+=8){
+ let dir=p.dir
+ if(s>1080&&s<2060||junction(s)||signals.some(g=>Math.abs(g.s-s)<27)||stops.some(k=>Math.abs(k-s)<16)||Math.abs(angle(bearing(s+11)-bearing(s-12)))>.12)continue
+ let [X,Z,a]=bayPlace24(s,dir)
+ if(reserved24.some(o=>hypot(o.X-X,o.Z-Z)<12)||occupied(X,Z,3))continue
+ let ok=true,L=extent19(p)
+ for(let d of [-L+.7,0,L-.7])if(hit(X+sin(a)*d,Z-cos(a)*d,1.22)){ok=false;break}
+ if(!ok||trees.some(([u,w])=>hypot(u-X,w-Z)<1.32))continue
+ let U=X-1.64*cos(a),V=Z-1.64*sin(a)
+ if(hit(U,V,.4))continue
+ let diff=Math.abs(s-seed)
+ if(diff>best)continue
+ let H=door24(U,V,true)
+ if(!H)continue
+ let score=diff+2*hypot(H.x-U,H.z-V)
+ if(score<best){best=score;winner={s,X,Z,a,dir,H,U,V}}
+ }
+ if(!winner)return
+ reserved24.push(winner)
+ let home=assign24(p.id20,winner.H)
+ p.home24=Object.assign(home,{s:winner.s,dir:p.dir,X:winner.X,Z:winner.Z,U:winner.U,V:winner.V})
+}
+for(let [i,p] of traffic.entries()){
+ p.carId24=i
+ choose24(p,p.s+p.dir*(i===0?48:125))
+}
+for(let [i,p] of cabs.entries())p.carId24=100+i
+function house24(id,X,Z){
+ if(!id)return
+ if(!id.home24&&hypot(X+105,Z-181)<2){
+ let home={x:id.id%2?-95.6:-96.8,z:178.8,dorm:true}
+ residents24.set(id.id,home);id.home24=home
+ }
+ if(!id.home24)assign24(id,door24(X,Z,true)||door24(X,Z))
+ return id.home24
+}
+for(let p of cabs)house24(p.id20,p.X,p.Z)
+function paintBays24(){
+ let ps=[],cs=[]
+ function pad(points,color,order){
+ if(!R.isWebGLRenderer)return surface4(points,color,order)
+ let c=new T.Color(color)
+ for(let k of [0,1,2,0,2,3]){ps.push(...points[k]);cs.push(c.r,c.g,c.b)}
+ }
+ for(let o of reserved24){
+ let {X,Z,a}=o
+ let pt=(u,d)=>[X+cos(a)*u+sin(a)*d,.055,Z+sin(a)*u-cos(a)*d]
+ pad([pt(-1.39,-4.4),pt(1.39,-4.4),pt(1.39,4.4),pt(-1.39,4.4)],0x818682,.3)
+ for(let d of [-4.25,4.25])pad([pt(-1.32,d),pt(1.32,d),pt(1.32,d+.1),pt(-1.32,d+.1)].map(([x,y,z])=>[x,y+.012,z]),0xf3efda,-.2)
+ }
+ if(ps.length){
+ let g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setAttribute('color',new T.Float32BufferAttribute(cs,3));g.computeVertexNormals()
+ mesh(g,new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})).receiveShadow=true
+ }
+}
+// A car follows one continuous path through the turnaround, then uses the other lane.
+function turn24(p,dt){
+ let t=p.turn24
+ if(!t)return false
+ if(p===chooser||p.stopNow||p.stunned>cityTime||p.boarding||p.condition===0){p.speed=0;p.m.visible=showCar24(p.X,p.Z);return true}
+ let [A,B,a]=trafficPoint(p.s,p.dir),[D,E]=trafficPoint(p.s,-p.dir)
+ let r=hypot(A-D,B-E)*.5,h=Math.min(pi,t.phase+dt*.63)
+ let X=A+(D-A)*(1-cos(h))*.5+r*sin(a)*sin(h),Z=B+(E-B)*(1-cos(h))*.5-r*cos(a)*sin(h)
+ if(!riding&&hypot(x-X,z-Z)<(drive?4.3:2)||traffic.some(q=>q!==p&&hypot(q.X-X,q.Z-Z)<4.3&&q.dir!==p.dir)){p.speed=0;p.m.visible=showCar24(p.X,p.Z);return true}
+ p.X=X;p.Z=Z;p.a=a+h;t.phase=h;p.speed=r*.63;park(p);p.m.visible=showCar24(X,Z)
+ if(h>=pi){
+ p.turn24=null;p.dir*=-1;p.passed.clear();p.wait=0;p.depart=null;p.goal=null;p.speed=0
+ plan24(p)
+ }
+ return true
+}
+function plan24(p){
+ let h=p.home24
+ p.toHome24=false
+ if(h&&h.dir===p.dir&&(h.s-p.s)*p.dir>14){
+ p.toHome24=true;p.goal=h.s;p.task='帰宅'
+ }else if(p.jobs)nextJob(p,p.s+p.dir*115)
+}
+for(let p of traffic)plan24(p)
+function homeJob24(p,w){
+ let h=p.home24,t=p.elapsed-.75,d=hypot(h.x-h.U,h.z-h.V),walk=d/1.35
+ if(minutes%1440>=1130||minutes%1440<370)p.duration=Math.max(p.duration,t+walk+4)
+ let u=Math.min(1,t/(walk||1),Math.max(0,p.duration-t)/(walk||1)),a=atan2(h.x-h.U,h.V-h.z)
+ w.dest10=[h.U+(h.x-h.U)*u,h.V+(h.z-h.V)*u,a+(t>p.duration-walk?pi:0),u<1?sin(cityTime*7):0]
+ w.inside24=u>=1
+}
+function showCar24(X,Z){
+ return hypot(x-X,z-Z)<(R.isWebGLRenderer?Math.max(310,sizes[quality]*1.8):Math.max(225,sizes[quality]*1.26))
+}
+function pathHome24(X,Z,h){
+ let clear=(x,z,u,v)=>{
+ let n=Math.ceil(hypot(x-u,z-v)/.5)
+ for(let i=1;i<=n;i++)if(hit(x+(u-x)*i/n,z+(v-z)*i/n,.19))return false
+ return true
+ }
+ if(clear(X,Z,h.x,h.z))return [[h.x,h.z]]
+ let open=[{x:X,z:Z,d:0,cost:0,i:0,j:0}],seen=new Set([0])
+ for(let t=0;t<4800&&open.length;t++){
+ let a=0
+ for(let i=1;i<open.length;i++)if(open[i].cost<open[a].cost)a=i
+ let p=open[a];open[a]=open.at(-1);open.pop()
+ if(hypot(p.x-h.x,p.z-h.z)<3&&clear(p.x,p.z,h.x,h.z)){
+ let path=[[h.x,h.z]]
+ for(let q=p;q.prev;q=q.prev)path.push([q.x,q.z])
+ return path
+ }
+ for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){
+ let i=p.i+di,j=p.j+dj,k=i*4096+j
+ if(seen.has(k))continue
+ let x=X+i*1.45,z=Z+j*1.45
+ if(!clear(p.x,p.z,x,z))continue
+ seen.add(k)
+ let d=p.d+(di*dj?2.05:1.45)
+ open.push({x,z,i,j,d,prev:p,cost:d+1.48*hypot(x-h.x,z-h.z)})
+ }
+ }
+ return null
+}
+function homeWalk24(p,dt){
+ if(!p.resident24||p.returning||p.try24>cityTime)return false
+ let h=p.id20.home24
+ if(!h)return false
+ let n=minutes%1440,i=p.id20.id,day=n>=345+i%125&&n<1070+i%155
+ if(!p.night24){
+ if(day)return false
+ let path=pathHome24(p.X,p.Z,h)
+ if(!path){
+ // A house on the other side of a fence or railway may have no pedestrian approach.
+ let choices=[]
+ for(let group of doors24)if(!assigned24.has(group)){
+ let best=Infinity,o
+ for(let [x,z] of group){
+ let d=hypot(x-p.X,z-p.Z)
+ if(d<best){best=d;o={x,z,d,group}}
+ }
+ if(o&&best<175)choices.push(o)
+ }
+ choices.sort((a,b)=>a.d-b.d)
+ for(let o of choices.slice(0,15)){
+ path=pathHome24(p.X,p.Z,o)
+ if(path){h=assign24(p.id20,o);break}
+ }
+ if(!path){p.try24=cityTime+90;return false}
+ }
+ p.night24={X:p.X,Z:p.Z,inside:false,path,returnPath:[[p.X,p.Z],...path.slice(1).reverse()]}
+ }
+ let t=p.night24
+ if(!day&&t.inside){p.m.visible=false;return true}
+ if(day&&!t.back){
+ t.path=t.inside?t.returnPath:pathHome24(p.X,p.Z,{x:t.X,z:t.Z})||t.returnPath
+ t.back=true;t.inside=false
+ }
+ if(!t.path.length){
+ if(day){p.night24=null;p.returning=true}
+ else{t.inside=true;p.m.visible=false}
+ return true
+ }
+ let [u,v]=t.path.at(-1),dist=hypot(p.X-u,p.Z-v),a=atan2(u-p.X,p.Z-v),d=Math.min(dist,dt*1.5)
+ placePerson(p,p.X+sin(a)*d,p.Z-cos(a)*d,a,sin(cityTime*7))
+ if(d===dist)t.path.pop()
+ return true
+}
+function trafficSave24(){
+ return traffic.map(p=>[p.carId24,p.s,p.dir,p.goal??null,!!p.toHome24,p.depart??null,p.turn24?.phase??null,!!p.parked,p.elapsed||0,p.duration||0,p.task||'',p.condition??100,p.speed||0])
+}
+function restoreCars24(d){
+ if(!Array.isArray(d.roads24))return
+ let active=new Map(d.roads24.filter(a=>Array.isArray(a)&&a.length===13).map(a=>[a[0],a]))
+ for(let p of [...traffic]){
+ let row=active.get(p.carId24)
+ if(!row){drop16(traffic,p);drop16(moving,p);S.remove(p.m);continue}
+ let [,s,dir,g,h,b,r,parked,t,dur,job,hp,spd]=row
+ if(![s,dir,g??0,b??0,r??0,t,dur,hp,spd].every(Number.isFinite)||Math.abs(dir)!==1||s<14||s>2655||typeof job!=='string')continue
+ Object.assign(p,{s,dir,goal:g,toHome24:!!h&&!!p.home24,depart:b,task:job,condition:hp,speed:spd,boarding:false,turn24:r===null?null:{phase:r}})
+ if(parked){startJob(p);p.duration=dur;p.elapsed=t}
+ }
+ driver7.update=()=>driver7.m.visible=false
+}
+
+paintBays24()
+const seatCache24=new Map()
+function seats24(m,key='car'){
+ if(m.seats24)return
+ let template=seatCache24.get(key)
+ if(!template){
+ let pos=[],idx=[],colors=[],codes=[]
+ function piece(x,y,z,w,h,d,c,a=0){
+ let off=pos.length/3,P=cube20.attributes.position,I=cube20.index,color=new T.Color(c)
+ for(let i=0;i<P.count;i++){
+ let v=P.getY(i)*h,t=P.getZ(i)*d
+ pos.push(x+P.getX(i)*w,y+v*cos(a)-t*sin(a),z+t*cos(a)+v*sin(a));colors.push(color.r,color.g,color.b)
+ }
+ for(let j=0;j<I.count;j++)idx.push(off+I.getX(j))
+ codes.push(c)
+ }
+ let trim=key==='bus'?0x285d73:key==='taxi'?0x74503f:0x374351
+ for(let j of [-1,1])for(let z of (key==='bus'?[.18,1.405,2.43,3.46,4.49]:[.18,1.405])){
+ let a=j*.39
+ piece(a,.922,z-.258,.552,.121,.498,0x1e262e)
+ piece(a,.99,z-.258,.435,.069,.445,trim)
+ piece(a,1.165,z,.54,.45,.125,0x1e252e,.16)
+ piece(a,1.165,z-.056,.371,.39,.051,trim,.16)
+ for(let d of [-1,1]){
+ piece(a+d*.225,1.175,z-.073,.078,.401,.108,0x293542,.16)
+ piece(a+d*.089,1.395,z+.04,.019,.16,.021,0xbac4c4)
+ piece(a+d*.177,1.165,z-.085,.009,.366,.009,0xa6a29a,.16)
+ }
+ piece(a,1.476,z+.05,.326,.164,.134,0x222b33,.1)
+ piece(a,1.47,z-.01,.258,.11,.024,trim,.1)
+ piece(a-j*.302,1.014,z-.201,.053,.081,.09,0x232421)
+ piece(a-j*.302,1.058,z-.201,.04,.014,.06,0xcb4239)
+ }
+ let g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(idx);g.computeVertexNormals()
+ template={g,codes,mat:new T.MeshLambertMaterial({vertexColors:true})};seatCache24.set(key,template)
+ }
+ let o=mesh(template.g,template.mat,m);o.palette20=template.codes
+ o.position.set(0,m.big23?.y||0,m.big23?.z||0)
+ m.seats24=o
+}
+
+for(let p of [...traffic,...cabs,...fleet])seats24(p.m,p.cab?'taxi':p.type23)
+seats24(normal16)
 let gear10=1,rpm10=800,trip10=0,lastClock10=0,needle10=0,vehicle10=null
 function instruments10(){
  let dt=Math.min(.2,cityTime-lastClock10);lastClock10=cityTime
@@ -4079,12 +4425,6 @@ let read15=canvas(256,80),lastRead15="",label15,owner15=null,oldRide15=null,mirr
  for(let j of [-1,1]){
  part(.78*j,1.01,.31,.065,.13,2.44,trim)
  part(.746*j,1.05,.31,.014,.011,2.43,silver)
- for(let z of [.18,1.405]){
- let seat=part(.39*j,1.12,z,.51,.385,.115,trim);seat.rotation.x=.14
- part(.39*j,1.125,z-.058,.356,.31,.022,0x252933).rotation.x=.14
- for(let d of [-1,1])part(.39*j+d*.079,1.33,z+.023,.019,.115,.019,silver)
- part(.39*j,1.418,z+.025,.292,.155,.128,black)
- }
  part(.781*j,1.27,.2,.05,.52,.055,black)
  part(.77*j,1.27,-.885,.05,.55,.08,trim)
  }
@@ -4162,6 +4502,7 @@ function dashboard10(){
  }
  }
  if(!m)return
+ seats24(m,(drive?current:ride)?.type23)
  if(drive&&current.size23)for(let o of current.passenger[0])o.visible=!first;
  if(riding){showSeats(ride);if(first)for(let o of ride.passenger[seat])o.visible=false}
  if(gear!==lastRead15){
@@ -4185,7 +4526,7 @@ function snapshot18(){
  if(dead||extraction||avatar13.flight||ride?.flight||hp<=0)return null
  let [X,Z]=riding?(exitPoint(ride,1.85)||[ride.X+2*cos(ride.a),ride.Z+2*sin(ride.a)]):[x,z]
  let saved=fleet.filter(q=>q!==ride||!q.driver)
- return {version:18,life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
+ return {version:18,roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
  cars:saved.map(q=>({X:q===current?x:q.X,Z:q===current?z:q.Z,a:q===current?face:q.a,i:q.i,type23:q.type23,kind:q.special|| (q.cab?'taxi':'car'),mine:!!q.mine16,condition:q.condition??100,trip:q.travel10||0,hits:q.dents14?.hits||[],tow:!!q.tow16}))}
 }
 function valid18(d){
@@ -4231,7 +4572,7 @@ function rebuild18(data){
  for(let h of d.hits)d[h.key]=Math.min(1,(d[h.key]||0)+h.p*.84)
  skin14(m,d)
  }
- park(q);fleet.push(q)
+ seats24(m,q.cab?'taxi':q.type23);park(q);fleet.push(q)
  return q
 }
 function restore18(d){
@@ -4245,6 +4586,8 @@ function restore18(d){
  tows16.length=0
  for(let p of fleet){bodies13.delete(p);S.remove(p.m)}
  fleet.length=0
+ restoreCars24(d)
+ if(Array.isArray(d.cabs24))for(let p of [...cabs])if(!d.cabs24.includes(p.carId24)){drop16(cabs,p);drop16(moving,p);S.remove(p.m)}
  let cars=d.cars.map(rebuild18)
  if(d.goal[0]==="服屋 TOBA")d.goal=shopSpot22.slice();let goal=spots.find(o=>o[1]===d.goal[1]&&o[2]===d.goal[2])||d.goal.slice(0,3)
  restore22(d);warp(d.X,d.Z,d.face,goal);floor21=tread21(x,z,d.floor21||0)||0
@@ -4465,7 +4808,7 @@ $('shop22').onclick=()=>{if(ready22()&&dist(shopSpot22)<3.4)shop22()}
 function fare22(m){return 500+Math.ceil(Math.max(0,m-1000)/250)*100}
 function quote22(){
  let i=Number($('destination8').value),d=destinations8[i];if(!d)return
- let a=taxi?.goal||[x,z],l=cabPath(...a,d[1],d[2]).len
+ let a=waiting24()?[ride.X,ride.Z]:[x,z],l=cabPath(...a,d[1],d[2]).len
  $('quote22').textContent='約 '+Math.round(l)+' m ・ 目安 '+yen22(fare22(l))+'　所持金 '+yen22(money22)
 }
 $('destination8').onchange=quote22
@@ -4550,12 +4893,12 @@ function tick(now){
  $('flash8').style.opacity=flash;$('hp8').textContent=hp;$('health').style.width=hp+'%';$('health').style.background=hp<31?'#ff625d':'#5ee0b4'
  $('rival8').hidden=!(rival&&rival.angry>cityTime&&rival.m.visible&&!drive)
  if(!$('rival8').hidden)$('rival8').textContent='相手のHP '+rival.hp
- for(let p of fleet)p.m.visible=p!==current&&hypot(x-p.X,z-p.Z)<sizes[quality]
+ for(let p of fleet)p.m.visible=p!==current&&showCar24(p.X,p.Z)
  let [closest,gap]=nearCar()
  if(!riding){
  $('mode').disabled=!drive&&gap>4.3&&!taxiNear()
  $('mode').textContent=drive?'アクセル':taxiNear()?'タクシー':gap<=4.3?'乗車':'車 '+Math.ceil(gap)+'m'
- }else $('run').textContent=v>.35?'停車':'降車'
+ }else $('run').textContent='降車'
  car.visible=drive;human.visible=!drive&&!riding;let obj=drive?car:human;let [here,apart]=nearest(x,z),raised11=deck11(here,x,z),roadY=(floor21||(raised11?lift(here):0))+air21,incline=raised11?grade(here):0
  let tangent=incline?bearing(here):face
  obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0;obj.rotation.z=0
@@ -4577,6 +4920,10 @@ function tick(now){
  inside.visible=true
  C.position.set(seat===1||seat===2?-.39:.39,1.345+shock*.42*sin(cityTime*53)+.003*sin(cityTime*18)*Math.min(1,Math.abs(v)/8),seat<2?-.06:1.08)
  let spec=(drive?current:ride)?.size23;if(spec){C.position.z+=spec.z;C.position.y+=spec.y}
+ if(seat<2){
+ let glance=blend11(Math.abs(angle(yaw-face)),1.72,2.66)
+ C.position.x*=1-glance;C.position.y+=.075*glance;C.position.z-=.08*glance
+ }
  inside.localToWorld(C.position)
  C.rotateZ(-Math.min(1,Math.abs(v)/7)*steer*.067)
  }
@@ -4591,7 +4938,7 @@ function tick(now){
  if(sig){$('loc').textContent=['🟢 青信号','🟡 黄信号','🔴 赤信号','🔴 歩行者横断中'][sig.state]}
 
  }
- timer-=dt;if(timer<=0&&counter%6===0)$('msg').textContent=riding?(ride===taxi?ride.state==='停車'?'到着　降車できます':destinations8[ride.dest][0]+'　残り '+Math.ceil(ride.len-ride.t)+' m':ride.parked?'駐車中　'+ride.task+'　残り約 '+Math.max(0,Math.ceil(ride.duration+.75-ride.elapsed))+' 秒':ride.jobs&&ride.goal?ride.task+'　あと '+Math.ceil(Math.abs(ride.goal-ride.s))+' m':'同乗中　席移動・降車ができます'):taxi?(taxi.ready?'タクシー到着　':'配車中　')+Math.ceil(hypot(taxi.X-x,taxi.Z-z))+' m':(x< -542||x>2378||Math.abs(z)>542)?'探索エリアの端です':''
+ timer-=dt;if(timer<=0&&counter%6===0)$('msg').textContent=riding?(ride===taxi?waiting24()?'スマホのタクシーで行き先を選択':ride.state==='停車'?'到着　降車できます':destinations8[ride.dest][0]+'　残り '+Math.ceil(ride.len-ride.t)+' m':ride.parked?'駐車中　'+ride.task+'　残り約 '+Math.max(0,Math.ceil(ride.duration+.75-ride.elapsed))+' 秒':ride.jobs&&ride.goal?ride.task+'　あと '+Math.ceil(Math.abs(ride.goal-ride.s))+' m':'同乗中　席移動・降車ができます'):taxi?(taxi.ready?'タクシー到着　':'配車中　')+Math.ceil(hypot(taxi.X-x,taxi.Z-z))+' m':(x< -542||x>2378||Math.abs(z)>542)?'探索エリアの端です':''
  hud22();chatter23();let frame=[Math.floor(cityTime*(R.isWebGLRenderer?30:16)),x,z,yaw,pitch,drive,first,face,innerWidth,innerHeight,quality,step,v,air21,C.zoom].join('/')
  for(let p of fleet)if(p.special&&p.m.visible)p.light.forEach((o,i)=>o.material.emissive.setHex((Math.floor(cityTime*4)+(i>>1))%2?0xff241e:0x180000))
  if(frame!==previous){visibleArea();shade17();contact21();dashboard10();nameplates20();R.render(S,C);previous=frame}
