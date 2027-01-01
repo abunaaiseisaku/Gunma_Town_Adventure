@@ -117,6 +117,15 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #choices22 .tabs26 button[aria-pressed=true]{background:#8ae7c9;color:#113441}
 #sheet22 article *{touch-action:pan-y}
 @media(max-height:450px){#switch26{bottom:103px;right:135px;padding:8px}#sheet22 article{padding:12px;max-height:94vh}#choices22{gap:6px}#choices22 button{padding:9px 2px}#line22{font-size:12px;margin:7px 0}#title22{font-size:16px}}
+#pose28{position:absolute;right:152px;bottom:77px;min-width:73px;font-size:12px;border:1px solid #a2def5;background:#173349ee}
+#pose28[aria-pressed=true]{background:#8cf3ec;color:#0c202d}
+#switch26{min-width:73px;padding:10px 6px}
+#aim26.focus28{width:24px;height:24px;border-color:#7df6f4;box-shadow:0 0 0 1px #1b3d4e,inset 0 0 0 1px #1b3d4e}
+#aim26.focus28:after{inset:8px}
+#aim26.focus28.impact26{border-color:#ffa45d}
+#ring28{position:fixed;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #ffd38d;background:radial-gradient(transparent 40%,#ff93483b 78%,#f6993e99);box-shadow:0 0 26px #ff802d,inset 0 0 20px #ffd194;pointer-events:none}
+#choices22 button{white-space:pre-line}
+@media(max-height:450px){#pose28{right:135px;bottom:64px;padding:8px 6px}#switch26{bottom:104px;padding:8px 5px}}
 </style><div id=sheet22 hidden><article><button id=back22>閉じる</button><h2 id=title22></h2><p id=line22></p><div id=choices22></div></article></div><div id=hurt18></div><div id=flash8></div>
 <style>
 #car9{border:1px solid #6b8698;border-radius:26px;background:#102736;width:min(360px,86vw);padding:15px;box-shadow:0 25px 60px #0006}
@@ -178,7 +187,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 <div id=top24><b id=time24></b><i></i><svg viewBox="0 0 44 13" width=43 height=13 fill="currentColor"><path d="M0 11V9h3v2zm5 0V7h3v4zm5 0V4h3v7zm5 0V1h3v10zm27-7h2v4h-2z"/><rect x="23" y="1" width="17" height="10" rx="2" stroke="currentColor" fill="none"/><rect x="25" y="3" width="12" height="6" rx="1"/></svg></div>
 <div id=home24><div id=widget24><small id=day24></small><b id=bigTime24></b><span id=funds24></span></div><div id=apps24><button id=taxiApp24 style="--bg:#ffb730"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v-5l3-6h12l3 6v5H3ZM3 12h18M7 17v2m10-2v2M10 3h4M6 14.5h2m8 0h2"/></svg></i>タクシー</button><button id=camera19 style="--bg:#4e617d"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6h5l2-3h6l2 3h5v14H2Z"/><circle cx="12" cy="13" r="4"/></svg></i>カメラ</button><button id=navApp24 style="--bg:#23b997"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15m8-12v15"/></svg></i>マップ</button><button id=towApp24 style="--bg:#f27054"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 16V7h6l3 5v4h11M4 11h4m4 1 6-8 3 2v4q0 3-3 1"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i>レッカー</button><button id=saveApp24 style="--bg:#508bf5"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h13l4 4v14H4ZM8 3v6h8V3M8 21v-8h9v8"/></svg></i>セーブ</button><button id=settingsApp24 style="--bg:#83889f"><i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></i>設定</button></div></div><div id=pages24 hidden><header><button id=back24>‹ 戻る</button><b id=title24></b></header><main id=content24><section id=taxiPage24 hidden><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p><span id=quote22></span><br>初乗り1kmまで500円、以降250mごとに100円。迎車無料。</p></section><section id=towPage24 hidden><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p></section><section id=savePage24 hidden><div id=record18><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人とタクシーの移動は再開時にリセットされます。</p></div></section><section id=settingsPage24 hidden><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。ギアはタップで選択。走行中でも降車できます。タクシーは乗車後に行き先を選択。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・T 会話・B 服屋・G 奪う・F 攻撃・P スマホ・1〜4 シフト（P・R・N・D）・W 加速・S 制動</p><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></section></main></div>
 <button id=bar24 aria-label="ホームに戻る"></button></div><button id=exit8 aria-label="スマホを閉じる">×</button></div><div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
-<canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=speech23 hidden></div><div id=ui><div id=aim26 hidden></div><button id=switch26 hidden>素手へ</button><div id=inter22><button id=shop22 hidden>服屋に入る</button><button id=chat22 hidden>話しかける</button><button id=loot22 hidden>所持金を奪う</button></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=wallet22></div><div id=wanted26>手配度　<span id=stars26></span></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=jump21 class=round>ジャンプ</button><div id=at23 hidden><button id=atP>P</button><button id=atR>R</button><button id=atN>N</button><button id=atD>D</button></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
+<canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=speech23 hidden></div><div id=ui><div id=ring28 hidden></div><button id=pose28 hidden>構える</button><div id=aim26 hidden></div><button id=switch26 hidden>素手へ</button><div id=inter22><button id=shop22 hidden>服屋に入る</button><button id=chat22 hidden>話しかける</button><button id=loot22 hidden>所持金を奪う</button></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=wallet22></div><div id=wanted26>手配度　<span id=stars26></span></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=jump21 class=round>ジャンプ</button><div id=at23 hidden><button id=atP>P</button><button id=atR>R</button><button id=atN>N</button><button id=atD>D</button></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode hidden class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　09</small><h2>行き先を選択</h2><div id=places></div></aside></div>
 <div id=rotate><b>↻</b>スマホを横向きにしてください<p>画面の回転ロックを解除して遊んでね</p></div>
 <script>/*The MIT License
@@ -1588,6 +1597,75 @@ let detailMap=canvas(1024),detailPixels
  if(R.isWebGLRenderer){let g=mesh(new T.PlaneGeometry(32,32),new T.MeshLambertMaterial({map:tex(c)}));g.receiveShadow=true;g.rotation.x=-pi/2;g.position.set(116,.017,-108)}
  else detailPixels=new Uint32Array(c.getImageData(0,0,1024,1024).data.buffer)
 }
+const mall28=[
+ ['クラシーズ','MARKET',1753.6,200,1,'#19644d',[['おにぎり',110,16],['のり弁当',360,55]]],
+ ['タリーズコーヒー','COFFEE',1758.55,200,1,'#543123',[['カフェラテ',250,35],['サンドイッチ',310,48]]],
+ ['シャトレーゼ','PATISSERIE',1776.67,200,1,'#b34348',[['シュークリーム',130,19],['いちごのケーキ',280,42]]],
+ ['和えそば・らーめん胡麦','NOODLES',1782.05,200,1,'#882e1b',[['和えそば',430,70],['特製らーめん',590,100]]],
+ ['パリミキ','EYEWEAR',1775,212,-1,'#254672',[['黒縁メガネ',560,0x191e29],['べっ甲メガネ',640,0x9c5734],['シルバーフレーム',750,0xc2cbd2]]],
+ ['ハンプティーダンプティー','LIFESTYLE',1781.1,212,-1,'#157875',[['レモンのリュック',420,0xf0c13d],['ミントのリュック',460,0x64c4ac],['朱色のリュック',490,0xea5438]]]
+]
+function kiosk28(x,z,dir,w,d,art,side,h=4.6){
+ let a=x-dir*w/2,b=x+dir*w/2,c=z-dir*d
+ wall(a,z,b,z,0,h,art)
+ for(let [u,v,i,j] of [[b,z,b,c],[b,c,a,c],[a,c,a,z]])wall(u,v,i,j,0,h,side)
+ let footprint=[[a,z],[b,z],[b,c],[a,c]]
+ surface4(footprint.map(([i,j])=>[i,h+.01,j]),0x575d67)
+ addBarrier([...footprint,footprint[0]],h)
+ beam17([a,h-.08,z],[b,h-.08,z],.13,0xe9e0d5)
+}
+function stores28(side){
+ for(let [i,[name,sub,x,z,dir,bg]] of mall28.entries()){
+ let w=[4.82,4.86,5.25,5.36,6,6][i]
+ let c=canvas(600,520),a=i===3?'胡 麦':i===5?'HUMPTY DUMPTY':name
+ brush(c,'#d7d1c5',0,0,600,520)
+ brush(c,bg,4,10,592,136)
+ c.textAlign='center';c.fillStyle='#fff8de';c.font='bold 47px sans-serif';c.fillText(['CLASSYS','TULLY’S COFFEE','Châteraisé','KOMUGI','PARIS MIKI','HUMPTY DUMPTY'][i],300,68,554)
+ c.font='bold 23px sans-serif';c.fillText(sub+'   /   '+a,300,109,556)
+ brush(c,'#25373b',12,151,576,369)
+ for(let j=0;j<3;j++){
+ let l=20+190*j
+ let grad=c.createLinearGradient(0,170,0,480);grad.addColorStop(0,'#f8dca4');grad.addColorStop(.33,'#78776b');grad.addColorStop(1,'#23383f')
+ c.fillStyle=grad;c.fillRect(l,169,178,340)
+ if(j===1){
+ brush(c,'#192a2f',l+86,168,6,342)
+ for(let off of [75,99])brush(c,'#ffdc91',l+off,344,4,50)
+ brush(c,bg,l+38,247,102,43);c.fillStyle='white';c.font='bold 22px sans-serif';c.fillText('OPEN',l+89,277)
+ }else{
+ if(i===4){
+ for(let k=0;k<4;k++){
+ let y=267+k*48
+ brush(c,'#d3b182',l+8,y+15,162,6)
+ for(let f of [l+46,l+130]){
+ for(let s of [-1,1]){
+ c.strokeStyle=['#18242d','#a1583a','#d3d9da','#161819'][k];c.lineWidth=5
+ c.beginPath();c.ellipse(f+s*16,y,14,10,0,0,7);c.stroke()
+ }
+ brush(c,'#191919',f-3,y-1,6,3)
+ }}
+ }else if(i===1||i===3){
+ brush(c,'#311f19',l+7,350,164,14)
+ for(let f of [l+38,l+138]){brush(c,'#865632',f-17,397,34,12);brush(c,'#272123',f-5,409,10,46)}
+ brush(c,'#222420',l+21,212,136,94);c.fillStyle='#ffefca';c.font='21px serif';c.fillText('MENU',l+89,242)
+ for(let j=0;j<4;j++)brush(c,'#e6cca0',l+40,251+j*11,88-j*9,3)
+ for(let f of [l+52,l+122]){brush(c,'#fff2d2',f-13,332,26,18);brush(c,bg,f-15,328,30,6)}
+ }else for(let k=0;k<3;k++){
+ for(let n=0;n<5;n++){
+ let t=l+9+n*33,y=307+k*62
+ brush(c,['#ded18f','#92c2b4','#d58969','#e3e2ce','#b68c51'][(k+i+n)%5],t,y-13-(n*13+i)%23,23,16+(n*13+i)%23)}
+ brush(c,'#d1af84',l+3,310+k*62,172,8)}
+ brush(c,bg,l,455,178,54)
+ }
+ brush(c,'#e2f7ff26',l+7,169,32,340)
+ }
+ kiosk28(x,z,dir,w,4.9,c,side)
+ for(let j=0;j<12;j++){
+ let X=x-w/2+j*w/12
+ beam17([X,3.26,z+dir*.15],[X+w/12,3.26,z+dir*.15],.29,(i===1||i===2||i===3)&&j%2?parseInt(bg.slice(1),16):0xe7dcc5)
+ }
+ surface4([[x-w/2,.035,z],[x+w/2,.035,z],[x+w/2,.035,z+dir*3],[x-w/2,.035,z+dir*3]],0xbab6ad)
+ }
+}
 {
  let c=canvas(1024,512)
  brush(c,'#1a3437',0,0,1024,512)
@@ -1614,7 +1692,10 @@ let detailMap=canvas(1024),detailPixels
  brush(nova,'#91edfa',222,241,156,4)
  brush(nova,'#d99e60',245,369,7,55)
  nova.fillStyle='#80f4ff';nova.textAlign='center';nova.font='bold 48px sans-serif';nova.fillText('N O V A',300,184)
- wall(1774,200,1774,194,0,5.1,nova)
+ stores28(side)
+ let graphite=canvas(32);brush(graphite,'#242e3b',0,0,32,32)
+ kiosk28(816,-106,1,6,5.75,nova,graphite,5.1)
+ surface4([[813,.034,-106],[819,.034,-106],[819,.034,-103],[813,.034,-103]],0x828a92)
  for(let [x,z,a,b] of [[1774,194,1761,194],[1761,194,1761,200]])wall(x,z,a,b,0,5.1,side)
  surface4([[1761,5.11,194],[1774,5.11,194],[1774,5.11,200],[1761,5.11,200]],0x777c7e)
  beam17([1761,3.91,200.16],[1774,3.91,200.16],.22,0xd99849)
@@ -1970,6 +2051,8 @@ function trace8(path,f){
  let n=node8(u,w);if(prev)connect8(n,prev,f);prev=n
  }}}
 trace8([[1787.811,174.044],[1788,198],[1787,202],[1784,203.5],[1767.5,203.5]],1);trace8(route,1);trace8(westRoad,1)
+trace8([[1767.5,203.5],[1753.6,203.5],[1753.6,201.65]],1)
+trace8([[1784,203.5],[1784,210],[1775,210]],1)
 for(let [width,p] of roads)trace8(p,width<3?1.65:1.28)
 for(let p of [[[118,-108],[131.6,-108.4]],[[-64,28],[-69,30]],[[-55,64],[-48,63],[-46,68]],[[-61,34],[-55,64],[-39,135]],[[0.8,101.4],[21,96],[33,97]],[[-203,95],[-235,101]],[[-110,75],[-146,103]]])trace8(p,1.1)
 function clearLine8(X,Z,q){
@@ -2036,7 +2119,7 @@ const dist=p=>hypot(p[1]-x,p[2]-z),panel=$('panel')
 function tell(s,t=3){$('msg').textContent=s;timer=t}
 function bind(){
  $('places').replaceChildren()
- for(let p of spots){let b=document.createElement('button');b.textContent=p[0];b.onclick=()=>select(p);if(target===p)b.className='hot';$('places').append(b)}
+ for(let p of [...spots,...mall28.map(([name,,X,Z,dir])=>[name,X,Z+dir*1.6])]){let b=document.createElement('button');b.textContent=p[0];b.onclick=()=>select(p);if(target[1]===p[1]&&target[2]===p[2])b.className='hot';$('places').append(b)}
 }
 function menu(on=panel.hidden){clearControls();panel.hidden=!on;keys={};joy=[0,0];sprint=false;$('dot').style.transform='';if(on){$('drawer').hidden=true;bind();fitMap()}}
 $('radar').onclick=()=>menu()
@@ -2044,7 +2127,7 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域','高精細'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%4;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent=rangeLabel();resize();shadowSize21()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v27.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v28.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col,roughness:.26,metalness:.18,envMap:reflection25,envMapIntensity:.74,vertexColors:true,side:T.DoubleSide}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -2106,10 +2189,57 @@ for(let [cx,cz,a,w,h] of lots11){
  if(fleet.some(p=>hypot(p.X-cx,p.Z-cz)<100))continue
  for(let i=-w/2+2.27;i<w/2-1.3;i+=2.55)if(bay12(cx,cz,a,i,2.88))break
 }
+let bits28=new Set(),specs28=-1,pack28=-1
+function accessories28(){
+ if(pack28>=0){
+ let color=mall28[5][6][pack28][2]
+ for(let o of human.children.slice(5,7))tint(o,color)
+ for(let o of [...human.children.slice(5,8),strap26])o.visible=true
+ }
+ spectacles28.visible=specs28>=0&&!first
+ if(specs28>=0)spectacles28.material.color.setHex(mall28[4][6][specs28][2])
+}
+function atMall28(){
+ return mall28.findIndex(([, ,X,Z,dir])=>(z-Z)*dir>0&&hypot(X-x,Z-z)<3.15)
+}
+function retail28(i,msg){
+ let [name,,,,,,items]=mall28[i],cosmetic=i>=4
+ sheet22(name+'　'+yen22(money22),msg||(cosmetic?'購入後は何度でも付け替えできます。':'現在のHP　'+hp+' / 100　　購入したらその場で食事します。'))
+ items.forEach(([item,cost,val],j)=>{
+ let code=i*10+j,own=bits28.has(code),wearing=cosmetic&&(i===4?specs28:pack28)===j
+ let label=cosmetic?(wearing?'着用中':own?'着用':yen22(cost)):yen22(cost)+'　HP +'+val
+ option22(item+'　'+label,()=>{
+ if(!cosmetic&&hp>=100)return retail28(i,'HPは満タンです。')
+ if(!own&&cost>money22)return retail28(i,'あと '+yen22(cost-money22)+' 必要です。')
+ if(!own)money22-=cost
+ active18=true
+ if(cosmetic){
+ bits28.add(code)
+ if(i===4)specs28=j
+ else {pack28=j;worn26[3]=-1;worn22=-1}
+ accessories28();retail28(i,item+'を着けました。')
+ }else{
+ let gained=Math.min(val,100-hp);hp+=gained
+ retail28(i,'HPが '+gained+' 回復しました。　'+hp+' / 100')
+ }
+ },cosmetic?val:0xf1bb70).disabled=wearing
+ })
+ if(cosmetic)option22(i===4?'メガネを外す':'リュックを外す',()=>{
+ if(i===4)specs28=-1;else pack28=-1
+ apply26();active18=true;retail28(i)
+ })
+}
+function canBoard28(p,X=x,Z=z){
+ if(!p||p===current||p.active===false||p.boarding||p.removed||p.flight||p.merge13||p.condition===0||p===taxi&&!p.ready||p.stage==='exit27'||p.stage==='return27')return false
+ let d=hypot(p.X-X,p.Z-Z)
+ if(d>(p===taxi?5:4.3))return false
+ for(let j=.45;j<d-.25;j+=.42)if(hit(X+(p.X-X)*j/d,Z+(p.Z-Z)*j/d,.095,true))return false
+ return true
+}
 function nearCar(X=x,Z=z){
- if(taxiNear())return [taxi,hypot(taxi.X-x,taxi.Z-z)]
+ if(taxiNear()&&canBoard28(taxi,X,Z))return [taxi,hypot(taxi.X-x,taxi.Z-z)]
  let best=null,gap=Infinity
- for(let p of [...fleet,...traffic,...cabs,...units14])if(p!==current&&p.active!==false&&!p.boarding){
+ for(let p of [...fleet,...traffic,...cabs,...units14])if(canBoard28(p,X,Z)){
  let d=hypot(p.X-X,p.Z-Z);if(d<gap){best=p;gap=d}}
  return [best,gap]
 }
@@ -2185,7 +2315,7 @@ function mode(){
  if(drive)return leave()
  let [p,d]=riding?[ride,0]:nearCar()
  if(p?.flight||p?.merge13){tell("車が止まるまで待とう");return}
- if(!p||d>(taxiNear()?5:4.3)){tell('車に近づこう');return}
+ if(!p||!riding&&!canBoard28(p)){tell('車に近づこう');return}
  if(p===taxi&&!p.ready&&!riding){tell('お迎えの車が止まるまで待とう');return}
  chooser=p;seatOpen=true;clearControls();$('seats9').hidden=false
  $('vehicle9').textContent=p.size23?.label||p.special||(p.cab&&p.driver?'T'+p.id+'　タクシー':p.driver?'走行車両':'駐車車両')
@@ -2231,7 +2361,7 @@ function finishSeat(p,i){
  p.mine16=true;p.roll24=0;p.speed=0
  car=p.special||p.size23?p.m:normal16
  if(p.tow16&&p.condition>0){
- let t=p.tow16;t.phase='out';t.empty27=true;p.tow16=null;routeCab(t,...t.home,'帰庫中')
+ cancelTow28(p)
  }
  if(p.driver||p.parked){
  if(p.worker&&!p.worker.hidden10&&!p.worker.inside24){let w=p.worker;w.parcel.visible=w.tape.visible=false;w.update=()=>placePerson(w,w.X,w.Z,p.a,0);w.angry=cityTime+13;w.strike=cityTime+1}
@@ -2263,6 +2393,7 @@ onkeydown=e=>{
  if(e.code==='KeyT')$('chat22').onclick()
  if(e.code==='KeyG')loot22()
  if(e.code==='KeyQ')switch26()
+ if(e.code==='KeyR'&&armed26)pose28(!aim28)
  if(e.code==='KeyB')$('shop22').onclick()
  if(modal22)return
  }
@@ -2579,11 +2710,8 @@ function simulate(dt){
  let [X,Z]=trafficPoint(self,dir,outer)
  if(hypot(X-x,Z-z)<(drive?1.99:1.5))gap=Math.min(gap,(self-s)*dir-(drive?6:4))
  }
- for(let q of fleet){
- if(q===current||!q.road||q.road[0]<14||(q.road[0]-s)*dir<=0||(q.road[0]-s)*dir>40||q.road[1]>16)continue
- let [X,Z]=trafficPoint(q.road[0],dir,outer)
- if(hypot(X-q.X,Z-q.Z)<1.92)gap=Math.min(gap,(q.road[0]-s)*dir-5.8)
- }
+ let waiting28=queueGap28(p,p.a,gap,dt)
+ gap=Math.min(gap,waiting28)
  let bend=Math.abs(angle(bearing(s+dir*14)-bearing(s)))
  let limit=(s<1090?7.4:s>2570?6:10.6)*(p.size23?.mass>3000?.81:1)
  gap=Math.max(0,Math.min(gap,dir>0?2654-s:s-15))
@@ -2607,7 +2735,14 @@ function simulate(dt){
  for(let o of p.lights)o.material.color.setHex(speed<limit*.7?0xff2112:0x9d231b)
  }
  }
- for(let p of walkers)updatePerson(p,dt)
+ for(let p of walkers){
+ let X=p.X,Z=p.Z
+ if(!p.flight&&!p.down&&!p.hidden10&&!p.removed&&!p.call14&&holdWalker28(p,dt))continue
+ updatePerson(p,dt)
+ if(!p.angry&&!p.returning&&!p.night24?.inside)avoidWalker28(p,X,Z,dt)
+ let speed=hypot(p.X-X,p.Z-Z)/dt
+ p.vx28=speed<8?(p.X-X)/dt:0;p.vz28=speed<8?(p.Z-Z)/dt:0
+ }
  if(!homesReady24){
  for(let p of civilians24){p.resident24=true;house24(p.id20,p.X,p.Z)}
  homesReady24=true
@@ -2737,7 +2872,7 @@ function nodeFor(X,Z){
  let q=[closest8(131,-108,false)];q[0].main9=true
  for(let a of q)for(let [b] of a.edges)if(!b.main9){b.main9=true;q.push(b)}
 }
-function cabPath(X,Z,U,V){
+function cabPath(X,Z,U,V,avoid=null){
  let start=nodeFor(X,Z),end=nodeFor(U,V)
  let heap=[],stamp={},chain=[]
  function add(o,cost,prev){
@@ -2756,7 +2891,10 @@ function cabPath(X,Z,U,V){
  heap[i]=last}
  if(n===end)break
  if(n.c9!==cost)continue
- for(let [b,w] of n.edges)if(b.v9!==stamp||b.c9>cost+w)add(b,cost+w,n)
+ for(let [b,w] of n.edges){
+ let fee=avoid&&hypot(b.x-avoid.X,b.z-avoid.Z)<4.5?350:0
+ if(b.v9!==stamp||b.c9>cost+w+fee)add(b,cost+w+fee,n)
+ }
  }
  for(let n=end;n;n=n.p9)chain.push([n.x,n.z])
  chain.reverse()
@@ -2770,6 +2908,7 @@ function cabPath(X,Z,U,V){
 }
 function routeCab(p,X,Z,state){
  let r=cabPath(p.X,p.Z,X,Z)
+ p.still28=0;p.near28=false;p.queue28=null
  Object.assign(p,r,{state,t:0,ready:false,wait:0,stops:new Set(),goal:r.path.at(-1),blocked:0})
 }
 function cabAt(p,t){
@@ -2903,12 +3042,17 @@ function updateTaxi(dt){
  let u=x-p.X,w=z-p.Z,l=u*sin(a)-w*cos(a)
  if(l>0&&l<22&&Math.abs(u*cos(a)+w*sin(a))<(drive?1.95:1.1))lead=Math.min(lead,l-(drive?5.3:3.1))
  }
- if(lead<.5)p.blocked+=dt;else p.blocked=0
- if(p.blocked<4)gap=Math.min(gap,Math.max(0,lead))
+ let parkedGap=queueGap28(p,a,gap,dt)
+ gap=Math.min(gap,Math.max(0,lead),Math.max(0,parkedGap))
+ routeSafety28(p,dt,a,10.5,p.len-p.t)
+ if(p.state==='迎車'&&p===taxi&&hypot(p.X-x,p.Z-z)<4.85&&p.speed<.5&&p.still28>.35){
+ p.state='到着';p.ready=true;p.speed=0;tell('タクシーが到着しました');continue
+ }
+ if(p===ride&&p.len-p.t<6&&p.still28>1){p.state='停車';p.speed=0;tell('目的地付近で安全に停車しました');continue}
  let limit=p.X<133?5.4:d<5&&s>1090?12:8
  let [F,G]=cabAt(p,p.t+9)
  if(Math.abs(angle(atan2(F-A,B-G)-a))>.5)limit=4.5
- p.speed=Math.min(p.speed+2.65*dt,limit,Math.sqrt(gap*6),gap*2)
+ p.speed=Math.min(p.limit28,p.speed+2.65*dt,limit,Math.sqrt(gap*6),gap*2)
  p.t+=Math.min(gap,p.speed*dt);pay22(p)
  let [X,Z]=cabAt(p,p.t)
  let laneOff=(d<6&&s>1090?1.52:1.06)*Math.min(1,p.t/9,(p.len-p.t)/10)
@@ -3386,6 +3530,10 @@ function requestTow16(q){
 }
 function towStep16(p,dt){
  let q=p.q
+ if(p.obstruction28&&p.phase!=='load'&&p.phase!=='out'&&q.condition!==0){
+ let [a,b]=p.obstruction28
+ if(hypot((q===current?x:q.X)-a,(q===current?z:q.Z)-b)>1.4||q===current&&Math.abs(v)>1)cancelTow28(q)
+ }
  if(p.flight){cargo19(p);return}
  if(resume13(p,dt)||p.stunned>cityTime){cargo19(p);return}
  if(p.condition===0){
@@ -3400,11 +3548,11 @@ function towStep16(p,dt){
  if(p.phase==='in'||p.phase==='out'){
  if(yield19(p,dt)){cargo19(p);return}
  let end=p.phase==='out'?p.len:Math.max(0,p.len-5.65)
- p.speed=Math.min(13,p.speed+dt*5,Math.sqrt(10*Math.max(0,end-p.t))+.35)
+ p.speed=Math.min(p.limit28,10.5,p.speed+dt*4,Math.sqrt(10*Math.max(0,end-p.t))+.35)
  p.t=Math.min(end,p.t+dt*p.speed)
  let [u,w]=cabAt(p,p.t),[a,b]=cabAt(p,p.t+1.5),[i,j]=cabAt(p,p.t-1)
  p.a=atan2(a-i,j-b);p.X=u-cos(p.a);p.Z=w-sin(p.a)
- if(p.t>=end){
+ if(p.t>=end||p.near28){
  if(p.phase==='out'){
  for(let o of (p.empty27?[p]:[p,q])){S.remove(o.m);drop16(moving,o)}
  p.m.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}})
@@ -3517,7 +3665,8 @@ function finish14(p){
 }
 function travel14(p,dt){
  let target=p.stage==='away'?p.len:Math.max(0,p.len-(p.med?7:4+4.7*(p.rank16||0)))
- p.speed=Math.min(p.speed+6*dt,18,Math.sqrt(12*Math.max(0,target-p.t))+.45)
+ if(p.near28){p.speed=0;return true}
+ p.speed=Math.min(p.speed+4*dt,p.limit28??13.5,Math.sqrt(12*Math.max(0,target-p.t))+.45)
  p.t=Math.min(target,p.t+p.speed*dt)
  let [u,w]=cabAt(p,p.t),[a,b]=cabAt(p,p.t+2),[i,j]=cabAt(p,p.t-1)
  p.a=atan2(a-i,j-b)
@@ -4013,7 +4162,7 @@ function setupControls(){
  $('at23').hidden=!drive;$('jump21').hidden=drive||riding
  $('stick').hidden=$('extra').hidden=riding
  $('off').hidden=true
- if(riding){$('actions').classList.toggle('motoring',false);$('mode').disabled=false;$('mode').textContent='席移動';$('run').textContent='降車';return}
+ if(riding){$('mode').hidden=false;$('actions').classList.toggle('motoring',false);$('mode').disabled=false;$('mode').textContent='席移動';$('run').textContent='降車';return}
 
  $('extra').classList.toggle('gear',drive)
  $('extra').hidden=riding||drive;$('at23').hidden=!drive
@@ -4021,7 +4170,7 @@ function setupControls(){
  $('extra').textContent='攻撃'
  $('off').hidden=!drive;$('actions').classList.toggle('motoring',drive)
  $('run').textContent=drive?'ブレーキ':'走る'
- if(drive)$('mode').textContent='アクセル'
+ if(drive){$('mode').hidden=false;$('mode').disabled=false;$('mode').textContent='アクセル'}
 }
 let shift23='P'
 function gear(g){
@@ -4075,20 +4224,152 @@ function cargo19(p){
  q.m.visible=p.m.visible
 }
 // Avoid driving blindly into a stopped queue. Close contacts still use the impulse solver.
-function yield19(p,dt){
- if(p.stunned>cityTime){p.speed=0;return true}
- if(!p.m.visible||p.speed>9||p.flight||p.merge13)return false
- let A=sin(p.a),B=cos(p.a),nose=p.flat19?3:2
- for(let o of [...traffic,...fleet,...cabs,...units14,...tows16,...walkers]){
- if(o===p||o===current||o===p.q||o.removed||o.down||o.carried||!o.m.visible||o.flight)continue
- let dx=o.X-p.X,dz=o.Z-p.Z,L=dx*A-dz*B
- if(L<.2||L>10||Math.abs(dx*B+dz*A)>(o.limbs?1.18:1.72))continue
- if(L>nose+extent19(o)+.3+p.speed*.27)continue
- if(o.speed>1.5&&cos(o.a-p.a)<.25)continue
- p.wait19=(p.wait19||0)+dt
- if(p.wait19<1.6){p.speed=0;return true}
+// A delay is accrued by the blocked road user, never by the parked car alone.
+function delayed28(p,q,dt){
+ if(!q||q===ride||q===chooser||q.driver||q.flight||q.removed||q.tow16||q.roll24||extraction?.p===q||!fleet.includes(q)){
+ p.queue28=null;return
  }
- return false
+ let here=q===current,ux=here?x:q.X,uz=here?z:q.Z
+ if(here&&(Math.abs(v)>.15||shift23!=='P')){p.queue28=null;return}
+ let w=p.queue28
+ if(!w||w.car!==q||cityTime-w.last>.21||hypot(ux-w.x,uz-w.z)>.55||hypot(p.X-w.u,p.Z-w.w)>.7)
+ w=p.queue28={car:q,x:ux,z:uz,u:p.X,w:p.Z,elapsed:0,last:cityTime}
+ w.last=cityTime;w.elapsed+=dt
+ if(w.elapsed<9)return
+ if(here)Object.assign(q,{X:x,Z:z,a:face})
+ requestTow16(q);p.queue28=null
+ if(q.tow16){q.tow16.obstruction28=[ux,uz];q.tow16.state='通行の妨げで出動中'}
+}
+function cancelTow28(q){
+ let t=q.tow16
+ if(!t||t.phase==='out'||t.phase==='load')return
+ t.phase='out';t.empty27=true;q.tow16=null;t.obstruction28=null
+ routeCab(t,...t.home,'帰庫中')
+}
+function queueGap28(p,a,other,dt){
+ let A=sin(a),B=cos(a),limit=Infinity,car=null
+ for(let q of fleet){
+ if(q===p||q===p.q||q.flight||q.roll24||q.removed||q.driver||q===current&&Math.abs(v)>.15)continue
+ let u=(q===current?x:q.X)-p.X,w=(q===current?z:q.Z)-p.Z
+ if(Math.abs(u)>17||Math.abs(w)>17)continue
+ let L=u*A-w*B,side=Math.abs(u*B+w*A),angle=(q===current?face:q.a)-a
+ if(L<.3||L>15||side>radius19(p)+radius19(q)+Math.abs(sin(angle))*(extent19(q)-radius19(q))-.035)continue
+ if(Math.abs(p.m.position.y-(q===current?carHeight28():q.m.position.y))>2.15)continue
+ let clearance=L-extent19(p)-radius19(q)-Math.abs(cos(angle))*(extent19(q)-radius19(q))-1.38
+ if(clearance<limit){car=q;limit=clearance}
+ }
+ delayed28(p,car&&other>.2&&limit<.28&&p.speed<.32?car:null,dt)
+ return limit
+}
+function carHeight28(){return car.position.y}
+function holdWalker28(p,dt){
+ let wait=p.footBlock28
+ if(!wait)return false
+ let q=wait.car
+ if(q.removed||q.flight||q.roll24||!fleet.includes(q)||q===current||hypot(q.X-wait.x,q.Z-wait.z)>.45){
+ p.footBlock28=null;p.returning=true;return false
+ }
+ delayed28(p,q,dt)
+ placePerson(p,p.X,p.Z,wait.a,0)
+ if(p.queue28?.elapsed>6)p.limbs[1].rotation.x=2.26
+ return true
+}
+function avoidWalker28(p,X,Z,dt){
+ let dx=p.X-X,dz=p.Z-Z,d=hypot(dx,dz)
+ if(!p.m.visible||p.deadUntil||p.flight||p.down||p.hidden10||p.pull||p.call14||p.panicUntil>cityTime||d<.002||d>.42)return
+ for(let q of fleet){
+ if(q===current||q.driver||q.flight||q.roll24||Math.abs(q.X-X)>6||Math.abs(q.Z-Z)>6||Math.abs(q.m.position.y-p.m.position.y)>2.1)continue
+ if(!carContains(q,p.X,p.Z,.37)||carContains(q,X,Z,.34))continue
+ let a=atan2(dx,-dz)
+ for(let turn of [1.12,-1.12,1.54,-1.54]){
+ let t=a+turn,U=X+sin(t)*.56,W=Z-cos(t)*.56
+ if(!hit(U,W,.26)&&!occupied(U,W,.35)&&!carContains(q,U,W,.39)){
+ placePerson(p,X+sin(t)*d,Z-cos(t)*d,t,sin(cityTime*9));p.returning=true;return
+ }
+ }
+ p.footBlock28={car:q,x:q.X,z:q.Z,a};placePerson(p,X,Z,a,0);delayed28(p,q,dt);return
+ }
+}
+// Project the footprints of vehicles and crossing pedestrians along the road.
+function nearbyTraffic28(p){
+ let people=[],Y=p.m.position.y
+ function add(o){
+ if(o===p||o===current||o.removed||o.carried||o.hidden10||o.inside24||o.active===false||o.limbs&&!o.m.visible||o!==avatar13&&Math.abs(o.m.position.y-Y)>2.15)return
+ let dx=o.X-p.X,dz=o.Z-p.Z
+ if(dx*dx+dz*dz<1156)people.push(o)
+ }
+ for(let group of [traffic,fleet,cabs,units14,tows16,walkers,crew14])for(let q of group)add(q)
+ if(!riding&&Math.abs((drive?car:human).position.y-Y)<2.15)add(player13())
+ return people
+}
+function detour28(p,o){
+ if(!o||!p.goal||p.len-p.t<18||cityTime<(p.retry28||0)||o===p.q||o===avatar13&&!drive||o.limbs||o.flight||o.tow16||o.speed>1)return false
+ p.retry28=cityTime+12
+ let r=cabPath(p.X,p.Z,...p.goal,o)
+ if(r.len>p.len-p.t+480||r.path.slice(1,11).some(([u,w])=>hypot(u-o.X,w-o.Z)<4.35))return false
+ if(r.path.length<3||hypot(...r.path[1].map((v,j)=>v-[p.X,p.Z][j]))>4)return false
+ let a=atan2(r.path[2][0]-p.X,p.Z-r.path[2][1])
+ if(Math.abs(angle(a-p.a))>.68&&nearbyTraffic28(p).some(q=>q!==o&&hypot(q.X-p.X,q.Z-p.Z)<extent19(p)+extent19(q)+1))return false
+ Object.assign(p,r,{t:0,still28:0,queue28:null,speed:0,limit28:0,stops:new Set()})
+ if(meter22?.p===p)meter22.t=0
+ return true
+}
+function routeSafety28(p,dt,a,limit,remaining){
+ p.limit28=limit;p.halt28=false
+ if(!Number.isFinite(a))return
+ let speed=Math.abs(p.speed||0),A=sin(a),B=cos(a),nose=p.flat19?3.07:2.06
+ let [U,W]=cabAt(p,p.t+Math.min(12,speed*.75+5))
+ let curve=Math.abs(angle(atan2(U-p.X,p.Z-W)-a))
+ if(curve>.48)limit=Math.min(limit,curve>1?3.4:5.7)
+ let safe=limit,blocker=null,nearest=Infinity
+ if(p.m.visible||hypot(x-p.X,z-p.Z)<150){
+ let all=nearbyTraffic28(p)
+ for(let o of all){
+ let dx=o.X-p.X,dz=o.Z-p.Z,L=dx*A-dz*B,side=dx*B+dz*A
+ if(L<.06||L>32)continue
+ let pedestrian=!car13(o),s=o.a||0,theta=s-a
+ let reach=radius19(o)+Math.abs(cos(theta))*(extent19(o)-radius19(o))
+ let width=radius19(p)+radius19(o)+Math.abs(sin(theta))*(extent19(o)-radius19(o))
+ let time=Math.min(1.55,Math.max(0,L-nose)/Math.max(2,speed))
+ let cross=side+(pedestrian?o.vx28*B+o.vz28*A:sin(theta)*(o.speed||0))*time
+ let gap=L-reach-nose
+ let pad=pedestrian?.62:.19
+ if(Math.abs(side)>width+pad&&(!Number.isFinite(cross)||side*cross>0&&Math.abs(cross)>width+pad))continue
+ let margin=o===p.q?.29:pedestrian?1.35:1.05
+ let room=Math.max(0,gap-margin)
+ if(room<nearest){nearest=room;blocker=o}
+ let following=pedestrian?0:Math.max(0,Math.min(speed,(o.speed||0)*cos(theta)))
+ let cap=Math.min(room/Math.max(.02,dt),Math.sqrt(following*following+9*room),room*1.55+following)
+ if(room<.13)cap=0
+ safe=Math.min(safe,cap)
+ }
+ }
+ if(p.special||p.flat19){
+ let stop=queueGap28(p,a,remaining,dt)
+ if(stop<.18&&(!p.flat19||blocker!==p.q))safe=0
+ }
+ if(safe<.18&&remaining>.2){
+ p.still28=(p.still28||0)+dt
+ p.halt28=true;safe=0
+ }else p.still28=0
+ p.limit28=Math.max(0,safe)
+ if(p.still28>4.5&&blocker&&!fleet.includes(blocker))detour28(p,blocker)
+ return blocker
+}
+function yield19(p,dt){
+ let [u,w]=cabAt(p,p.t+2),[i,j]=cabAt(p,p.t-1)
+ let a=atan2(u-i,j-w)
+ let stop=p.flat19?(p.phase==='out'?0:5.65):p.stage==='away'?0:p.med?7:4+4.7*(p.rank16||0)
+ let remain=Math.max(0,p.len-stop-p.t)
+ routeSafety28(p,dt,a,p.flat19?10.5:13.5,remain)
+ p.near28=false
+ if(remain<.04)return false
+ if(!p.halt28)return false
+ p.speed=0
+ if(p.still28>.45&&remain<(p.flat19?4:10)&&(p.stage==='route'||p.flat19&&p.phase==='in')){
+ p.near28=true;return false
+ }
+ return true
 }
 
 function velocity13(p){
@@ -4885,7 +5166,7 @@ function snapshot18(){
  if(dead||extraction||avatar13.flight||ride?.flight||hp<=0)return null
  let [X,Z]=riding?(exitPoint(ride,1.85)||[ride.X+2*cos(ride.a),ride.Z+2*sin(ride.a)]):[x,z]
  let saved=fleet.filter(q=>q!==ride||!q.driver)
- return {version:18,roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),pulse:gun26,cells:ammo26,armed:armed26},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
+ return {version:18,roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),pulse:gun26,cells:ammo26,armed:armed26,rack:[...rack28],slot:slot28,bombs:bombs28,bits:[...bits28],frame:specs28,pack:pack28},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
  cars:saved.map(q=>({X:q===current?x:q.X,Z:q===current?z:q.Z,a:q===current?face:q.a,i:q.i,type23:q.type23,kind:q.special|| (q.cab?'taxi':'car'),mine:!!q.mine16,condition:q.condition??100,trip:q.travel10||0,hits:q.dents14?.hits||[],tow:!!q.tow16}))}
 }
 function valid18(d){
@@ -5012,12 +5293,12 @@ $('zoom21').onclick=()=>{
 }
 function zoomTo19(z){
  zoom19=z
- C.zoom=photo19?z:playZoom21;C.updateProjectionMatrix();previous='';lastX=-999
+ C.zoom=photo19?z:aim28?Math.min(6,playZoom21*1.65):playZoom21;C.updateProjectionMatrix();previous='';lastX=-999
  for(let i of [1,2,3,5,8,10])$('lens'+i).setAttribute('aria-pressed',String(z===i))
 }
 function open19(){
  if(dead||avatar13.flight||ride?.flight)return
- photo19={first,yaw,pitch}
+ pose28(false);photo19={first,yaw,pitch}
  phone8(false);clearControls()
  first=true;pitch=drive||riding?.105:.045
  $('finder19').hidden=false;$('ui').style.visibility='hidden'
@@ -5108,7 +5389,7 @@ function apply26(){
  for(let o of arms)tint(o.children[0],shirt)
  for(let o of legs){tint(o.children[0],pants);o.children[2].material=o.children[0].material;tint(o.children[1],shoes)}
  for(let o of [human.children[4],...arms.map(a=>a.children[0])])o.material.roughness=.85
- previous=''
+ accessories28();previous=''
 }
 function wear22(i){worn26=[i,i,i,i];apply26()}
 function buy26(k,i){
@@ -5118,7 +5399,7 @@ function buy26(k,i){
  if(total>money22)return shop22(k,'あと '+yen22(total-money22)+' 必要です。')
  money22-=total;owned22.add(i)
  }
- wear22(i)
+ pack28=-1;wear22(i)
  }else{
  if(!have26(k,i)){
  let cost=price26(k,i)
@@ -5126,6 +5407,7 @@ function buy26(k,i){
  money22-=cost;owned26.add(k*10+i)
  if(worn26.every((_,j)=>have26(j,i)))owned22.add(i)
  }
+ if(k===3)pack28=-1
  worn26[k]=i;apply26()
  }
  active18=true;shop22(k,i<0?'バッグを外しました。':'着替えました。購入済みの品は無料で着替えられます。')
@@ -5147,68 +5429,147 @@ function shop22(k=0,msg='購入するとすぐに着用します。ほかの部�
  let b=option22((k===4?name:names26[k][i])+'　'+(selected?'着用中':own?'着替える':yen22(price26(k,i))),()=>buy26(k,i),looks22[i][k===4?2:k+2])
  b.disabled=selected
  })
- if(k===3)option22('バッグを外す',()=>buy26(3,-1)).disabled=worn26[3]===-1
+ if(k===3)option22('バッグを外す',()=>buy26(3,-1)).disabled=worn26[3]===-1&&pack28<0
 }
 function inventory26(q){
  owned26=new Set(Array.isArray(q.parts)?q.parts.filter(n=>Number.isInteger(n)&&n>=0&&n<36&&n%10<=5):[])
  let old=owned22.has(q.worn)?q.worn:0
  worn26=[0,1,2,3].map(k=>{let i=q.equip?.[k];return Number.isInteger(i)&&have26(k,i)&&i<6&&i>=-1?i:old})
  gun26=q.pulse===true;ammo26=gun26&&Number.isInteger(q.cells)?Math.max(0,Math.min(99,q.cells)):0;armed26=gun26&&q.armed===true
- burst26=-1;apply26()
+ bits28=new Set(Array.isArray(q.bits)?q.bits.filter(i=>[40,41,42,50,51,52].includes(i)):[])
+ specs28=[0,1,2].includes(q.frame)&&bits28.has(40+q.frame)?q.frame:-1
+ pack28=[0,1,2].includes(q.pack)&&bits28.has(50+q.pack)?q.pack:-1
+ rack28=new Set(Array.isArray(q.rack)?q.rack.filter(i=>[0,1,2,3].includes(i)):gun26?[0]:[])
+ bombs28=Number.isInteger(q.bombs)?Math.max(0,Math.min(15,q.bombs)):0
+ equip28(armed26?(rack28.has(q.slot)?q.slot:[...rack28][0]??-1):-1)
+ burst26=-1;fx28=null;apply26()
 }
-function sideDoor26(){return x>1774&&hypot(x-1774,z-197)<3.15}
-function store26(msg='ゲーム内専用のパルス銃です。購入後は徒歩中に装備を切り替えられます。'){
- sheet22('NOVA　'+yen22(money22)+'　／　残弾 '+ammo26,msg)
- option22(gun26?'パルス銃　購入済み':'パルス銃＋12発　¥2,000',()=>{
- if(gun26)return
- if(money22<2000)return store26('所持金が足りません。')
- money22-=2000;ammo26=12;gun26=armed26=active18=true;store26('装備しました。画面中央に合わせて「発射」をタップ。')
- },0x79edff).disabled=gun26
+const tools28=[
+ ['パルス銃',2000,0x64e6ff,1,.51,45,15,27,'標準'],
+ ['スパーク銃',1650,0xffc858,1,.24,24,11,19,'連続タップ'],
+ ['オーロラ銃',2450,0xc495ff,3,.96,70,33,34,'強い一撃'],
+ ['パルス爆弾',350,0xff826a,1,1.2,55,44,15,'範囲効果']]
+let rack28=new Set(),slot28=-1,bombs28=0,aim28=false,fx28=null
+function sideDoor26(){return z> -106&&hypot(x-816,z+106)<3.2}
+function pose28(value){
+ aim28=!!value&&armed26&&ready22()
+ if(!photo19)zoomTo19(1)
+ $('pose28').textContent=aim28?'解除':'構える'
+ $('pose28').setAttribute('aria-pressed',String(aim28))
+}
+function equip28(i){
+ if(i>=0&&!rack28.has(i))return
+ slot28=i;armed26=i>=0;gun26=rack28.size>0;active18=true;pose28(false)
+ let skin=tools28[Math.max(i,0)]
+ pulse26.children[1].material.color.setHex(skin[2]);pulse26.children[2].material.color.setHex(skin[2])
+ pulse26.children.forEach((o,k)=>o.visible=k<3?i!==3:k===3?i===3:k===4?i===2:i===1)
+}
+function store26(msg='銃は共通のパルス弾を使います。武器名を選ぶと購入・装備します。'){
+ sheet22('NOVA　'+yen22(money22),msg+'　残弾 '+ammo26+' ／ 爆弾 '+bombs28)
+ tools28.forEach(([name,cost,col,use,,,,kind],i)=>{
+ let owned=i!==3&&rack28.has(i)
+ let b=option22(name+'　'+(owned?(slot28===i?'装備中':'装備'):yen22(cost))+'\n'+kind+(i===3?'・1個':!owned?'・最大12発付':'・消費'+use),()=>{
+ if(!owned){
+ if(i===3&&bombs28>=15)return store26('爆弾は15個までです。')
+ if(cost>money22)return store26('あと '+yen22(cost-money22)+' 必要です。')
+ money22-=cost;rack28.add(i)
+ if(i===3)bombs28++
+ else ammo26=Math.min(99,ammo26+12)
+ }
+ equip28(i);store26(name+'を装備しました。')
+ },col)
+ b.disabled=owned&&slot28===i
+ })
  for(let [n,cost] of [[6,120],[24,400]]){
+ let guns=[...rack28].some(i=>i!==3)
  option22('パルス弾 '+n+'発　'+yen22(cost),()=>{
- if(!gun26)return
+ if(!guns)return
  if(n+ammo26>99)return store26('所持上限は99発です。')
  if(money22<cost)return store26('所持金が足りません。')
  money22-=cost;ammo26+=n;active18=true;store26(n+'発を補充しました。')
- },0xffbe6c).disabled=!gun26
+ },0x93aebf).disabled=!guns
  }
- if(gun26)option22(armed26?'素手に戻す':'パルス銃を装備',()=>{armed26=!armed26;active18=true;store26('装備を変更しました。')})
+ if(armed26)option22('素手に戻す',()=>{equip28(-1);store26('装備を外しました。')})
 }
 function switch26(){
  if(!gun26||!ready22())return
- armed26=!armed26;active18=true;previous=''
- tell(armed26?'パルス銃　残弾 '+ammo26:'素手',1.4)
+ pose28(false)
+ sheet22('装備を選択','共通弾 '+ammo26+'発　／　パルス爆弾 '+bombs28+'個')
+ for(let i of rack28){
+ let [name,,color,use,,,,kind]=tools28[i]
+ option22(name+'　'+(i===3?bombs28+'個':kind+'・消費'+use),()=>{equip28(i);close22()},color).disabled=slot28===i
+ }
+ option22('素手',()=>{equip28(-1);close22()}).disabled=!armed26
 }
 $('switch26').onclick=switch26
-function target26(){
+$('pose28').onclick=()=>{if(ready22()&&armed26)pose28(!aim28)}
+function autos28(){
+ return [...new Set([...fleet,...traffic,...cabs,...units14,...tows16])].filter(q=>q.m.visible&&q!==current&&!q.removed&&q.active!==false&&q.tow16?.phase!=='load')
+}
+function target26(range=27){
  C.updateMatrixWorld(true)
- let enemy=null,best=27
- for(let p of walkers){
- if(!visible14(p)||p.carried||p.isCorpse)continue
- let d=hypot(p.X-x,p.Z-z)
- if(d>=best||d<.15)continue
- let root=p.m.position.y,H=p.m.scale.y
- let feet=new V(p.X,root+.1,p.Z).project(C),head=new V(p.X,root+1.76*H,p.Z).project(C)
- if(head.z>1||head.z< -1||feet.z>1||feet.z< -1)continue
- let tolerance=Math.max(.031,Math.abs(head.y-feet.y)*.185/C.aspect)
- if(Math.abs((head.x+feet.x)*.5)>tolerance||Math.min(head.y,feet.y)>.055||Math.max(head.y,feet.y)<-.055)continue
- let blocked=false,cars=[...fleet,...moving,...units14,...tows16].filter(q=>!q.limbs&&q.m.visible&&hypot(q.X-x,q.Z-z)<d+5)
- for(let j=.22;j<d-.1;j+=.22){
- let X=x+(p.X-x)*j/d,Z=z+(p.Z-z)*j/d
- if(hit(X,Z,.055,true)||cars.some(q=>carContains(q,X,Z,.02))){blocked=true;break}
+ let ray=new T.Ray(C.position.clone(),C.getWorldDirection(new V())),start=Math.max(0,ray.direction.dot(new V(x,human.position.y+1.35,z).sub(ray.origin))-.22)
+ ray.recast(start)
+ let best=range,object=null
+ for(let q of [...autos28(),...walkers]){
+ let person=!!q.limbs
+ if(person&&(!visible14(q)||q.carried||q.isCorpse)||hypot(q.X-x,q.Z-z)>range+5)continue
+ let w=person?.365:radius19(q),L=person?.365:extent19(q),h=person?1.78*q.m.scale.y:q.size23?.label?2.42:q.flat19?2.23:1.59
+ let m=new T.Matrix4().makeRotationY(person?0:-(q.a||0)).setPosition(q.X,q.m.position.y,q.Z)
+ let local=ray.clone().applyMatrix4(m.invert())
+ let v=local.intersectBox(new T.Box3(new V(-w,.04,-L),new V(w,h,L)),new V())
+ if(!v)continue
+ let d=v.distanceTo(local.origin)
+ if(d<best){best=d;object=q}
  }
- if(!blocked){enemy=p;best=d}
+ for(let t=.15;t<best;t+=.18){
+ let v=ray.at(t,new V()),ground=height11(v.x,v.z)
+ if(v.y<=ground+.03||hit(v.x,v.z,.05,true)){best=t;object=null;break}
  }
- return enemy
+ let point=ray.at(best,new V())
+ return {object,point}
+}
+function strike28(q,amount,source){
+ if(q.limbs){injure(q,Math.round(amount));return}
+ let a=atan2(source.x-q.X,q.Z-source.z)
+ dent14(q,sin(a),-cos(a),amount,0)
+ if(!q.condition){q.speed=0;q.roll24=0}
+ if(q.driver&&!q.special&&!q.flat19)q.stunned=cityTime+1.8
 }
 function fire26(){
  if(!ready22()||!gun26||!armed26||cityTime<nextPunch)return
- if(!ammo26){tell('残弾なし　素手に切り替えられます',2);return}
- let enemy=target26()
- ammo26--;active18=true;nextPunch=cityTime+.51;burst26=cityTime+.16;face=yaw;hit26=!!enemy
- if(enemy)injure(enemy,45)
- else events14(x,z,avatar13)
+ let [name,,color,use,delay,damage,impact,range]=tools28[slot28],bomb=slot28===3
+ if(bomb?bombs28<1:ammo26<use){tell(bomb?'爆弾がありません':'残弾不足　装備を切り替えてください',2);return}
+ let {object:q,point}=target26(range)
+ if(bomb)bombs28--;else ammo26-=use
+ active18=true;nextPunch=cityTime+delay;burst26=cityTime+.17;face=yaw;hit26=!!q
+ if(bomb){
+ point.y=height11(point.x,point.z)+.22
+ let radius=4.8
+ for(let o of [...autos28(),...walkers]){
+ if(o.limbs&&(!visible14(o)||o.carried||o.isCorpse))continue
+ let d=hypot(o.X-point.x,o.Z-point.z)
+ if(d>radius||!clearLine8(point.x,point.z,{x:o.X,z:o.Z}))continue
+ strike28(o,(o.limbs?damage:impact)*(.99-.48*d/radius),point);hit26=true
+ }
+ fx28={point,start:cityTime,radius}
+ events14(point.x,point.z,avatar13)
+ }else{
+ if(q)strike28(q,q.limbs?damage:impact,new V(x,0,z))
+ if(!q?.limbs)events14(q?.X??x,q?.Z??z,avatar13)
+ }
+ if(q&&!q.limbs)tell(q.condition?'車両の耐久度　'+q.condition+'%':'走行不能',1)
  previous=''
+}
+function showFX28(){
+ let el=$('ring28')
+ if(!fx28||cityTime-fx28.start>.63||dead||photo19){el.hidden=true;fx28=null;return}
+ let {point,start,radius}=fx28,t=(cityTime-start)/.63
+ C.updateMatrixWorld(true)
+ let v=point.clone().project(C)
+ el.hidden=v.z< -1||v.z>1
+ let size=innerHeight*radius*C.projectionMatrix.elements[5]*(1-(1-t)**3)/Math.max(.6,-point.clone().applyMatrix4(C.matrixWorldInverse).z)
+ el.style.cssText='left:'+(50+50*v.x)+'%;top:'+(50-50*v.y)+'%;width:'+size+'px;height:'+size*Math.min(1,.2+Math.abs(sin(pitch)))+'px;opacity:'+(1-t)
 }
 function equipment26(){
  let on=armed26&&gun26&&!drive&&!riding&&!avatar13.flight&&!dead&&!extraction&&!phoneOpen&&!photo19&&!seatOpen
@@ -5219,16 +5580,23 @@ function equipment26(){
  $('stars26').setAttribute('aria-label','手配度 '+level+' / 5')
  }
  $('switch26').hidden=!gun26||!ready22()
- let label=armed26?'素手へ':'銃 '+ammo26
+ if(aim28&&(!on||!ready22()))pose28(false)
+ $('pose28').hidden=!on||!ready22()
+ showFX28()
+ let label=armed26?['パルス','スパーク','オーロラ','爆弾'][slot28]+' ▾':'装備 ▾'
  if($('switch26').textContent!==label)$('switch26').textContent=label
- let action=on?'発射 '+ammo26:'攻撃'
+ let action=on?(slot28===3?'使用 '+bombs28:'発射 '+ammo26):'攻撃'
  if($('extra').textContent!==action)$('extra').textContent=action
  $('aim26').hidden=!on
  $('aim26').className=cityTime<burst26?(hit26?'impact26':'flash26'):''
+ $('aim26').classList.toggle('focus28',aim28)
  pulse26.visible=on
  if(on){
  face=yaw;human.rotation.y=-face
- arms[1].rotation.x=1.57-Math.max(-.7,Math.min(.7,pitch))+(cityTime<burst26?.1:0)
+ let raise=aim28||cityTime<burst26
+ arms[1].rotation.x=raise?1.59-Math.max(-.7,Math.min(1.25,pitch))+(cityTime<burst26?.1:0):.65
+ arms[1].rotation.z=raise?-.10:0
+ if(aim28){arms[0].rotation.x=arms[1].rotation.x-.08;arms[0].rotation.z=.39}
  }
 }
 function restore22(d){
@@ -5241,6 +5609,7 @@ function restore22(d){
 function close22(){voice23=null;nextVoice23=cityTime+3;modal22=false;$('sheet22').hidden=true;clearControls();previous=''}
 $('back22').onclick=close22
 function sheet22(title,msg){
+ if(aim28)pose28(false)
  $('speech23').hidden=true
  clearControls();modal22=true;$('sheet22').hidden=false
  $('title22').textContent=title;$('line22').textContent=msg;$('choices22').replaceChildren();$('sheet22').firstElementChild?.scrollTo?.(0,0)
@@ -5282,7 +5651,7 @@ function loot22(){
 }
 $('loot22').onclick=loot22
 $('chat22').onclick=()=>{if(ready22()){let p=nearby22(false);if(p)talk22(p)}}
-$('shop22').onclick=()=>{if(!ready22())return;if(sideDoor26())store26();else if(dist(shopSpot22)<3.4)shop22()}
+$('shop22').onclick=()=>{if(!ready22())return;let i=atMall28();if(sideDoor26())store26();else if(i>=0)retail28(i);else if(dist(shopSpot22)<3.4)shop22()}
 function fare22(m){return 500+Math.ceil(Math.max(0,m-1000)/250)*100}
 function quote22(){
  let i=Number($('destination8').value),d=destinations8[i];if(!d)return
@@ -5299,8 +5668,9 @@ function pay22(p){
 }
 function hud22(){
  let ready=ready22()
- $('shop22').hidden=!ready||(!sideDoor26()&&dist(shopSpot22)>=3.4)
- let name=sideDoor26()?'NOVA に入る':'服屋に入る'
+ let shop=atMall28()
+ $('shop22').hidden=!ready||(shop<0&&!sideDoor26()&&dist(shopSpot22)>=3.4)
+ let name=sideDoor26()?'NOVA に入る':shop>=0?mall28[shop][0]+'に入る':'服屋に入る'
  if($('shop22').textContent!==name)$('shop22').textContent=name
  equipment26()
  $('loot22').hidden=!ready||!nearby22(true)
@@ -5327,7 +5697,7 @@ function jump21(){
 $('jump21').onpointerdown=e=>{e.preventDefault();jump21()}
 function tick(now){
  let dt=Math.min(.18,(now-then)/1000);then=now;requestAnimationFrame(tick);if(dead||!panel.hidden||photo19||phoneOpen||seatOpen)$('speech23').hidden=true;if(modal22)return;if(photo19&&dead)close19();if(dead)return fall12(dt)
- if(!panel.hidden){previous="";counter=0;return}
+ if(!panel.hidden){if(aim28)pose28(false);previous="";counter=0;return}
  if(photo19&&!$('preview19').hidden)return
  for(let rem=dt;rem>0&&!dead;rem-=.06)simulate(Math.min(rem,.06))
  if(photo19&&(dead||avatar13.flight||ride?.flight))close19()
@@ -5346,7 +5716,7 @@ function tick(now){
  }else if(drive){
  if(!photo19)for(let rem=dt;rem>0&&!dead&&!avatar13.flight;rem-=.033)motor(Math.min(rem,.033),a,f,boost)
  }else{
- v=hypot(a,f)*(boost?8:3.9);if(v)face=yaw+atan2(a,f);step+=dt*v*2.3
+ v=hypot(a,f)*(aim28?2.1:boost?8:3.9);if(v)face=yaw+atan2(a,f);step+=dt*v*2.3
  for(let i=0;i<2;i++){legs[i].rotation.x=v?sin(step+i*pi)*.57:0;arms[i].rotation.x=-legs[i].rotation.x*.77}
  if(vy21||air21){
  air21+=dt*(vy21-4.905*dt);vy21-=9.81*dt
@@ -5377,15 +5747,16 @@ function tick(now){
  for(let p of fleet)p.m.visible=p!==current&&showCar24(p.X,p.Z)
  let [closest,gap]=nearCar()
  if(!riding){
- $('mode').disabled=!drive&&gap>4.3&&!taxiNear()
- $('mode').textContent=drive?'アクセル':taxiNear()?'タクシー':gap<=4.3?'乗車':'車 '+Math.ceil(gap)+'m'
+ let available=drive||ready22()&&!!closest
+ $('mode').hidden=!available;$('mode').disabled=!available
+ $('mode').textContent=drive?'アクセル':closest===taxi&&taxi?'タクシー':'乗車'
  }else $('run').textContent='降車'
  car.visible=drive;human.visible=!drive&&!riding;let obj=drive?car:human;let [here,apart]=nearest(x,z),raised11=deck11(here,x,z),roadY=(floor21||(raised11?lift(here):0))+air21,incline=raised11?grade(here):0
  let tangent=incline?bearing(here):face
  obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0;obj.rotation.z=0
  if(avatar13.flight)pose13(avatar13)
 
- let l=first?.02:(drive||riding)?7.7:4.25,cy=first?((drive||riding)?1.42:1.62):(drive||riding)?1.85:1.39,ang=pitch+((drive||riding)&&!first?.09:0)
+ let l=first?.02:(drive||riding)?7.7:aim28?2.35:4.25,cy=first?((drive||riding)?1.42:1.62):(drive||riding)?1.85:1.39,ang=pitch+((drive||riding)&&!first?.09:0)
  if(!first&&(drive?current:ride)?.size23){l=10;cy+=1.04}
  cy+=(avatar13.flight?.h||ride?.flight?.h||0)*.7+roadY+.065+shock*sin(cityTime*53);ang-=incline*cos(yaw-tangent)
  if(here>133&&here<205&&apart<5)ang=Math.min(ang,Math.atan(2.65/l))
@@ -5396,6 +5767,10 @@ function tick(now){
  }
  for(let j=.32;j<l;j+=.32)if(!floor21&&hit(x-sin(yaw)*j,z+cos(yaw)*j,.16,true)){l=Math.max(.15,j-.3);break}
  C.position.set(x-sin(yaw)*l,cy+l*Math.tan(ang),z+cos(yaw)*l);C.lookAt(x,cy,z)
+ if(aim28&&!first&&!drive&&!riding&&l>.6){
+ let dx=.57*cos(yaw),dz=.57*sin(yaw)
+ if(!hit(C.position.x+dx,C.position.z+dz,.12,true)){C.position.x+=dx;C.position.z+=dz}
+ }
  if((drive||riding)&&first){
  let inside=drive?car:ride.m
  inside.visible=true
@@ -5436,6 +5811,11 @@ human.add(strap26);arms[1].add(pulse26)
  box(pulse26,0,-.63,-.09,.076,.23,.098,0x202e41)
  box(pulse26,0,-.688,-.143,.054,.108,.012,0x49dcfd)
  box(pulse26,0,-.76,-.09,.061,.038,.056,0x72e9ff)
+ let orb=mesh(new T.SphereGeometry(.084,14,10),new T.MeshStandardMaterial({color:0xff7a45,emissive:0x803110}),pulse26)
+ orb.position.set(0,-.63,-.096)
+ box(pulse26,0,-.705,-.099,.119,.34,.068,0x7445ba)
+ box(pulse26,0,-.657,-.151,.088,.105,.034,0xf7b836)
+ for(let o of pulse26.children.slice(3))o.visible=false
  pulse26.visible=false
 }
 human.add(features20({style:1,hair:0x261d19,skin:0xe0a57a,eyes:0x33251c,outfit:0},false,true))
@@ -5483,7 +5863,7 @@ function cabinBody27(){
 }
 function camera27(){
  let inside=first&&!drive&&!riding
- head27.visible=!inside
+ spectacles28.visible=specs28>=0&&!first;head27.visible=!inside
  if(!inside||photo19)return
  human.visible=true
  let fall=avatar13.flight?.tilt||0
@@ -5494,7 +5874,7 @@ function camera27(){
  let gait=sin(step),sway=v?gait*.012:0
  C.position.set(x+lean*sin(yaw)+sway*cos(yaw),human.position.y+1.616+(v?.014*Math.abs(gait):0),z-lean*cos(yaw)+sway*sin(yaw))
  if(!extraction){
- arms[0].rotation.x+=.27
+ if(!aim28)arms[0].rotation.x+=.27
  if(!armed26)arms[1].rotation.x+=.27+Math.max(0,Math.sin(pi*Math.max(0,swing-cityTime)/.34))*1.31
  }
  }else{
@@ -5504,5 +5884,19 @@ function camera27(){
  }
  C.updateMatrixWorld(true)
 }
+const spectacles28=(()=>{
+ let g=shape25()
+ for(let s of [-1,1]){
+ let last
+ for(let j=0;j<=16;j++){
+ let a=j*pi/8,v=[.04*s+.034*cos(a),1.617+.023*sin(a),-.125]
+ if(last)g.rod(last,v,.0034,0xffffff,5)
+ last=v
+ }
+ g.rod([s*.074,1.618,-.125],[s*.108,1.601,.012],.003,0xffffff)
+ }
+ g.rod([-.008,1.619,-.125],[.008,1.619,-.125],.003,0xffffff)
+ let o=part27(human,g);o.visible=false;return o
+})()
 boot18();tick(then)
 </script></html>
