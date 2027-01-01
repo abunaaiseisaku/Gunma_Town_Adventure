@@ -61,6 +61,10 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #people20{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #people20 span{position:absolute;top:0;left:0;display:block;border:1px solid #ffffff40;color:#fafcfe;background:rgba(11,22,34,.79);padding:3px 9px;letter-spacing:.035em;font:600 clamp(11px,2.6vh,14px)/1.35 system-ui,sans-serif;white-space:nowrap;border-radius:7px;box-shadow:0 2px 5px #0002}
 #people20 span:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:#0b1622cc}
+#jump21{position:absolute;right:82px;bottom:114px;width:63px;height:63px;font-size:12px;padding:0;background:#174861dc;color:white;border:2px solid #b5ecffab}
+#zoom21{position:absolute;top:7px;left:calc(50% - 100px);font-size:13px;width:51px;padding:8px 0}
+@media(max-height:450px){#jump21{width:55px;height:55px;bottom:95px;right:71px;font-size:11px}}
+@media(max-width:720px){#zoom21{top:53px;left:calc(50% - 26px)}}
 </style><div id=fade12 hidden></div>
 <style>
 #phoneKey{position:absolute;top:7px;left:calc(50% + 47px);font-size:12px;background:#075e55;padding:8px 12px}
@@ -101,7 +105,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
  <div id="pan19"></div>
  <div class="focus19"></div>
  <button id="close19">戻る</button>
- <div id="lenses19"><button id="lens1">1×</button><button id="lens2">2×</button><button id="lens3">3×</button></div>
+ <div id="lenses19"><button id="lens1">1×</button><button id="lens2">2×</button><button id="lens3">3×</button><button id="lens5">5×</button><button id="lens8">8×</button><button id="lens10">10×</button></div>
  <button id="shutter19" aria-label="撮影"></button>
  <button id="roll19" hidden aria-label="写真を見る"><img alt="" id="thumb19"></button>
  <div id="error19"></div>
@@ -112,7 +116,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 </div>
 <div id=phone8 class=shade8 hidden><div id=device8><button id=exit8>閉じる</button><small>TOBA　/　MOBILE</small><button id=camera19><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="11" r="4"/></svg>カメラ<span>撮影・写真を見る　›</span></button><details id=record18><summary>セーブ・再開</summary><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人や交通は再生成されます。</p></details><h2>車両サービス</h2><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p><strong>タクシー配車</strong><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p>水色が現在地、数字が車両番号。到着したら助手席か後部座席を選択。</p><details><summary>操作・設定</summary><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。停止中にDとRを切り替え。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・F 攻撃・P スマホ・R シフト・W 加速・S 制動</p><button id=names20>NPCの名前　オン</button><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></details></div></div>
 <div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
-<canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=ui><div id=people20></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
+<canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=ui><div id=people20></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=jump21 class=round>ジャンプ</button><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　09</small><h2>行き先を選択</h2><div id=places></div></aside></div>
 <div id=rotate><b>↻</b>スマホを横向きにしてください<p>画面の回転ロックを解除して遊んでね</p></div>
 <script>/*The MIT License
@@ -155,9 +159,9 @@ const total=km.at(-1),eastRoute=route,eastKm=km
 const $=s=>document.getElementById(s),T=THREE,R=$('game').getContext('webgl2',{antialias:true})?new T.WebGLRenderer({canvas:$('game'),antialias:true}):software(),S=new T.Scene,C=new T.PerspectiveCamera(68,1,.08,1400),V=T.Vector3,pi=Math.PI,{sin,cos,hypot,atan2}=Math;
 function software(){
  let c=$('game').getContext('2d',{willReadFrequently:true,alpha:false}),W,H,pixels
- return {setPixelRatio(){},setSize(w,h){W=c.canvas.width=Math.min([680,960,1140][quality],w);H=c.canvas.height=Math.round(h*W/w);c.canvas.style.width="100%";c.canvas.style.height="100%"},render(){
- let F=H*.74,h=H/2-F*Math.tan(cameraPitch),cx=C.position.x,cz=C.position.z,alt=C.position.y,A=sin(yaw),B=cos(yaw)
- c.drawImage(sky.canvas,0,0,2048,520,0,h-H*.94,W,H*.95)
+ return {setPixelRatio(){},setSize(w,h){W=c.canvas.width=Math.min([680,960,1280,1728][quality],Math.round(w*[1,1,1.3,2][quality]));H=c.canvas.height=Math.round(h*W/w);c.canvas.style.width="100%";c.canvas.style.height="100%"},render(){
+ let F=H*.74*C.zoom,h=H/2-F*Math.tan(cameraPitch),cx=C.position.x,cz=C.position.z,alt=C.position.y,A=sin(yaw),B=cos(yaw)
+ c.fillStyle="#3986cf";c.fillRect(0,0,W,H);c.drawImage(sky.canvas,0,0,2048,520,(1-C.zoom)*W*.5,h-H*.94*C.zoom,W*C.zoom,H*.95*C.zoom)
  c.fillStyle='#a4aaa7';c.fillRect(0,h,W,H)
  c.save();c.translate(W/2,0)
  function blend(a,b,w){
@@ -174,7 +178,13 @@ function software(){
  for(let y=top;y<H;y++){
  let d=F*alt/(y+.5-h);if(d>270||d<0){out.fill(0xffa7a9a4,(y-top)*W,(y-top+1)*W);continue}
  let k=d/F*4096/3072,u=(cx+d*A+576)*4096/3072-W*.5*k*B,v=(cz-d*B+576)*4096/3072-W*.5*k*A
- for(let i=0;i<W;i++,u+=k*B,v+=k*A)out[(y-top)*W+i]=u>=901.333334&&u<944&&v>=602.666667&&v<645.333333?detailPixels[((v*24-14464)|0)*1024+((u*24-21632)|0)]:u>=0&&v>=0&&u<4095&&v<1535?smooth(u,v):0xffa8a9a5
+ for(let i=0;i<W;i++,u+=k*B,v+=k*A){let pixel=u>=901.333334&&u<944&&v>=602.666667&&v<645.333333?detailPixels[((v*24-14464)|0)*1024+((u*24-21632)|0)]:u>=0&&v>=0&&u<4095&&v<1535?smooth(u,v):0xffa8a9a5
+ if(quality===3&&d<24){
+ let grain=pixels21[(((v*48&255)<<8)+(u*48&255))*4]
+ let j=((grain-230)*(1-d/24)*.67)|0
+ if((pixel&255)>45&&(pixel&255)<230)pixel+=j*65793
+ }
+ out[(y-top)*W+i]=pixel}
  }
  c.putImageData(im,0,top)
  function view(x,z){return [(x-cx)*B+(z-cz)*A,(x-cx)*A-(z-cz)*B]}
@@ -194,7 +204,7 @@ function software(){
  else for(let j=0;j<o.rows;j++)c.fillRect(left,roof+(j*3+.6)*k,w,.75*k)
  }
  c.globalAlpha=1
- const scope=quality===0?3:4
+ const scope=quality===0?3:quality===3?6:4
  for(let i=-scope;i<=scope;i++)for(let j=-scope;j<=scope;j++){
  let batch=paving.get((Math.floor(cx/40)+i)*2048+Math.floor(cz/40)+j)
  if(!batch)continue
@@ -216,7 +226,12 @@ function software(){
  else walls.push([d+bias,ps,-1,col])
  }}
  for(let [,ps,col] of decks.sort((a,b)=>b[0]-a[0])){
- path(c,ps);c.fillStyle=col;c.fill()
+ path(c,ps)
+ if(col==='#62676b'&&quality===3){
+ c.fillStyle='#50545990';c.fill()
+ c.save();c.clip();c.globalAlpha=.09;c.globalCompositeOperation='multiply'
+ c.fillStyle=c.createPattern(grit21.canvas,'repeat');c.fillRect(-W/2,0,W,H);c.restore()
+ }else{c.fillStyle=col;c.fill()}
  }
  for(let p of marks18)if(p.m.visible){
  let pos=p.m.position,[u,d]=view(pos.x,pos.z)
@@ -298,6 +313,15 @@ function software(){
  let h1=t/rows,y=j*h1,w=o.house?[.17,.31,.26,.13][o.i%4]:o.dorm?.1:.045,lo=o.gym?.62:o.work||o.store?.7:.28
  quad((i+w)/n,(i+1-w)/n,y+lo*h1,y+.84*h1,'#455868')
  quad((i+w)/n,(i+1-w)/n,y+(lo+.84)*h1*.5,y+.81*h1,'#8faebd')
+ if(quality===3&&d<85&&!o.gym&&!o.work&&!o.store){
+ let A=(i+w)/n,B=(i+1-w)/n
+ quad(A,B,y+.25*h1,y+.28*h1,'#c7c6be')
+ quad(A,B,y+.21*h1,y+.25*h1,'#17243140')
+ quad(A,B,y+.77*h1,y+.81*h1,'#31455080')
+ quad(A,B,y+.55*h1,y+.57*h1,'#b0c1c4')
+ if(!o.house)for(let j=1;j<3;j++)quad(A+(B-A)*j/3,A+(B-A)*j/3+.019/n,y+.28*h1,y+.84*h1,'#c9d3d0')
+ if((o.i+i+3*j)%5===0)quad(A,(A+B)/2,y+.28*h1,y+.76*h1,'#e4d5b285')
+ }
  if(o.house){
  quad((i+.49)/n,(i+.515)/n,y+lo*h1,y+.84*h1,'#ebe6e1')
  quad((i+w-.04)/n,(i+1.04-w)/n,y+.84*h1,y+.88*h1,'#655e54')
@@ -334,12 +358,12 @@ function software(){
  for(let [,p,col] of polys.sort((a,b)=>b[0]-a[0])){path(c,p);c.closePath();c.strokeStyle=c.fillStyle=col;c.lineWidth=.6;c.fill();c.stroke()}}
  }}
 }
-let first=true,quality=1;try{let value=localStorage.getItem('tobaDraw');if(['0','1','2'].includes(value))quality=Number(value)}catch{}
-function resize(){C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setPixelRatio(Math.min([1,1.4,1.65][quality],devicePixelRatio));R.setSize(innerWidth,innerHeight)}onresize=resize;resize()
+let first=true,quality=3;try{let value=localStorage.getItem('tobaDraw');if(['0','1','2','3'].includes(value))quality=Number(value)}catch{}
+function resize(){C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setPixelRatio(Math.min([1,1.4,1.75,3][quality],Math.max(quality===3?1.4:1,devicePixelRatio),Math.sqrt(3300000/(innerWidth*innerHeight))));R.setSize(innerWidth,innerHeight)}onresize=resize;resize()
 let seed=55;function rand(){return (seed=seed*16807%2147483647)/2147483647}
 const sun=new T.DirectionalLight(0xffedd4,2.05);sun.position.set(-55,74,32);S.add(sun,new T.HemisphereLight(0xdcefff,0xe6d4bb,1.66));S.fog=new T.FogExp2(0xc1d9e3,.0047)
 function canvas(n,h=n){let c=document.createElement('canvas');c.width=n;c.height=h;return c.getContext('2d',{willReadFrequently:!R.isWebGLRenderer})}
-function tex(c){let t=new T.CanvasTexture(c.canvas);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t}
+function tex(c){let t=new T.CanvasTexture(c.canvas);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(12,R.capabilities?.getMaxAnisotropy?.()||4);return t}
 function mesh(g,m,parent=S){let o=new T.Mesh(g,m);parent.add(o);return o}
 let sky=canvas(2048,1024),grad=sky.createLinearGradient(0,120,0,532);grad.addColorStop(0,'#297ace');grad.addColorStop(.64,'#78baf1');grad.addColorStop(1,'#e1ebec');sky.fillStyle=grad;sky.fillRect(0,0,2048,1024)
 for(let i=0;i<66;i++){let x=rand()*2048,y=260+rand()*210;for(let j=0;j<20;j++){sky.fillStyle='#ffffff16';sky.beginPath();sky.ellipse(x+rand()*94,y+rand()*12,10+rand()*27,2+rand()*10,0,0,7);sky.fill()}}
@@ -393,10 +417,22 @@ for(let c of [ground,plan]){
 const web17=R.isWebGLRenderer;let seed17=727
 function noise17(){return (seed17=seed17*16807%2147483647)/2147483647}
 function facade(school){
- let c=canvas(256);function rect(col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}
+ let c=canvas(512);c.scale(2,2);function rect(col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}
  rect('#eeeae0',0,0,256,256);for(let i=0;i<256;i+=9)rect('#00000012',0,i,256,1)
  let a=school?9:41;rect('#444e59',a,39,256-2*a,135)
  for(let i=0;i<3;i++){let w=(256-2*a)/3,x=a+i*w;rect('#b5c2bf',x,40,w-2,131);rect('#405868',x+4,44,w-9,122);rect('#7e9faf',x+4,47,w-9,32);rect('#516775',x+4,85,w-9,70);rect('#e2e5db',x+4,80,w-9,4);if(i==1)rect('#d6ded985',x+4,85,w-9,70)}
+ for(let i=0;i<3;i++){
+ let w=(256-2*a)/3,x=a+i*w+4,g=c.createLinearGradient(0,85,0,167)
+ g.addColorStop(0,'#8bb1c2');g.addColorStop(.43,'#57788a');g.addColorStop(.46,'#435e70');g.addColorStop(1,'#273e48')
+ rect(g,x,85,w-9,80)
+ for(let j=0;j<8;j++)rect('#17263552',x+j*(w-9)/8,118+sin(i*76+j*2)*6,(w-9)/8,39)
+ rect('#fcffff74',x,85,1.25,79)
+ if(i===1)for(let j=0;j<19;j++)rect('#e2e0d2a6',x,86+j*4,w-9,2.8)
+ rect('#26313b66',x,85,w-9,4)
+ rect('#dee8e7',x,164,w-9,2)
+ }
+ for(let i=0;i<256;i+=64)rect('#26252324',i,0,.65,256)
+ for(let i=0;i<19;i++)rect('rgba(28,35,40,'+(.19-i*.01)+')',a-4,178+i,264-2*a,1)
  rect('#69747a',a-4,173,264-2*a,5);rect('#00000022',a-4,178,264-2*a,8);rect('#a19e96',0,0,256,6);rect('#ffffff',0,6,256,6);return tex(c)}
 function home(style){
  let c=canvas(256),r=(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
@@ -432,13 +468,23 @@ function tri(k,pts,uv,color){if(!R.isWebGLRenderer)return;let X=Math.floor(pts[0
 const uv=[[0,0],[1,0],[1,1],[0,1]]
 function block(p,h){let xs=p.map(a=>a[0]),zs=p.map(a=>a[1]);blocks.push([Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs),p,h])}
 for(let [t,p] of areas)if(t=='water')block(p,0)
-const objects=[],levels=[10.8,15,11,6,12,10,12,4,10,6,9,6,7.6,6.4,5,14.6,10,7,5,12,5,12,10,5,6,12,8.6],sizes=[85,135,195]
+const objects=[],levels=[10.8,15,11,6,12,10,12,4,10,6,9,6,7.6,6.4,5,14.6,10,7,5,12,5,12,10,5,6,12,8.6],sizes=[85,135,195,230]
+let roof21=mats.length
+{
+ let c=canvas(512)
+ brush(c,'#fcfcfc',0,0,512,512)
+ for(let i=0;i<512;i+=32){
+ brush(c,'#c1c6cb',0,i,512,3);brush(c,'#e4e7e8',0,i+3,512,3)
+ for(let j=0;j<512;j+=64)brush(c,'#ced4d8',j+i%64,i,1.7,32)
+ }
+ mats.push(new T.MeshLambertMaterial({map:tex(c),vertexColors:true,side:T.DoubleSide}))
+}
 let groups=new Map(),active=new Set(),nearby=[],lastX=-999,lastZ=-999,renderSet=[],decor=false
 function visibleArea(){
  if(Math.abs(lastX-x)+Math.abs(lastZ-z)<4)return
  lastX=x;lastZ=z
- let radius=sizes[quality],near=radius*.53
- S.fog.density=1.48/radius
+ let radius=sizes[quality],near=radius*(quality===3?.7:.53)
+ S.fog.density=(quality===3?1.21:1.48)/radius
  nearby=objects.filter(o=>Math.hypot(Math.max(o.a-x,0,x-o.b),Math.max(o.e-z,0,z-o.f))<radius+4)
  for(let m of active)m.visible=false
  active.clear()
@@ -481,7 +527,10 @@ for(let [p,i,ht] of wings){
  function surface(points,color,detail=false){
  if(points.length<3)return
  o.faces.push([points,color,detail])
- decor=detail;tri(2,points,uv,color);decor=false
+ decor=detail
+ if(!detail&&points.length===3&&roof!=='flat')tri(roof21,points,points.map(([x,y,z])=>[(x*X+z*Z)/4,(z*X-x*Z)/4]),color)
+ else tri(2,points,uv,color)
+ decor=false
  }
  let rise=gym?i===5?5.4:3.5:work?2.1:Math.min(3,(N-M)*.28)
  let planes=roof==='flat'?[()=>0]:roof==='shed'?[(u,v)=>rise*(v-M)/(N-M)]:[(u,v)=>rise*(v-M)/(mid-M),(u,v)=>rise*(N-v)/(N-mid)]
@@ -711,25 +760,6 @@ for(let o of objects){
  if(o.i%4===1)grow(a,b,3.1+rand()*1.6,o.i%5)
  }
  break
- }}
-const stair=canvas(384,768)
-brush(stair,'#dcd9c9',0,0,384,768)
-for(let j=0;j<4;j++){
- let y=192*j
- brush(stair,'#817b6e',0,y,384,6);brush(stair,'#4e5555',146,y+93,66,97)
- for(let s of [0,1]){
- let a=s?269:116,b=s?116:269,v=y+188-s*96
- stroke(stair,'#636762',13,[a,v],[b,v-96])
- for(let n=0;n<=17;n++){let x=a+(b-a)*n/17,k=v-96*n/17;brush(stair,'#a5abab',x-1.4,k-47,3,46)}
- stroke(stair,'#929a9b',5,[a,v-47],[b,v-143]);brush(stair,'#85898a',a-26,v-9,54,12);brush(stair,'#c2c6c5',a-26,v-49,54,40)
- }}
-wall(69.15,115.2,65.2,99.35,0,14.2,stair)
-for(let i=0;i<4;i++){
- let y=i*3.55
- for(let j=0;j<2;j++){
- let z=j?104:110,u=j?110:104,X=69.8+(z-110)*.24,U=69.8+(u-110)*.24
- line(X,y+j*1.775,z,U,y+(j+1)*1.775,u,.44,0x939997);line(X+.3,y+j*1.775+.9,z,U+.3,y+(j+1)*1.775+.9,u,.085,0xaeafab)
- for(let n=0;n<=9;n++){let x=X+.3+(U-X)*n/9,h=y+(j+n/9)*1.775,v=z+(u-z)*n/9;line(x,h,v,x,h+.9,v,.045,0xb5bab7)}
  }}
 for(let [w,p] of roads){
  let prev
@@ -1176,6 +1206,98 @@ for(let s of [1185,1516,1680,1950,2177,2340,2550,2638]){
  band(s,b,d-.105,d+.105,.08,chalk,-.43)
  surface4([cross(b,d-.6,.08),cross(b,d+.6,.08),cross(h,d,.08),cross(h,d,.08)],chalk,-.45)
  }}
+let floor21=0,air21=0,vy21=0,playZoom21=1
+const paths21=[]
+function track21(a,b,y,h,w,pad=.08){
+ let dx=b[0]-a[0],dz=b[1]-a[1],L=hypot(dx,dz)
+ paths21.push({a,b,y,h,w,pad,L,c:dx/L,s:dz/L})
+}
+function tread21(X,Z,Y){
+ let best=null,err=.27
+ for(let {a,y,h,w,pad,L,c,s} of paths21){
+ let u=X-a[0],v=Z-a[1],d=u*c+v*s
+ if(d< -pad||d>L+(h===y?pad:.055)||Math.abs(v*c-u*s)>w)continue
+ let H=y+(h-y)*Math.max(0,Math.min(1,d/L)),e=Math.abs(Y-H)
+ if(e<err){best=H;err=e}
+ }
+ return best
+}
+function walk21(dx,dz){
+ if(!floor21&&x<2000&&(x<65||x>76||z<100||z>114))return false
+ function attempt(u,v){
+ let h=tread21(x+u,z+v,floor21)
+ if(h===null)return false
+ x+=u;z+=v;floor21=h;return true
+ }
+ if(attempt(dx,dz))return true
+ if(floor21<.14){floor21=0;return false}
+ if(dx)attempt(dx,0)
+ if(dz)attempt(0,dz)
+ return true
+}
+function flight21(A,B,Y,H,w,n){
+ track21(A,B,Y,H,w-.17,.46)
+ let dx=B[0]-A[0],dz=B[1]-A[1],l=hypot(dx,dz)
+ let p=(i,u,h)=>[A[0]+dx*i/n+dz*u/l,h,A[1]+dz*i/n-dx*u/l]
+ for(let i=0;i<n;i++){
+ let h=Y+(H-Y)*(i+1)/n
+ surface4([p(i,-w,h),p(i,w,h),p(i+1,w,h),p(i+1,-w,h)],0xabb0ad)
+ surface4([p(i,-w,h),p(i,w,h),p(i,w,h-(H-Y)/n),p(i,-w,h-(H-Y)/n)],0x58656a)
+ beam17(p(i,-w,h+.01),p(i,w,h+.01),.027,0xf0e8c8)
+ }
+ for(let u of [-w,w]){
+ for(let i=0;i<=n;i+=2){let h=Y+(H-Y)*i/n;beam17(p(i,u,h),p(i,u,h+1),.05,0x66757d)}
+ for(let h of [-.06,.55,1])beam17(p(0,u,Y+h),p(n,u,H+h),h<0?.18:.059,0x8999a0)
+ }
+}
+{
+ let P=(u,z)=>[69.8+.24*(z-110)+u,z-.24*u],Q=(u,z,h)=>[P(u,z)[0],h,P(u,z)[1]]
+ for(let i=0;i<8;i++){
+ let u=i%2?2.5:.8,a=i%2?104:110,b=214-a,d=i%2?1.6:-1.6,h=(i+1)*1.775
+ flight21(P(u,a),P(u,b),h-1.775,h,.845,12)
+ track21(P(1.65,b),P(1.65,b+d*.86),h,h,1.55,.07)
+ surface4([Q(0,b,h),Q(3.3,b,h),Q(3.3,b+d,h),Q(0,b+d,h)],0xa1a8a8)
+ for(let [a,z,c,v] of [[0,b+d,3.3,b+d],[0,b,0,b+d],[3.3,b,3.3,b+d]]){
+ for(let k of [.48,1])beam17(Q(a,z,h+k),Q(c,v,h+k),.06,0x8799a1)
+ beam17(Q(a,z,h),Q(a,z,h+1),.07,0x546571)
+ }
+ }
+ for(let u of [0,3.3])for(let z of [102.4,111.6])beam17(Q(u,z,0),Q(u,z,15.2),.14,0x81898c)
+ addBarrier([P(0,102.4),P(3.3,102.4),P(3.3,110),P(0,110),P(0,102.4)],14.2)
+}
+// Fine road edges and precast drainage channels on local streets.
+for(let [width,chain] of roads){
+ if(width<3||width>7)continue
+ for(let i=1;i<chain.length;i++){
+ let [x,z]=chain[i-1],[X,Z]=chain[i],L=hypot(X-x,Z-z)
+ if(L<10||Math.min(hypot(x,z),hypot(x-2050,z+265))>295)continue
+ let c=(X-x)/L,s=(Z-z)/L
+ let p=(d,u,y)=>[x+c*d-s*u,y,z+s*d+c*u]
+ for(let j=3.4;j<L-3.4;j+=18){
+ let k=Math.min(j+18,L-3.4)
+ if(k-j<.25)continue
+ let [a,,b]=p((j+k)*.5,0,0)
+ if(a>135&&nearest(a,b)[1]<10||a>2020&&b< -200&&b> -300)continue
+ function band21(u,v,h,col,bias=0,start=j,end=k){
+ surface4([p(start,u,h),p(end,u,h),p(end,v,h),p(start,v,h)],col,bias)
+ }
+ band21(-width/2,width/2,.021,0x62676b,.3)
+ for(let side of [-1,1]){
+ let offset=u=>side*(width*.5+u)
+ band21(offset(0),offset(.43),.026,0xadaea7)
+ band21(offset(.37),offset(.42),.029,0x626463,-.1)
+ band21(offset(0),offset(.068),.03,0x464d52,-.1)
+ if(width>=5)band21(offset(-.36),offset(-.25),.035,0xe1dfcd,-.18)
+ for(let t=j+.2;t<k-.09;t+=2)band21(offset(.07),offset(.37),.04,0x696c6b,-.2,t,t+.034)
+ if(k-j>7){
+ band21(offset(.07),offset(.37),.043,0x444b4e,-.3,j+4,j+4.62)
+ for(let t=j+4;t<j+4.61;t+=.062)band21(offset(.08),offset(.36),.05,0x8d918d,-.4,t,t+.023)
+ }
+ }
+ if(width>=6)for(let t=j;t<k-.2;t+=6)band21(-.06,.06,.035,0xe1dfcd,-.2,t,Math.min(k,t+2.5))
+ }
+ }
+}
 // West exit: the railway is reached via the outdoor stair and the elevated passage.
 {
  const W=(s,u,y)=>[2039.9+s-.076*u,y,-323.5+.076*s+u]
@@ -1184,7 +1306,7 @@ for(let s of [1185,1516,1680,1950,2177,2340,2550,2638]){
  if(R.isWebGLRenderer)line(a,b,c,d,e,f,w,col)
  else surface4([p,q,[d,e+w,f],[a,b+w,c]],col)
  }
- let H=7.15
+ let H=7.15;track21([2039.9,-323.5],[2055.74,-322.29616],0,H,1.62,.46)
  for(let i=0;i<44;i++){
  let a=i*.36,b=a+.36,y=(i+1)*H/44
  surface4([W(a,-1.85,y),W(b,-1.85,y),W(b,1.85,y),W(a,1.85,y)],0x989b9b)
@@ -1212,17 +1334,29 @@ for(let s of [1185,1516,1680,1950,2177,2340,2550,2638]){
  for(let i=0;i<6;i++){brush(link,'#526971',i*85+4,25,79,78);brush(link,'#92aaa9',i*85+6,28,75,39);brush(link,'#cdd4d1',i*85+42,25,3,78)}
  brush(link,'#828680',0,148,512,20)
  function span9(A,B){
+ track21(A,B,H,H,1.62,.055)
+ for(let [u,v] of [A,B]){
+ let sq=(h,w)=>[[u-w,h,v-w],[u+w,h,v-w],[u+w,h,v+w],[u-w,h,v+w]]
+ surface4(sq(H-.01,2.12),0xa1a7a7);surface4(sq(H+2.94,2.12),0x737d82)
+ }
  let L=hypot(A[0]-B[0],A[1]-B[1]),n=Math.ceil(L/8),dx=(B[1]-A[1])/L*2.04,dz=(A[0]-B[0])/L*2.04
  let at=(i,s,h)=>[A[0]+(B[0]-A[0])*i/n+s*dx,h,A[1]+(B[1]-A[1])*i/n+s*dz]
  for(let i=0;i<n;i++){
  for(let s of [-1,1]){
- let [a,,b]=at(i,s,0),[c,,d]=at(i+1,s,0)
+ let k=Math.min(.35,1.75*n/L)
+ let [a,,b]=at(i+(i===0?k:0),s,0),[c,,d]=at(i+1-(i===n-1?k:0),s,0)
  wall(a,b,c,d,H-.6,3.52,link)
+ }
+ for(let [w,h,col] of [[1,H,0xb0b7b7],[.072,H+.014,0xeac052],[.29,H+2.87,0xfff9d7]]){
+ surface4([at(i,w,h),at(i,-w,h),at(i+1,-w,h),at(i+1,w,h)],col)
  }
  for(let h of [H-.6,H+2.92])surface4([at(i,1,h),at(i,-1,h),at(i+1,-1,h),at(i+1,1,h)],0x838b90)
  if(i%2===0)for(let s of [-.68,.68])rail9(at(i,s,0),at(i,s,H-.6),.5,0x868c8d)
  }}
  span9([2055.7,-322.3],[2060,-322]);span9([2060,-322],[2105.5,-269.3]);span9([2105.5,-269.3],[2047,-219])
+ span9([2047,-219],plaza(-29,-30))
+ span9(plaza(-29,-30),plaza(-29,-28))
+ flight21(plaza(-29,-14),plaza(-29,-28),0,H,1.85,44)
  for(let s of [-1,1]){
  let z=-326.5+s*2.2
  wall(2054,z,2057.6,z,0,H+1.18,slab)
@@ -1393,6 +1527,48 @@ let detailMap=canvas(1024),detailPixels
 }
 for(let d of Object.values(chunks)){let g=new T.BufferGeometry();for(let [name,v,n] of [['position',d.v,3],['color',d.c,3],['uv',d.u,2]])g.setAttribute(name,new T.Float32BufferAttribute(v,n));g.computeVertexNormals();let m=mesh(g,mats[d.k]);m.visible=false;let key=d.X*2048+d.Z;if(!groups.has(key))groups.set(key,[]);groups.get(key).push([m,d.decor,d.k===7]);renderSet.push([m,d.X*48+24,d.Z*48+24,34,d.decor,d.k===7])}chunks=null
 let floor=mesh(new T.PlaneGeometry(3072,1152),new T.MeshLambertMaterial({map:tex(ground)}));floor.rotation.x=-pi/2;floor.position.x=960
+// Fine local aggregate over the regional map. Reuse the same tile in software.
+let grit21=canvas(256),pixels21
+{
+ let n=79193,rnd=()=>((n=n*16807%2147483647)/2147483647)
+ brush(grit21,'#ededed',0,0,256,256)
+ for(let i=0;i<42000;i++){
+ let g=Math.floor(172+rnd()*145)
+ brush(grit21,'rgba('+g+','+g+','+g+',.65)',rnd()*256,rnd()*256,.6+rnd()*1.3,.6+rnd())
+ }
+ if(R.isWebGLRenderer){
+ let m=tex(grit21);m.colorSpace=T.NoColorSpace;m.channel=1;m.repeat.set(768,288)
+ floor.geometry.setAttribute('uv1',floor.geometry.getAttribute('uv').clone())
+ floor.material.aoMap=m;floor.material.aoMapIntensity=1.45
+ floor.material.color.setScalar(1.055)
+ }else pixels21=grit21.getImageData(0,0,256,256).data
+}
+let shadows21=[]
+function contact21(){
+ if(!R.isWebGLRenderer)return
+ let i=0
+ function under(m,w,l){
+ if(!m?.visible||hypot(m.position.x-x,m.position.z-z)>46)return
+ let blob=shadows21[i]
+ if(!blob){
+ let g=canvas(64),fade=g.createRadialGradient(32,32,0,32,32,32)
+ fade.addColorStop(0,'#0b1623b8');fade.addColorStop(.5,'#12202b65');fade.addColorStop(1,'#17243200')
+ brush(g,fade,0,0,64,64)
+ blob=mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex(g),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}))
+ shadows21.push(blob)
+ }
+ i++;blob.visible=true;blob.scale.set(w,l,1);blob.rotation.set(-pi/2,m.rotation.y,0,'YXZ')
+ blob.position.set(m.position.x,m===human?floor21+(!floor21?height11(x,z):0)+.095:height11(m.position.x,m.position.z)+.095,m.position.z)
+ blob.material.opacity=(m===human?1-air21*.5:1)*(.4+.6*daylight)
+ }
+ if(quality===3){
+ under(car,3,5.9);under(human,1.1,1.1)
+ for(let p of fleet)under(p.m,3,p.flat19?8:5.8)
+ for(let p of walkers)under(p.m,.98,.98)
+ }
+ for(;i<shadows21.length;i++)shadows21[i].visible=false
+}
+
 let car=new T.Group(),human=new T.Group();S.add(car,human)
 function box(o,x,y,z,w,h,d,color){let m=mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,roughness:.55}),o);m.position.set(x,y,z);return m}
 let blue=0x1763a9,ink=0x182434,glass=0x273f55
@@ -1438,6 +1614,7 @@ function onRoad(s,route=eastRoute,km=eastKm,total=km.at(-1)){
 function bearing(s,h=5){let [x,z]=onRoad(s-1),[a,b]=onRoad(s+h);return atan2(a-x,z-b)}
 function halt(){v=0;steer=0;gas=false}
 function warp(X,Z,a,t){
+ floor21=air21=vy21=0
  removeTaxi();clearControls()
  if(drive)leave(true)
  halt();x=X;z=Z;yaw=face=a;pitch=.08;target=t;previous='';counter=0;menu(false)
@@ -1541,11 +1718,11 @@ function bind(){
 }
 function menu(on=panel.hidden){clearControls();panel.hidden=!on;keys={};joy=[0,0];sprint=false;$('dot').style.transform='';if(on){$('drawer').hidden=true;bind();fitMap()}}
 $('radar').onclick=()=>menu()
-function rangeLabel(){return '描画　'+['軽量','標準','広域'][quality]+' '+sizes[quality]+'m'}
+function rangeLabel(){return '描画　'+['軽量','標準','広域','高精細'][quality]+' '+sizes[quality]+'m'}
 $('range').textContent=rangeLabel()
-$('range').onclick=()=>{quality=(quality+1)%3;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent='描画　'+['軽量','標準','広域'][quality]+' '+sizes[quality]+'m';R.setPixelRatio(Math.min(devicePixelRatio,[1,1.4,1.65][quality]));resize()}
+$('range').onclick=()=>{quality=(quality+1)%4;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent=rangeLabel();resize();shadowSize21()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v20.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v21.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -1644,6 +1821,7 @@ function closeChoice(){
  $('seats9').hidden=true;seatOpen=false;chooser=null;clearControls()
 }
 function mode(){
+ if(floor21||air21)return
  if(dead||phoneOpen||!panel.hidden||extraction||avatar13.flight||ride?.flight)return
  if(drive)return leave()
  let [p,d]=riding?[ride,0]:nearCar()
@@ -1727,6 +1905,8 @@ onkeydown=e=>{
  if(!e.repeat&&(e.code==='KeyM'||e.code==='Escape')){menu();return}
  if(!panel.hidden)return
  keys[e.code]=1;if(e.repeat)return
+ if(e.code==='Space'){e.preventDefault();jump21()}
+ if(e.code==='KeyZ')$('zoom21').onclick()
  if(e.code==='KeyC')$('cam').click()
  if(e.code==='KeyF'&&!drive&&!riding)punch()
  if(e.code==='KeyR'&&drive)gear()
@@ -1737,7 +1917,7 @@ onkeyup=e=>keys[e.code]=0
 function pointer(id,fn,end){let o=$(id),pid,last;o.onpointerdown=e=>{if(pid!=null)return;pid=e.pointerId;o.setPointerCapture(pid);last=e;fn(e,e)};o.onpointermove=e=>{if(pid===e.pointerId){fn(e,last);last=e}};o.onlostpointercapture=e=>{if(pid==e.pointerId){pid=null;end()}}}
 pointer('stick',e=>{let b=$('stick').getBoundingClientRect(),a=(e.clientX-b.left-b.width/2),d=e.clientY-b.top-b.height/2,r=b.width*.32,k=Math.max(r,hypot(a,d));joy=[a/k,-d/k];$('dot').style.transform='translate('+a/k*r+'px,'+d/k*r+'px)'},()=>{joy=[0,0];$('dot').style.transform=''})
 let looking=false
-pointer('look',(e,l)=>{looking=true;yaw+=(e.clientX-l.clientX)*.006;pitch=Math.max(-.57,Math.min(.94,pitch+(e.clientY-l.clientY)*.004))},()=>looking=false)
+pointer('look',(e,l)=>{looking=true;yaw+=(e.clientX-l.clientX)*.006/C.zoom;pitch=Math.max(-.88,Math.min(1.15,pitch+(e.clientY-l.clientY)*.004/C.zoom))},()=>looking=false)
 pointer('run',()=>{if(!riding)sprint=true},()=>sprint=false);$('run').onclick=()=>{if(riding)leave()}
 onblur=clearControls
 const mapEl=$('map'),touches=new Map()
@@ -1748,7 +1928,7 @@ function fitMap(){
 }
 onresize=()=>{resize();if(!panel.hidden)fitMap()}
 function zoomMap(f,u=0,v=0){
- let old=scale;scale=Math.max(minScale,Math.min(16,scale*f));mx+=u*(1/old-1/scale);mz+=v*(1/old-1/scale)
+ let old=scale;scale=Math.max(minScale,Math.min(48,scale*f));mx+=u*(1/old-1/scale);mz+=v*(1/old-1/scale)
  mx=Math.max(-576,Math.min(2496,mx));mz=Math.max(-576,Math.min(576,mz));draw(true)
 }
 $('resume').onclick=()=>menu(false)
@@ -3169,6 +3349,7 @@ function updatePerson(p,dt){
  }
 }
 function setupControls(){
+ $('jump21').hidden=drive||riding
  $('stick').hidden=$('extra').hidden=riding
  $('off').hidden=true
  if(riding){$('actions').classList.toggle('motoring',false);$('mode').disabled=false;$('mode').textContent='席移動';$('run').textContent='降車';return}
@@ -3493,11 +3674,11 @@ const ambient=S.children.find(o=>o.isHemisphereLight),beam=new T.SpotLight(0xfff
 S.add(beam,beam.target)
 const shadows17=!!(R.isWebGLRenderer&&R.shadowMap)
 if(shadows17){
- R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap
+ R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap
  sun.castShadow=true;S.add(sun.target)
  Object.assign(sun.shadow.camera,{left:-39,right:39,bottom:-39,top:39,near:.5,far:185})
  sun.shadow.camera.updateProjectionMatrix()
- sun.shadow.bias=-.00038;sun.shadow.normalBias=.045;sun.shadow.mapSize.set(1024,1024)
+ sun.shadow.bias=-.00038;sun.shadow.normalBias=.045;sun.shadow.mapSize.setScalar(quality===3?2048:1024)
  sun.shadow.autoUpdate=false
  floor.receiveShadow=true
  for(let [m] of renderSet){
@@ -3506,6 +3687,11 @@ if(shadows17){
  }
 }
 let stamp17=-1,X17=1e5,Z17=1e5
+function shadowSize21(){
+ if(!shadows17)return
+ sun.shadow.map?.dispose();sun.shadow.map=null;stamp17=-1
+ sun.shadow.mapSize.setScalar(quality===3?2048:1024)
+}
 function shade17(){
  if(!shadows17)return
  let enabled=quality!==0&&daylight>.08
@@ -3751,7 +3937,7 @@ function snapshot18(){
  if(dead||extraction||avatar13.flight||ride?.flight||hp<=0)return null
  let [X,Z]=riding?(exitPoint(ride,1.85)||[ride.X+2*cos(ride.a),ride.Z+2*sin(ride.a)]):[x,z]
  let saved=fleet.filter(q=>q!==ride||!q.driver)
- return {version:18,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[...seen],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
+ return {version:18,floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[...seen],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
  cars:saved.map(q=>({X:q===current?x:q.X,Z:q===current?z:q.Z,a:q===current?face:q.a,i:q.i,kind:q.special|| (q.cab?'taxi':'car'),mine:!!q.mine16,condition:q.condition??100,trip:q.travel10||0,hits:q.dents14?.hits||[],tow:!!q.tow16}))}
 }
 function valid18(d){
@@ -3813,7 +3999,7 @@ function restore18(d){
  fleet.length=0
  let cars=d.cars.map(rebuild18)
  let goal=spots.find(o=>o[1]===d.goal[1]&&o[2]===d.goal[2])||d.goal.slice(0,3)
- warp(d.X,d.Z,d.face,goal)
+ warp(d.X,d.Z,d.face,goal);floor21=tread21(x,z,d.floor21||0)||0
  if(d.driver>=0)finishSeat(cars[d.driver],0)
  for(let [i,q] of cars.entries())if(d.cars[i].tow&&q.condition===0)requestTow16(q)
  minutes=d.minutes;lastMin=-1;stamp17=-1;hp=d.hp;seen=new Set(d.seen)
@@ -3870,10 +4056,14 @@ function boot18(){
 
 let photo19=null,zoom19=1,index19=0
 const gallery19=[]
+$('zoom21').onclick=()=>{
+ let a=[1,1.5,2,3,5];playZoom21=a[(a.indexOf(playZoom21)+1)%a.length]
+ $('zoom21').textContent=playZoom21+'×';zoomTo19(1)
+}
 function zoomTo19(z){
  zoom19=z
- $('game').style.transform=z===1?'':'scale('+z+')'
- for(let i of [1,2,3])$('lens'+i).setAttribute('aria-pressed',String(z===i))
+ C.zoom=photo19?z:playZoom21;C.updateProjectionMatrix();previous='';lastX=-999
+ for(let i of [1,2,3,5,8,10])$('lens'+i).setAttribute('aria-pressed',String(z===i))
 }
 function open19(){
  if(dead||avatar13.flight||ride?.flight)return
@@ -3911,7 +4101,7 @@ function snap19(){
  // Re-render immediately so the WebGL drawing buffer has not been discarded.
  R.render(S,C)
  let out=canvas(w,h)
- out.drawImage(source,w*(1-1/zoom19)/2,h*(1-1/zoom19)/2,w/zoom19,h/zoom19,0,0,w,h)
+ out.drawImage(source,0,0,w,h)
  if(!R.isWebGLRenderer){
  out.fillStyle='rgba(7,21,55,'+(.65*(1-daylight))+')';out.fillRect(0,0,w,h)
  }
@@ -3930,7 +4120,7 @@ $('again19').onclick=()=>{$('preview19').hidden=true}
 $('roll19').onclick=()=>review19(0)
 $('prev19').onclick=()=>review19(index19-1)
 $('next19').onclick=()=>review19(index19+1)
-for(let i of [1,2,3])$('lens'+i).onclick=()=>zoomTo19(i)
+for(let i of [1,2,3,5,8,10])$('lens'+i).onclick=()=>zoomTo19(i)
 $('save19').onclick=()=>{
  let item=gallery19[index19]
  if(!item)return
@@ -3994,6 +4184,11 @@ function nameplates20(){
  for(let i=used.length;i<labels20.length;i++)labels20[i].hidden=true
 }
 
+function jump21(){
+ if(drive||riding||vy21||air21||dead||avatar13.flight||!panel.hidden||phoneOpen||seatOpen||extraction||photo19)return
+ vy21=4.65
+}
+$('jump21').onpointerdown=e=>{e.preventDefault();jump21()}
 function tick(now){
  let dt=Math.min(.18,(now-then)/1000);then=now;requestAnimationFrame(tick);if(photo19&&dead)close19();if(dead)return fall12(dt)
  if(!panel.hidden){previous="";counter=0;return}
@@ -4008,6 +4203,7 @@ function tick(now){
  if(dead)return fall12(0);if(phoneOpen||seatOpen||extraction||photo19){v=0}
  let a=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),f=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),len=Math.max(1,hypot(a,f)),boost=sprint||keys.ShiftLeft
  a/=len;f/=len
+ if(drive||riding||avatar13.flight)floor21=air21=vy21=0
  if(avatar13.flight){sync13(avatar13)}else if(riding){
  x=ride.X;z=ride.Z;v=ride.speed||0;face=ride.a
  if(!photo19&&!looking&&v>.2)yaw+=angle(face-yaw)*Math.min(1,dt*4)
@@ -4016,9 +4212,15 @@ function tick(now){
  }else{
  v=hypot(a,f)*(boost?8:3.9);if(v)face=yaw+atan2(a,f);step+=dt*v*2.3
  for(let i=0;i<2;i++){legs[i].rotation.x=v?sin(step+i*pi)*.57:0;arms[i].rotation.x=-legs[i].rotation.x*.77}
+ if(vy21||air21){
+ air21+=dt*(vy21-4.905*dt);vy21-=9.81*dt
+ if(air21<=0)air21=vy21=0
+ for(let i=0;i<2;i++){legs[i].rotation.x=(i?.63:-.33)*air21;arms[i].rotation.x=-legs[i].rotation.x}
+ }
  if(extraction){let t=Math.min(1,(cityTime-extraction.actor.pull.start)/1.15);face=yaw;arms[0].rotation.x=arms[1].rotation.x=1.42-.85*t;arms[0].rotation.z=-.12;arms[1].rotation.z=.12}else{arms[0].rotation.z=arms[1].rotation.z=0} if(swing>cityTime)arms[1].rotation.x=1.62*sin((swing-cityTime)*pi/.34)
  let parts=Math.max(1,Math.ceil(v*dt/.28)),dx=sin(face)*v*dt/parts,dz=-cos(face)*v*dt/parts
  for(let n=0;n<parts;n++){
+ if(walk21(dx,dz))continue
  let wallX=obstacle(x+dx,z,.35),wallZ=obstacle(x,z+dz,.35)
  let object=wallX||wallZ
  if(object&&v>5.8){
@@ -4042,7 +4244,7 @@ function tick(now){
  $('mode').disabled=!drive&&gap>4.3&&!taxiNear()
  $('mode').textContent=drive?'アクセル':taxiNear()?'タクシー':gap<=4.3?'乗車':'車 '+Math.ceil(gap)+'m'
  }else $('run').textContent=v>.35?'停車':'降車'
- car.visible=drive;human.visible=!drive&&!riding;let obj=drive?car:human;let [here,apart]=nearest(x,z),raised11=deck11(here,x,z),roadY=raised11?lift(here):0,incline=raised11?grade(here):0
+ car.visible=drive;human.visible=!drive&&!riding;let obj=drive?car:human;let [here,apart]=nearest(x,z),raised11=deck11(here,x,z),roadY=(floor21||(raised11?lift(here):0))+air21,incline=raised11?grade(here):0
  let tangent=incline?bearing(here):face
  obj.position.set(x,roadY+.065,z);obj.rotation.order='YXZ';obj.rotation.y=-face;obj.rotation.x=drive?incline*cos(face-tangent):0;obj.rotation.z=0
  if(avatar13.flight)pose13(avatar13)
@@ -4051,7 +4253,11 @@ function tick(now){
  cy+=(avatar13.flight?.h||ride?.flight?.h||0)*.7+roadY+.065+shock*sin(cityTime*53);ang-=incline*cos(yaw-tangent)
  if(here>133&&here<205&&apart<5)ang=Math.min(ang,Math.atan(2.65/l))
  cameraPitch=ang
- for(let j=.32;j<l;j+=.32)if(hit(x-sin(yaw)*j,z+cos(yaw)*j,.16,true)){l=Math.max(.15,j-.3);break}
+ if(floor21&&!first){
+ l=Math.min(l,1.66)
+ if(ang>0)l=Math.min(l,Math.max(.16,(1.31-air21)/Math.tan(ang)))
+ }
+ for(let j=.32;j<l;j+=.32)if(!floor21&&hit(x-sin(yaw)*j,z+cos(yaw)*j,.16,true)){l=Math.max(.15,j-.3);break}
  C.position.set(x-sin(yaw)*l,cy+l*Math.tan(ang),z+cos(yaw)*l);C.lookAt(x,cy,z)
  if((drive||riding)&&first){
  let inside=drive?car:ride.m
@@ -4073,9 +4279,9 @@ function tick(now){
 
  }
  timer-=dt;if(timer<=0&&counter%6===0)$('msg').textContent=riding?(ride===taxi?ride.state==='停車'?'到着　降車できます':destinations8[ride.dest][0]+'　残り '+Math.ceil(ride.len-ride.t)+' m':ride.parked?'駐車中　'+ride.task+'　残り約 '+Math.max(0,Math.ceil(ride.duration+.75-ride.elapsed))+' 秒':ride.jobs&&ride.goal?ride.task+'　あと '+Math.ceil(Math.abs(ride.goal-ride.s))+' m':'同乗中　席移動・降車ができます'):taxi?(taxi.ready?'タクシー到着　':'配車中　')+Math.ceil(hypot(taxi.X-x,taxi.Z-z))+' m':(x< -542||x>2378||Math.abs(z)>542)?'探索エリアの端です':seen.size===spots.length?'全スポット発見！':'探索　'+seen.size+' / '+spots.length
- let frame=[Math.floor(cityTime*(R.isWebGLRenderer?30:16)),x,z,yaw,pitch,drive,first,face,innerWidth,innerHeight,quality,step,v].join('/')
+ let frame=[Math.floor(cityTime*(R.isWebGLRenderer?30:16)),x,z,yaw,pitch,drive,first,face,innerWidth,innerHeight,quality,step,v,air21,C.zoom].join('/')
  for(let p of fleet)if(p.special&&p.m.visible)p.light.forEach((o,i)=>o.material.emissive.setHex((Math.floor(cityTime*4)+(i>>1))%2?0xff241e:0x180000))
- if(frame!==previous){visibleArea();shade17();dashboard10();nameplates20();R.render(S,C);previous=frame}
+ if(frame!==previous){visibleArea();shade17();contact21();dashboard10();nameplates20();R.render(S,C);previous=frame}
 
 }
 boot18();tick(then)
