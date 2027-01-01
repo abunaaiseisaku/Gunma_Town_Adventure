@@ -1197,14 +1197,14 @@ for(let s=1650;s<2020;s+=37){
  for(let d of [2.38,6.72])board(s,center11(s)+d-4.55,.84,.19,8.04,awning)
 }
 const signal17=graphic(256,198,'#1359a3','17')
-board(1138,-5,1.05,.95,2.35,signal17);rod(1138,-5,0,2.4,.12,0xbfc4c9)
+board(1138,-6.6,1.05,.95,2.35,signal17);rod(1138,-6.6,0,2.4,.12,0xbfc4c9)
 let shop=canvas(640,288)
 brush(shop,'#e8e5da',0,0,640,288);brush(shop,'#2f4554',16,22,608,252)
 for(let i=0;i<640;i+=44)brush(shop,'#94a4af',i,20,2,257)
 for(let i=20;i<280;i+=48)brush(shop,'#94a4af',14,i,608,2)
 brush(shop,'#b43036',0,18,640,13);brush(shop,'#ae3039',0,214,640,10)
 stroke(shop,'#b43036',13,[223,216],[319,167],[415,216])
-board(1288,-12,19,8.7,0,shop)
+board(1288,-14,19,11.2,0,shop);sidewall(1288,1312,-4.5,11.2,shop)
 let hiRise=canvas(360,640)
 brush(hiRise,'#ebeae4',0,0,360,640)
 for(let y=65;y<610;y+=65){brush(hiRise,'#415465',0,y,360,38);for(let i=0;i<360;i+=30)brush(hiRise,'#c1c9c4',i,y,3,38)}
@@ -1257,14 +1257,7 @@ function yard(s,d,w,l,sk){
 }
 yard(1108,-17,18,33,office);yard(1181,26,14,32,garage)
 yard(1452,21,16,23,garage);yard(2092,17,16,27,office)
-yard(2217,-18,15,37,office);yard(2491,16,14,30,office)
-let guidePlate=canvas(640,256)
-brush(guidePlate,'#245899',0,0,640,256)
-guidePlate.textAlign='center';guidePlate.fillStyle='white';guidePlate.font='bold 47px sans-serif';guidePlate.fillText('前橋市街　↑',315,67)
-guidePlate.font='bold 39px sans-serif';guidePlate.fillText('西部環状線　→',394,173);guidePlate.font='23px sans-serif';guidePlate.fillText('Seibu Kanjo',355,211)
-board(1215,0,5.8,2.32,5,guidePlate);rod(1215,-6.35,0,7.6,.22,0x666e73);board(1215,-4.48,3.1,.15,6.3,post)
-let redPylon=graphic(152,175,'#b5392a','P')
-board(1150,-8.6,2.8,3,7.9,redPylon);rod(1150,-8.6,0,8,.27,0x9d9e98)
+yard(2491,16,14,30,office)
 let tower=canvas(128,512)
 for(let j=0;j<12;j++){
  let x=59-3*j,w=10+6*j,y=j*42
@@ -1705,6 +1698,126 @@ function stores28(side){
  surface4([[1786,.026,174],[1790,.026,174],[1790,.026,201],[1786,.026,201]],0x777c7d,.3)
 }
 
+{
+ const white='#f7f5e8',brown=0x635047
+ function text(c,str,x,y,h,color=white,max=c.canvas.width-10){
+ c.fillStyle=color;c.font='bold '+h+'px sans-serif';c.textAlign='center';c.fillText(str,x,y,max)
+ }
+ function tile(bg,title,sub,ink=white){
+ let c=canvas(512,196);brush(c,bg,0,0,512,196);text(c,title,256,107,80,ink);text(c,sub,256,164,36,ink);return c
+ }
+ function pole(s,d,w,h,y,c){
+ board(s,d,w,h,y,c)
+ for(let i of [-1,1])rod(s,d+i*w*.33,0,y,.18,brown)
+ }
+ function facade(base,glass,top,rows){
+ let c=canvas(768,384);brush(c,base,0,0,768,384)
+ for(let i=0;i<rows;i++){
+ let y=48+i*336/rows,h=222/rows
+ brush(c,'#252c35',8,y-4,752,h+8)
+ for(let j=0;j<18;j++){
+ brush(c,glass,11+41.6*j,y,39,h);brush(c,'#e0f4ff36',11+41.6*j,y,39,h*.38)
+ brush(c,'#e9ebdf',11+41.6*j,y+h*.8,39,2)
+ }}
+ brush(c,top,0,10,768,23);return c
+ }
+ let sign=canvas(800,330)
+ brush(sign,'#174e91',0,0,800,330)
+ sign.strokeStyle=white;sign.lineWidth=6;sign.strokeRect(6,6,788,318)
+ text(sign,'伊勢崎',280,79,65);text(sign,'Isesaki',280,118,32)
+ text(sign,'↑',275,303,178);text(sign,'→',641,277,134)
+ brush(sign,white,419,68,348,100);text(sign,'西部環状線',593,133,56,'#174e91',334)
+ stroke(sign,white,6,[44,158],[181,158],[157,226],[113,250],[67,226],[44,158]);text(sign,'17',113,219,60)
+ board(1166,1.85,7,2.88,5.27,sign);rod(1166,5.7,0,8.28,.29,brown)
+ for(let y of [5.7,7.8])beam17(cross(1166.25,5.7,y),cross(1166.25,-1.5,y),.17,brown)
+ let yellow=tile('#ffda30','レッドバロン 前橋','RED BARON','#c33221')
+ sidewall(1169,1214,-13,6.3,facade('#ddd7b6','#434d50','#edd358',1))
+ sidewall(1169,1214,-12.9,1.9,yellow,4.3);board(1169,-18,10,6.3,0,garage);board(1168.9,-18,10,2.2,4.2,yellow)
+ pole(1193,-7.7,3.8,1.9,6,yellow)
+ sidewall(1125,1164,-8.9,1.7,wire)
+ let blue=tile('#1e519b','AUTO','MAEBASHI')
+ sidewall(1141,1215,22,9,facade('#ecece5','#32516a','#325b95',2))
+ pole(1186,18.6,4.2,2.7,9,blue)
+ sidewall(1311,1349,15.7,11.8,facade('#856456','#2d5364','#5c4038',3))
+ let screen=canvas(512,256)
+ brush(screen,'#c8cac7',0,0,512,256)
+ for(let y=0;y<256;y+=11){brush(screen,'#8e9393',0,y,512,3);brush(screen,'#edf0ee',0,y+3,512,2)}
+ for(let x=0;x<512;x+=128)brush(screen,'#7c8181',x,0,6,256)
+ for(let s=1544;s<1625;s+=9){sidewall(s,s+9,-7.8,4.8,screen,1.1);sidewall(s,s+9,-7.8,1.1,wire)}
+ for(let j of [-1,1]){
+ for(let [a,b] of [[1299,1465],[1505,1625],[2079,2206]]){
+ let list=[]
+ for(let s=a;s<b;s+=32){let [u,,w]=cross(s,center11(s)+j*(lane(s)+2.21));list.push([u,w,bearing(s)])}
+ run17(list)
+ }
+ for(let [a,b] of [[1125,1238],[1300,1459],[1508,1592],[2081,2207]]){
+ for(let s=a;s+5<b;s+=6){
+ let d=center11(s)+j*(lane(s)+.94)
+ sidewall(s,s+5.95,d,.76,hed);band(s,s+5.95,d-.34,d+.34,.74,'#58703a')
+ if((s-a)%24===0){let [u,,w]=cross(s,d+j*.9);grow(u,w,7+(s%3),s%4)}
+ }}
+ }
+ function stripe(s,t,d,e,width,col=white){
+ surface4([cross(s,d-width/2,.101),cross(s,d+width/2,.101),cross(t,e+width/2,.101),cross(t,e-width/2,.101)],col,-.53)
+ }
+ for(let s=1125;s<1243;s+=3)for(let d of [-1.75,1.71,2.02])stripe(s,s+1.5,d,d,.145)
+ for(let s=1197;s<1246;s+=2)stripe(s,s+2,4.84,4.84,.17)
+ for(let s of [1196,1224,1238]){
+ band(s,s+3,3.42,3.7,.103,white,-.56);band(s+2.77,s+3.03,3.45,4.27,.103,white,-.56)
+ for(let j of [-1,1])stripe(s+2.91+j*.58,s+2.91,3.88,4.52,.28)
+ }
+ for(let s=1930;s<2045;s+=2){
+ stripe(s,s+2,center11(s)-lane(s)*.51,center11(s+2)-lane(s+2)*.51,.21,'#ed922e')
+ let d=center11(s)-lane(s)
+ band(s,s+2,d-2.6,d-.17,.21,'#ac7661',.14)
+ vertical(s,s+2,d-.17,d-.17,.02,.22,'#cdc6b7')
+ for(let h of [.6,.89,1.18])vertical(s,s+2,d-2.5,d-2.5,h,h+.075,white)
+ if(s%4===0)rod(s,d-2.5,.2,1.24,.09,0xe8e6df)
+ if(s%12===0){let [u,,w]=cross(s,d-4);grow(u,w,12,s%5)}
+ if(s<2034)sidewall(s,s+2,center11(s)-.34,.77,hed,.22)
+ }
+ for(let s=2095;s<2180;s+=2){
+ let a=1.12-(s-2095)*.011
+ stripe(s,s+2,-a,-a+.022,.15);stripe(s,s+2,a,a-.022,.15)
+ stripe(s,s+1.4,-a,a,.27)
+ band(s,s+2,-9.24,-7.1,.063,'#ae7864',.13);stripe(s,s+2,-8.38,-8.38,.29,'#e9bc47')
+ }
+ let dir=canvas(512,800)
+ brush(dir,'#533e32',0,0,512,800);brush(dir,'#f6f5ed',14,14,484,772)
+ text(dir,'Forest Mall',256,92,71,'#ac362d');text(dir,'フォレストモール新前橋',256,147,36,'#39573a')
+ ;[...mall28.map(q=>[q[1],q[5]]),['MUJI','#821331'],['FOOD','#da7618']].forEach(([label,col],i)=>{
+ let u=26+i%2*235,y=173+Math.floor(i/2)*121;brush(dir,col,u,y,225,110);text(dir,label,u+112,y+70,37,white,211)
+ })
+ brush(dir,'#175690',25,663,461,108);text(dir,'←  P   入口',256,746,73)
+ pole(2016,-6.8,4.4,7.6,4,dir);pole(2209,-10.65,5.4,8.55,2.9,dir)
+ pole(2089,-10,4.8,3.9,5,tile('#861335','無印良品','MUJI'))
+ sidewall(2081,2117,10,8.4,facade('#e9ece7','#416174','#2b5e99',2))
+ board(2081,16,12,8.4,0,office);board(2080.9,16,12,2.6,5.72,tile('#f5f5ed','GOLF','SPORTS','#1a5c98'))
+ sidewall(2150,2182,10.6,13.6,facade('#e4eae5','#65908e','#ebeee9',4))
+ pole(2038,15.6,5.4,3.2,6,tile('#bd2c28','カラオケ','KARAOKE'))
+ let noodle=tile('#ef8216','はなまるうどん','HANAMARU')
+ sidewall(2228,2248,-10.25,5.4,facade('#43372c','#382e26','#ec8218',1))
+ sidewall(2228,2248,-10.21,2,noodle,3.36)
+ board(2228,-17.25,14,5.4,0,facade('#42342c','#53493b','#e7821a',1));board(2227.93,-17.25,14,2,3.36,noodle)
+ for(let s of [2187,2192,2197,2202,2206]){let [u,,w]=cross(s,-12.4);grow(u,w,8,s%4)}
+ function rect(u,w,a,b,y,col,o){
+ surface4([[u,y,w],[a,y,w],[a,y,b],[u,y,b]],col,o)
+ }
+ rect(1787,137,1857,178,.048,'#767676',.3)
+ for(let u=1799;u<1855;u+=2.65)for(let w of [140,161])rect(u,w,u+.12,w+5,.072,white,-.25)
+ for(let w of [140,166])rect(1799,w,1855,w+.12,.074,white,-.26)
+ for(let s of [2212.5,2225.5])for(let d of [-9.7,-12,-14.3])rod(s,d,0,.9,.14,0xf1b935)
+ band(2213,2225,-10,-7,.09,'#b57057',-.35)
+ band(2214,2224,-49,-9.95,.062,'#717171',.3)
+ band(2219,2224,-30,-10,.08,'#a14a40',-.3)
+ for(let s of [2214,2219,2224])band(s,s+.16,-46,-10,.1,white,-.5)
+ for(let d of [-14,-32]){
+ band(2216.4,2216.7,d-4,d,.11,white,-.6)
+ surface4([cross(2215.4,d-3,.11),cross(2217.7,d-3,.11),cross(2216.55,d-5,.11),cross(2216.55,d-5,.11)],white,-.6)
+ }
+ pole(2211,-8.35,2.1,1.05,1.35,tile('#12558a','← IN','入口'))
+}
+
 for(let d of Object.values(chunks)){let g=new T.BufferGeometry();for(let [name,v,n] of [['position',d.v,3],['color',d.c,3],['uv',d.u,2]])g.setAttribute(name,new T.Float32BufferAttribute(v,n));g.computeVertexNormals();let m=mesh(g,mats[d.k]);m.visible=false;let key=d.X*2048+d.Z;if(!groups.has(key))groups.set(key,[]);groups.get(key).push([m,d.decor,d.k===7]);renderSet.push([m,d.X*48+24,d.Z*48+24,34,d.decor,d.k===7])}chunks=null
 let floor=mesh(new T.PlaneGeometry(3072,1152),new T.MeshLambertMaterial({map:tex(ground)}));floor.rotation.x=-pi/2;floor.position.x=960
 // Fine local aggregate over the regional map. Reuse the same tile in software.
@@ -2050,7 +2163,39 @@ function trace8(path,f){
  if(u< -554||u>2390||Math.abs(w)>554||f>1&&hit(u,w,.32)){prev=null;continue}
  let n=node8(u,w);if(prev)connect8(n,prev,f);prev=n
  }}}
-trace8([[1787.811,174.044],[1788,198],[1787,202],[1784,203.5],[1767.5,203.5]],1);trace8(route,1);trace8(westRoad,1)
+trace8([[1787.811,174.044],[1788,198],[1787,202],[1784,203.5],[1767.5,203.5]],1);const entry29=[[1893,184],[1889,179],[1865,158],[1855,153],[1844,153],[1807,153],[1793,160],[1788,174],[1788,198],[1786,203.5]]
+const drive29=[]
+for(let i=0;i<=2214;i+=3){
+ let [a,b,h]=trafficPoint(i,1)
+ let shift=2.9*blend11(i,1880,2022)*(1-blend11(i,2041,2058))+3.25*blend11(i,2070,2120)
+ drive29.push([a-shift*cos(h),b-shift*sin(h)])
+}
+drive29.push(...entry29)
+trace8([onRoad(2220),...entry29],1)
+function mallNav29(){
+ let [,u,w]=target
+ if(u<1751||u>1785||w<201||w>211||hypot(x-u,z-w)<21)return
+ let best=19,k=-1
+ for(let i=0;i<drive29.length;i++){
+ let [a,b]=drive29[i],dx=a-x,dz=b-z
+ if(Math.abs(dx)>best||Math.abs(dz)>best)continue
+ let d=hypot(dx,dz)
+ if(d<best&&!(i<739&&lift(i*3)>1&&!deck11(i*3,x,z))){best=d;k=i}
+ }
+ if(k<0)return
+ let path=[[x,z],...drive29.slice(k+(best<2?1:0))]
+ if(w>207)path.push([1784,203.5],[1784,210])
+ else path.push([u,203.5])
+ path.push([u,w])
+ let left=0,q
+ for(let i=1;i<path.length;i++){
+ left+=hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])
+ if(!q&&left>Math.max(6,Math.abs(v)*.98))q=path[i]
+ }
+ return {path,left:Math.round(left),q:q||path.at(-1)}
+}
+
+trace8(route,1);trace8(westRoad,1)
 trace8([[1767.5,203.5],[1753.6,203.5],[1753.6,201.65]],1)
 trace8([[1784,203.5],[1784,210],[1775,210]],1)
 for(let [width,p] of roads)trace8(p,width<3?1.65:1.28)
@@ -2097,6 +2242,7 @@ function plan8(){
  }}
 }
 function directions8(){
+ let custom=mallNav29();if(custom)return custom
  if(planned8!==target)plan8()
  let end={x:target[1],z:target[2]}
  if(hypot(x-oldX8,z-oldZ8)>2.5){
@@ -2127,7 +2273,7 @@ function rangeLabel(){return '描画　'+['軽量','標準','広域','高精細'
 $('range').textContent=rangeLabel()
 $('range').onclick=()=>{quality=(quality+1)%4;try{localStorage.setItem('tobaDraw',quality)}catch{};lastX=-999;$('range').textContent=rangeLabel();resize();shadowSize21()}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{menu(false);tell('このブラウザは全画面非対応です')}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v28.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cleanHTML],{type:'text/html;charset=utf-8'}));a.download='TobaDrive_v29.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 const fleet=[],paints=[0xf0eee4,0x39576f,0x8eafb5,0xbc493b,blue],swatches=paints.map(col=>new T.MeshStandardMaterial({color:col,roughness:.26,metalness:.18,envMap:reflection25,envMapIntensity:.74,vertexColors:true,side:T.DoubleSide}))
 let current=null
 function paintCar(m,i){m.children.forEach(o=>{if(o.material&&(o.userData.body||o.material.color.getHex()===blue)){o.userData.body=true;o.material=swatches[i]}})}
@@ -2420,12 +2566,29 @@ onkeydown=e=>{
  if(e.code==='KeyE')mode();if(e.code==='KeyX'&&riding)leave()
 }
 onkeyup=e=>keys[e.code]=0
-function pointer(id,fn,end){let o=$(id),pid,last;o.onpointerdown=e=>{if(pid!=null)return;pid=e.pointerId;o.setPointerCapture(pid);last=e;fn(e,e)};o.onpointermove=e=>{if(pid===e.pointerId){fn(e,last);last=e}};o.onlostpointercapture=e=>{if(pid==e.pointerId){pid=null;end()}}}
+function pointer(id,fn,end){
+ let o=$(id),pid,last
+ function release(e){
+ if(pid==null||e&&e.pointerId!==pid)return
+ pid=null;last=null;end()
+ }
+ o.onpointerdown=e=>{
+ if(pid!=null&&pid!==e.pointerId&&o.hasPointerCapture?.(pid))return
+ pid=e.pointerId;last=e
+ try{o.setPointerCapture(pid)}catch{}
+ fn(e,e)
+ }
+ o.onpointermove=e=>{if(pid===e.pointerId){if(e.buttons===0&&e.pointerType==='mouse')return release(e);fn(e,last);last=e}}
+ o.onpointerup=o.onpointercancel=o.onlostpointercapture=release
+ for(let type of ['pointerup','pointercancel'])document.addEventListener(type,release,true)
+ o.reset29=()=>release()
+}
 pointer('stick',e=>{let b=$('stick').getBoundingClientRect(),a=(e.clientX-b.left-b.width/2),d=e.clientY-b.top-b.height/2,r=b.width*.32,k=Math.max(r,hypot(a,d));joy=[a/k,-d/k];$('dot').style.transform='translate('+a/k*r+'px,'+d/k*r+'px)'},()=>{joy=[0,0];$('dot').style.transform=''})
 let looking=false
 pointer('look',(e,l)=>{looking=true;yaw+=(e.clientX-l.clientX)*.006/C.zoom;pitch=Math.max(-.88,Math.min(first?1.535:1.15,pitch+(e.clientY-l.clientY)*.004/C.zoom))},()=>looking=false)
 pointer('run',()=>{if(!riding)sprint=true},()=>sprint=false);$('run').onclick=()=>{if(riding)leave()}
 onblur=clearControls
+document.addEventListener('visibilitychange',()=>{clearControls();touches.clear()})
 const mapEl=$('map'),touches=new Map()
 let mx=960,mz=0,scale=1,minScale=1,moved=false
 function fitMap(){
@@ -2685,6 +2848,7 @@ function simulate(dt){
  cityTime+=dt;daylight10(dt);updateLights();coast24(dt)
  let [self,off]=nearest(x,z)
  for(let p of traffic){
+ if(p.accident27&&!p.flight){p.speed=0;park(p);p.m.visible=showCar24(p.X,p.Z);continue}
  if(resume13(p,dt)||turn24(p,dt))continue
  let {s,dir}=p,outer=false
  job10(p,dt)
@@ -2852,7 +3016,7 @@ function size23(p){return (p===avatar13?(drive?current:null):p)?.size23}
 
 for(let [key,indices] of Object.entries({bus:[1,11,22,32],truck:[4,14,25,34],pickup:[7,17,28],van:[2,8,16,23,31,37]}))for(let i of indices)vehicle23(traffic[i],key)
 
-function clearControls(){keys={};joy=[0,0];gas=sprint=looking=false;$('dot').style.transform=''}
+function clearControls(){for(let id of ['mode','stick','look','run','pan19'])$(id)?.reset29?.();keys={};joy=[0,0];gas=sprint=looking=false;$('dot').style.transform=''}
 function carContains(p,X,Z,r){
  let u=X-p.X,w=Z-p.Z
  if(p.size23)return Math.abs(u*cos(p.a)+w*sin(p.a))<p.size23.W+r&&Math.abs(u*sin(p.a)-w*cos(p.a))<p.size23.L+r
@@ -2907,6 +3071,7 @@ function cabPath(X,Z,U,V,avoid=null){
  return {path,km,len:km.at(-1)}
 }
 function routeCab(p,X,Z,state){
+ p.pass29=null
  let r=cabPath(p.X,p.Z,X,Z)
  p.still28=0;p.near28=false;p.queue28=null
  Object.assign(p,r,{state,t:0,ready:false,wait:0,stops:new Set(),goal:r.path.at(-1),blocked:0})
@@ -3012,6 +3177,7 @@ function requestTaxi(){
 function taxiNear(){return taxi&&taxi.ready&&!riding&&hypot(x-taxi.X,z-taxi.Z)<5}
 function updateTaxi(dt){
  for(let p of cabs){
+ if(p.accident27&&!p.flight){p.speed=0;park(p);continue}
  if(resume13(p,dt)||p.stunned>cityTime)continue
  if(!p.driver)continue
  let [s,d]=nearest(p.X,p.Z)
@@ -3232,20 +3398,20 @@ const calls14=[],units14=[],crew14=[],cases14=new Set()
 let update14=0
 const gap14=(p,q)=>hypot(p.X-q.X,p.Z-q.Z)
 function visible14(p){return p.m.visible&&!p.flight&&!p.down&&!p.removed&&!p.pull&&!p.hidden10}
-function events14(X,Z,suspect,patient=null){
+function events14(X,Z,suspect,patient=null,accident=false){
  if(!Number.isFinite(X+Z))return
- let c=calls14.find(c=>cityTime-c.time<16&&hypot(c.X-X,c.Z-Z)<26&&(!c.suspect||!suspect||c.suspect===suspect)&&!c.closed&&!c.medDone)
+ let c=calls14.find(c=>!!c.traffic23===accident&&(!accident||!c.done23)&&cityTime-c.time<16&&hypot(c.X-X,c.Z-Z)<26&&(!c.suspect||!suspect||c.suspect===suspect)&&!c.closed&&!c.medDone)
  if(!c){
- c={X,Z,time:cityTime,suspect,patients:[],next:0,medDone:false,copDone:false,reported:false}
+ c={X,Z,time:cityTime,suspect,traffic23:accident,parties:[],patients:[],next:0,medDone:false,copDone:false,reported:false}
  calls14.push(c)
  }else if(!c.suspect)c.suspect=suspect
- if(suspect===avatar13&&cityTime-lastCrime16>.48){
+ if(!accident&&suspect===avatar13&&cityTime-lastCrime16>.48){
  lastCrime16=cityTime
  if(c.reported||chase16){crime16();c.charged16=true}
  else c.pending16=(c.pending16||0)+1
  }
  if(patient&&!patient.case14){patient.case14=c;c.patients.push(patient)}
- if(c.alerted&&cityTime-c.alerted<2)return
+ if(c.alerted&&cityTime-c.alerted<2)return c
  c.alerted=cityTime
  let witnesses=walkers.filter(w=>visible14(w)&&w!==suspect&&w!==patient&&gap14(w,c)<39&&!w.call14)
  witnesses.sort((a,b)=>gap14(a,c)-gap14(b,c))
@@ -3256,6 +3422,7 @@ function events14(X,Z,suspect,patient=null){
  p.panicUntil=cityTime+6+p.i%4;p.panicDelay=cityTime+.08*(p.i%6)
  p.panicX=X;p.panicZ=Z;p.angry=0;p.returning=true
  }
+ return c
 }
 function caseStep14(p,dt){
  if(p.removed){p.m.visible=false;return true}
@@ -3545,6 +3712,9 @@ function towStep16(p,dt){
  q.tow16=null;drop16(tows16,p);drop16(moving,p);S.remove(p.m)
  requestTow16(q);return
  }
+ if(p.dispatch29&&!p.empty27&&p.phase==='in'&&!q.accident27&&hypot(q.X-p.goal[0],q.Z-p.goal[1])>6){
+ p.dispatch29=false;routeCab(p,q.X,q.Z,'現場へ移動中')
+ }
  if(p.phase==='in'||p.phase==='out'){
  if(yield19(p,dt)){cargo19(p);return}
  let end=p.phase==='out'?p.len:Math.max(0,p.len-5.65)
@@ -3567,8 +3737,9 @@ function towStep16(p,dt){
  p.m.position.set(p.X,height11(p.X,p.Z)+.04,p.Z);p.m.rotation.y=-p.a
  p.lamp.material.emissive.setHex(Math.floor(cityTime*5)%2?0xff9b00:0x553000)
  if(p.phase==='wait'){
+ if(p.dispatch29&&q.accident27&&q.driver){p.state='現場待機';return}
  if(q===current||q===ride||q===chooser||q.flight||extraction?.p===q){p.state='降車待ち';return}
- if(hypot(q.X-p.goal[0],q.Z-p.goal[1])>hypot(q.X-nodeFor(q.X,q.Z).x,q.Z-nodeFor(q.X,q.Z).z)+12){routeCab(p,q.X,q.Z,'再配車中');p.phase='in';return}
+ if(gap14(q,p)>12&&hypot(q.X-p.goal[0],q.Z-p.goal[1])>hypot(q.X-nodeFor(q.X,q.Z).x,q.Z-nodeFor(q.X,q.Z).z)+3){routeCab(p,q.X,q.Z,'再配車中');p.phase='in';return}
  p.phase='load';p.state='積み込み中';p.load=0;p.begin=q.m.position.clone();p.angle=q.a
  drop16(fleet,q);moving.push(q)
  }
@@ -3583,15 +3754,109 @@ function npcAccident27(p){
  p.accident27=cityTime+1.1
  p.stunned=Math.max(p.stunned||0,cityTime+2)
 }
-function roadside27(){
+function safeMove29(p,u,w,a){
+ if(blocked13(p,u,w,a))return false
+ for(let q of nearbyTraffic28(p)){
+ if(q===p||hypot(u-q.X,w-q.Z)>extent19(p)+extent19(q)+1.3)continue
+ for(let d of shape19(p)){
+ let X=u+d*sin(a),Z=w-d*cos(a)
+ if(car13(q)?carContains(q,X,Z,radius19(p)+.17):hypot(X-q.X,Z-q.Z)<radius19(p)+.72)return false
+ }}
+ return true
+}
+function shoulder29(p,dt){
+ if(!p.pull29){
+ let [s,d]=nearest(p.X,p.Z),a=bearing(s),dir=cos(p.a-a)>=0?1:-1
+ if(d>lane(s)+Math.abs(center11(s))+2||junction(s))return false
+ let target=center11(s)-dir*(lane(s)-radius19(p)-.22)
+ let lateral=(target-signed11(s,p.X,p.Z))*dir
+ if(lateral>-.32||Math.abs(lateral)>lane(s)+.6)return false
+ let h=a+(dir===1?0:pi)
+ if(Math.abs(angle(h-p.a))>.94)return false
+ for(let f of [Math.max(4,-lateral*1.7),3,1.7]){
+ let [u,,w]=cross(s+dir*f,target)
+ if(!safeMove29(p,u,w,h))continue
+ p.pull29={u,w,h,t:0,X:p.X,Z:p.Z,a:p.a,duration:hypot(u-p.X,w-p.Z)/1.65,wait:0};break
+ }
+ }
+ let r=p.pull29;if(!r)return false
+ let k=Math.min(1,r.t+dt/r.duration),l=blend11(k,0,1)
+ let u=r.X+(r.u-r.X)*l,w=r.Z+(r.w-r.Z)*l
+ let a=r.a+angle(r.h-r.a)*l-.33*sin(pi*k)
+ if(!safeMove29(p,u,w,a)){r.wait+=dt;return r.wait<5}
+ r.t=k;p.X=u;p.Z=w;p.a=a;park(p)
+ return k<1
+}
+function service29(p,dt,o){
+ if(!p.halt28||p.still28<3||p.len-p.t<.1)return
+ let inbound=p.phase==='in'||p.stage==='route'
+ let dest=p.flat19?p.q:p.call
+ if(inbound&&gap14(p,dest)<(p.flat19?11:16)&&Math.abs(height11(p.X,p.Z)-height11(dest.X,dest.Z))<2){
+ p.near28=true;return
+ }
+ if(p.still28<5||cityTime<(p.next29||0))return
+ p.next29=cityTime+4
+ if(bypass29(p,o))return
+ let [u,w]=cabAt(p,p.t+6)
+ let r=cabPath(p.X,p.Z,...p.goal,o||{X:u,Z:w})
+ if(r.len<p.len-p.t+600&&r.path.length>2&&(!o||r.path.slice(2,8).every(([x,z])=>hypot(x-o.X,z-o.Z)>3.6))){
+ Object.assign(p,r,{t:0,speed:0,queue28:null,stops:new Set()})
+ }
+}
+function bypass29(p,o){
+ if(!o||o===p.q||o.flight||p.len-p.t<19||Math.abs(o.speed||0)>1.2)return
+ let a=p.a,h=cos(a),s=sin(a),side=(o.X-p.X)*h+(o.Z-p.Z)*s
+ let dir=side<0?1:-1
+ for(let margin of [.85,1.48,2.04])for(let j of [dir,-dir]){
+ let off=side+j*(radius19(p)+radius19(o)+margin+Math.abs(sin((o.a||0)-a))*(extent19(o)-radius19(o)))
+ if(Math.abs(off)>4.6)continue
+ let samples=[]
+ for(let i=1;i<=36;i++){
+ let r=i*.5,[u,w]=cabAt(p,p.t+r)
+ let k=blend11(r,0,5)*(1-blend11(r,11,18))
+ let X=u+h*(off*k-(p.flat19?1:p.med?1.06:.94)),Z=w+s*(off*k-(p.flat19?1:p.med?1.06:.94))
+ let [b]=nearest(X,Z)
+ if(b>1092&&b<2410&&Math.abs(signed11(b,X,Z)-center11(b))>lane(b)-.9)break
+ let heading=a+Math.atan(off*(r<5?.24*sin(pi*r/5):r>11?-.18*sin(pi*(r-11)/7):0))
+ if(!safeMove29(p,X,Z,heading))break
+ samples.push([X,Z,heading])
+ }
+ if(samples.length===36){p.pass29={samples,i:0,wait:0,base:p.t};return true}
+ }
+}
+function creep29(p,dt){
+ let b=p.pass29,[u,w,a]=b.samples[b.i],d=hypot(u-p.X,w-p.Z),k=Math.min(1,dt*1.8/Math.max(.001,d))
+ let X=p.X+(u-p.X)*k,Z=p.Z+(w-p.Z)*k
+ if(!safeMove29(p,X,Z,a)){
+ p.speed=0;b.wait+=dt
+ if(b.wait>4){p.pass29=null;routeCab(p,...p.goal,p.state)}
+ return
+ }
+ b.wait=0;p.X=X;p.Z=Z;p.a=a;p.speed=1.8
+ park(p);p.m.visible=showCar24(X,Z)
+ if(k===1){p.t=b.base+.5*(++b.i);if(b.i>=b.samples.length)p.pass29=null}
+}
+
+function roadside27(dt=.05){
  for(let p of [...traffic,...cabs,...fleet]){
- if(!p.accident27||p.flight||p.tow16)continue
- if(p.mine16||p===current){p.accident27=0;continue}
+ if(!p.accident27||p.flight)continue
+ if(p.mine16||p===current){if(p.tow16?.dispatch29)cancelTow28(p);p.accident27=0;p.scene29=p.pull29=null;continue}
  p.speed=0;p.stunned=cityTime+1;p.merge13=null
  if(cityTime<p.accident27||p===chooser||extraction?.p===p)continue
  if(p.driver){
- let out=exitPoint(p,1.85)
- if(!out)continue
+ let c=p.scene29
+ if(c&&p.condition!==0&&(p.injury14||0)<70){
+ if(!c.arrived29&&!c.copDone&&cityTime-c.time<300){
+ if(c.reported&&!p.tow16&&p!==ride&&cityTime-c.time>6){
+ requestTow16(p);p.tow16.dispatch29=true
+ }
+ continue
+ }
+ if(c.arrived29&&!c.done23&&shoulder29(p,dt))continue
+ }
+ p.pull29=null;p.scene29=null
+ let out=exitPoint(p,1.85)||exitPoint(p,-1.85)||exitPoint(p,2.65)
+ if(!out){if(cityTime-p.accident27>8){p.driver=false;p.seats[0]=null;p.driverParts.forEach(o=>o.visible=false)}continue}
  let o=p.worker||person(p.id20)
  o.hidden10=false;o.inside24=false;o.returning=false
  if(o.parcel)o.parcel.visible=o.tape.visible=false
@@ -3612,8 +3877,8 @@ function roadside27(){
  requestTow16(p)
  }
 }
-function breakdown16(){
- roadside27()
+function breakdown16(dt){
+ roadside27(dt)
  for(let p of [...traffic,...cabs,...units14]){
  if(p.condition!==0||p.flight||p===chooser||extraction?.p===p)continue
  if(units14.includes(p))parkUnit16(p,true)
@@ -3842,7 +4107,7 @@ function walkOfficer27(p,X,Z,speed,dt){
 }
 function returnOfficer27(p,dt){
  let o=p.staff[0],s=p.side27,a=p.a,u=p.X+s*1.51*cos(a)+.36*sin(a),w=p.Z+s*1.51*sin(a)-.36*cos(a)
- if(!p.back27&&hypot(o.X-u,o.Z-w)>.49){
+ if(!p.back27&&hypot(o.X-u,o.Z-w)>.49&&!(p.home27&&cityTime-p.backStart29>9)){
  walkOfficer27(p,u,w,5.2,dt);show14(o,o.X,o.Z,o.a||0,true);return
  }
  let t=p.back27=(p.back27||0)+dt,k=blend11(t,.27,.77)
@@ -3856,7 +4121,7 @@ function returnOfficer27(p,dt){
  }
 }
 function recall27(p){
- p.home27=true;p.hold=0
+ p.home27=true;p.hold=0;p.backStart29=cityTime
  if(p.onFoot27){p.stage='return27';return}
  if(p.door27)door27(p,0)
  p.stage='away';for(let o of p.staff)o.m.visible=false;routeCab(p,...p.home,'帰署')
@@ -3864,7 +4129,7 @@ function recall27(p){
 function police14(p,dt){
  if(!p.onFoot27||p.stage!=='pursuit'||p.driver||!p.staff.length||p.speed>.1){p.hold=0;return}
  let c=p.call,q=c.suspect
- if(c.traffic23&&!c.done23)return question23(p,dt)
+ if(c.traffic23)return c.done23?recall27(p):question23(p,dt)
  if(c===chase16&&c.lost){
  let o=p.staff[0]
  foot14(o,c.lastX,c.lastZ,3,dt);show14(o,o.X,o.Z,o.a||0,true);p.hold=0;return
@@ -3901,6 +4166,9 @@ function stepUnit14(p,dt){
  let c=p.call
  if(resume13(p,dt)||p.stunned>cityTime)return
  if(p===chooser||extraction?.p===p||p===ride&&p.stopNow){p.speed=0;return}
+ if(c.traffic23&&!p.med&&c.arrived29&&!p.home27&&cityTime-c.arrived29>37){
+ c.done23=c.copDone=true;recall27(p)
+ }
  if(p.stage==='route'||p.stage==='away'){
  if(p.stage==='route'&&!p.med&&!c.traffic23&&c.suspect&&c.suspect!==avatar13&&car13(c.suspect)&&gap14(c.suspect,p)<18){
  let carTarget=c.suspect
@@ -3915,6 +4183,7 @@ function stepUnit14(p,dt){
  if(yield19(p,dt))return
  if(travel14(p,dt)){
  if(p.stage==='away'){finish14(p);return}
+ if(!p.med&&c.traffic23)c.arrived29=cityTime||.01
  p.stage=p.med?'reach':'exit27';p.exit27=null;p.onFoot27=false;p.since=cityTime;p.hold=0
  if(!p.staff.length)for(let i=0;i<(p.med?2:1);i++)p.staff.push(uniform14(p.med,i?null:p.id20))
  for(let o of p.staff){o.X=p.X;o.Z=p.Z}
@@ -3946,7 +4215,7 @@ function exitDriver14(p){
  park(p)
  let culprit=p.blame14===p?patient:p.blame14
  for(let c of calls14)if(c.suspect===p)c.suspect=patient
- injure(patient,p.injury14,culprit)
+ injure(patient,p.injury14,culprit,true)
 }
 function response14(dt){
  for(let p of [...tows16])towStep16(p,dt)
@@ -3955,7 +4224,7 @@ function response14(dt){
  p.merge13=null;exitDriver14(p)
  }
 
- breakdown16()
+ breakdown16(dt)
  split14(dt)
  for(let c of calls14){
  if(c.traffic23&&!c.done23&&!c.copDone){
@@ -4019,20 +4288,20 @@ function fleeIncident(p,dt){
  else placePerson(p,p.X,p.Z,a,0);
  return true;
 }
-function injure(p,amount,blame=avatar13){
+function injure(p,amount,blame=avatar13,accident=false){
  if(p.removed||p.hp===0||p.carried)return
  if(blood18&&amount>=8){
  if(p.flight)p.drop18=amount
  else mark18(p.X,p.Z,amount)
  }
  p.hp=Math.max(0,(p.hp??100)-amount)
- p.angry=blame===avatar13?cityTime+14:0;p.strike=cityTime+.7;p.hurt=cityTime+.25
+ p.angry=!accident&&blame===avatar13?cityTime+14:0;p.strike=cityTime+.7;p.hurt=cityTime+.25
  if(p.hp<=30){
  p.down=true;p.deadUntil=Infinity;p.angry=0;p.isCorpse=p.hp===0;p.returning=false;rival=null
  if(p.phone14)p.phone14.visible=false
  tell(p.hp?'NPCが倒れました':'NPCが死亡しました',2)
- }else if(blame===avatar13)rival=p
- events14(p.X,p.Z,blame,p.down?p:null)
+ }else if(!accident&&blame===avatar13)rival=p
+ events14(p.X,p.Z,blame,p.down?p:null,accident)
 }
 function punch(){
  if(modal22||photo19)return
@@ -4087,10 +4356,12 @@ function chatter23(){
 }
 function incident23(a,b,X,Z,suspect){
  npcAccident27(a);npcAccident27(b)
- events14(X,Z,suspect)
- let c=calls14.find(c=>cityTime-c.time<16&&hypot(c.X-X,c.Z-Z)<26&&(!c.suspect||!suspect||c.suspect===suspect)&&!c.closed&&!c.medDone)
- if(!c||c.reported||c.traffic23)return
- c.traffic23=true;c.parties=[a,b].filter(Boolean)
+ let c=events14(X,Z,suspect,null,true)
+ if(!c)return
+ for(let q of [a,b])if(q&&!c.parties.includes(q)){
+ c.parties.push(q)
+ if(q.accident27)q.scene29=c
+ }
  c.player23=c.parties.includes(avatar13)&&drive||riding&&c.parties.includes(ride)
  for(let o of c.parties)if(o!==avatar13&&o.driver&&!o.special&&!o.flat19)o.stunned=cityTime+5
  if(c.player23)tell('交通事故　安全な場所に停車してください',4)
@@ -4113,9 +4384,6 @@ function question23(p,dt){
  if(t<20)return
  c.done23=true
  if(involved&&dist<22)tell('事情聴取が終了しました',3)
- let serious=c.patients.length>0||c.injured23
- if(c.suspect===avatar13&&(serious||dist>=22))crime16()
- if(serious&&c.suspect&&c.suspect!==avatar13){p.hold=0;return}
  c.copDone=true;recall27(p)
 }
 
@@ -4357,12 +4625,15 @@ function routeSafety28(p,dt,a,limit,remaining){
  return blocker
 }
 function yield19(p,dt){
+ if(p.pass29){creep29(p,dt);return true}
  let [u,w]=cabAt(p,p.t+2),[i,j]=cabAt(p,p.t-1)
  let a=atan2(u-i,j-w)
  let stop=p.flat19?(p.phase==='out'?0:5.65):p.stage==='away'?0:p.med?7:4+4.7*(p.rank16||0)
  let remain=Math.max(0,p.len-stop-p.t)
- routeSafety28(p,dt,a,p.flat19?10.5:13.5,remain)
+ let obstacle=routeSafety28(p,dt,a,p.flat19?10.5:13.5,remain)
  p.near28=false
+ service29(p,dt,obstacle)
+ if(p.near28)return false
  if(remain<.04)return false
  if(!p.halt28)return false
  p.speed=0
@@ -4526,7 +4797,7 @@ function collide13(a,b,forced=false){
  else events14((a.X+b.X)/2,(a.Z+b.Z)/2,suspect)
  }
  for(let p of [a,b])if(p!==avatar13&&!car13(p)){
- injure(p,Math.round(Math.max(0,closing-1.5)*5.2),suspect);p.m.visible=true
+ injure(p,Math.round(Math.max(0,closing-1.5)*5.2),suspect,car13(a)||car13(b));p.m.visible=true
  if(!hero)p.angry=0
  }
  if(hero)impact(closing,b===avatar13?a:b,drive?dv18(avatar13):closing)
