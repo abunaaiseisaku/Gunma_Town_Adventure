@@ -218,12 +218,11 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #phone8 #apps24{grid-template-columns:repeat(4,1fr);column-gap:2px}
 #apps24 i{width:clamp(33px,10vh,51px);height:clamp(33px,10vh,51px)}
 #device8 #apps24 button{font-size:10px}
-#ui.rail38>:not(#phoneKey):not(#jump21):not(#stick):not(#cam):not(#zoom21):not(#actions){display:none!important}
-#ui.rail38 #mode{display:none!important}
+#ui.rail38>:not(#info):not(#radar):not(#phoneKey):not(#jump21):not(#stick):not(#cam):not(#zoom21):not(#actions){display:none!important}
+#ui.rail38 #nav,#ui.rail38 #mode,#rail35 #clock35,#rail35 br,#rail35 #fund37{display:none!important}
 #ui.rail38 #actions{pointer-events:none}
 #ui.rail38 #run,#rail35 button{pointer-events:auto}
-#phone8.rails39 #apps24 button:not(#trainApp24){display:none}
-#phone8.rails39 #apps24{grid-template-columns:1fr}
+
 #device8 #content24,#trainPage24,#trainPage24 *{touch-action:pan-y}
 #route39,#week39{display:flex;gap:5px}
 #device8 #trainPage24 button{font-size:12px;padding:7px 1px;border-radius:9px}
@@ -237,6 +236,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #times39 .soon39{color:#ffc961;background:#ffce4c14}
 #times39 .gone39{opacity:.55}
 #rail35{position:fixed;pointer-events:none;left:max(12px,env(safe-area-inset-left));top:10px;z-index:3;color:#fff;background:#0a2032d9;padding:8px 12px;font-size:12px;line-height:1.55;border:1px solid #ffffff40;border-radius:12px}
+#rail35{left:50%;transform:translateX(-50%);top:56px}
 #rail35 em{color:#ffdb83;font-style:normal}
 #rail35 button{display:block;background:#176752;margin-top:5px}
 #receipt39{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#0a2336e8;border-radius:8px;padding:8px 13px}
@@ -1776,11 +1776,6 @@ for(let s of [-1,1]){
 
 let stationMap=[[-24,0],[24,0],[24,-16],[-24,-16]].map(p=>plaza(...p));path(plan,stationMap);plan.fillStyle='#e9be68';plan.fill()
 for(let z of [-1,1])for(let i=0;i<4;i++)grow(2110+i*4,-195+z*7,5.1,i)
-let train=canvas(512,96);brush(train,"#d6dbdc",0,5,512,87);brush(train,"#247b66",0,57,512,9);brush(train,"#eaa543",0,68,512,4);for(let i=0;i<12;i++)brush(train,"#243949",i*42+8,17,35,32)
-for(let j=0;j<5;j++){
- let dx=j*20;edge([-40+dx,-55],[-21+dx,-55],0,3.6,train)
-}
-
 let detailMap=canvas(1024),detailPixels
 {
  let c=detailMap;c.drawImage(ground.canvas,(100+576)*1,(-124+1152)*1,32*1,32*1,0,0,1024,1024)
@@ -2302,9 +2297,11 @@ const screens37=[]
  block36(p,j===0?2:j,k*8.72,.81,.24,.26,.23,green)
  }
  if(j%18===0&&Math.abs(j)<46){
+ if(j%18===0){
  board(p,j+3,k*6.62,2.36,3.28,1.04,sign)
  for(let r of [-1,1])block36(p,j+3,k*6.62+r*1.34,3.4,.04,.04,.48,steel)
- board(p,j-2,k*6.6,2.65,3.62,.54,k===(i?1:-1)?next36[i]:dir36)
+ }
+
  if(j>0)for(let m=0;m<4;m++){
  block36(p,j+m*.64,k*8,.41,.596,.62,.11,0x2b6783)
  block36(p,j+m*.64,k*8.3,.45,.59,.09,.58,0x2e7593)
@@ -2440,7 +2437,7 @@ const screens37=[]
  label(-25.22,0,2.5,7.18,.74,'↑　改札口　　Tickets　｜　'+(i?'前 橋':'新 前 橋'))
  rev(-24.77,0,2.5,6.9,.73,i?'↑　出口　北口・南口':'↑　出口　東口・西口')
  // Realtime departure display
- let screen=canvas(864,228);screens37.push(screen);board(p,-19,0,2.13,5.6,1.46,screen)
+ let screen=canvas(864,228);screens37.push(screen);board(p,-19,0,base+2.13,5.6,1.46,screen)
  for(let v of [-2.5,2.5])B(-19,v,3.35,.064,.065,.22,steel)
  label(-13.65,0,1.58,6.8,.78,i?'← 1　　のりば　　2・3 →':'← 3・4　　のりば　　1・2 →')
  // Ticket machines, staffed booth and fare map
@@ -2579,11 +2576,7 @@ const screens37=[]
  block36(p,u+6*k,v,-.96,2.14,2.43,.59,0x303534)
  }}
  }
- for(let k of [-1,1])for(let j=-48;j<=48;j+=24){
- let u=j+6,v=k*8.9
- block36(p,u,v,.01,1.92,.46,1.92,0x354956)
- board(p,u-.99,v,1.23,1.86,.6,graphic(512,154,'#f3f1e8','新 前 橋','#25463b'))
- }
+
  }
 
  // Platform amenities
@@ -2596,18 +2589,11 @@ const screens37=[]
  for(let row=0;row<3;row++)for(let col=0;col<8;col++)block36(p,u-.52+col*.15,v-k*.49,1+row*.275,.087,.06,.183,[0xf87135,0x479b80,0x285aa7,0x9d4545][(row+col)%4])
  block36(p,u,v-k*.45,.23,.91,.08,.27,0x1e2a32)
  }
- for(let j of [-42,-12,12,42]){
- let num=i?(k===1?'2・3':'1'):(k===1?'1・2':'3・4')
- board(p,j,k*5.4,2.53,.95,.75,graphic(240,192,'#123852',num))
- }
- for(let u of [-28,-20]){
- block36(p,u,v,0,.1,2.6,2.64,steel)
- block36(p,u,v,1,.126,2.4,1.55,0x87a4af)}
  block36(p,-24,v,2.64,8.2,2.74,.15,0xd6d8d5)
  block36(p,-24,k*9.3,0,8,.12,2.64,0x77939b)
  block36(p,-24,k*8.81,.39,6,.7,.16,0xad7345)
  block36(p,-24,k*8.99,.49,6,.15,.64,0x965c32)
- board(p,-28.08,v,2,2.39,.45,graphic(480,96,'#15495b','待合室　Waiting'))
+ for(let u of [-28,-20])for(let side of [-1,1])block36(p,u,v+side*1.22,0,.09,.09,2.64,steel)
  }
  }
  interior37=false
@@ -3425,7 +3411,10 @@ for(let i=0;i<4;i++)$('seat'+i).onclick=()=>takeSeat(i)
 pointer('mode',()=>{if(drive)gas=true},()=>gas=false);$('mode').onclick=()=>{if(!drive)mode()}
 $('cam').onclick=()=>{if(avatar13.flight||dead)return;first=!first;$('cam').textContent=first?'三人称':'一人称';pitch=first&&(drive||riding)?.105:first?.045:.11}
 onkeydown=e=>{
- if(rail35){if(!e.repeat&&(e.code==='KeyP'||phoneOpen&&e.code==='Escape')){phone8(!phoneOpen);return}if(phoneOpen)return;keys[e.code]=1;if(!e.repeat){if(e.code==='Space'){e.preventDefault();jump21()}if(e.code==='KeyC')$('cam').onclick();if(e.code==='KeyZ')$('zoom21').onclick()}return}
+ if(rail35&&!photo19){
+ if(!e.repeat&&(e.code==='KeyM'||e.code==='Escape')&&!phoneOpen){menu();return}
+ if(!panel.hidden)return
+ if(!e.repeat&&(e.code==='KeyP'||phoneOpen&&e.code==='Escape')){phone8(!phoneOpen);return}if(phoneOpen)return;keys[e.code]=1;if(!e.repeat){if(e.code==='Space'){e.preventDefault();jump21()}if(e.code==='KeyC')$('cam').onclick();if(e.code==='KeyZ')$('zoom21').onclick()}return}
  if(modal22){if(e.code==='Escape')close22();return}
  if(!e.repeat&&ready22()){
  if(e.code==='KeyT')$('chat22').onclick()
@@ -3840,7 +3829,7 @@ function simulate(dt){
  let u=q.X-p.X,w=q.Z-p.Z,l=u*sin(p.a)-w*cos(p.a)
  if(l>0&&l<16&&Math.abs(u*cos(p.a)+w*sin(p.a))<(q.limbs?1.14:1.8))gap=Math.min(gap,l-(q.limbs?3.1:q.flat19?6.7:5))
  }
- if(!riding&&off<16&&(self-s)*dir>0&&(self-s)*dir<45){
+ if(!rail35&&!riding&&off<16&&(self-s)*dir>0&&(self-s)*dir<45){
  let [X,Z]=trafficPoint(self,dir,outer)
  if(hypot(X-x,Z-z)<(drive?1.99:1.5))gap=Math.min(gap,(self-s)*dir-(drive?6:4))
  }
@@ -4103,9 +4092,9 @@ if(typeof window!=='undefined'){
 
 function phone8(on){
  if(dead||extraction||seatOpen||avatar13.flight)return
- phoneOpen=on;$('phone8').hidden=!on;$('phone8').classList.toggle('rails39',!!rail35);clearControls()
+ phoneOpen=on;$('phone8').hidden=!on;clearControls()
  if(!on)return
- app24();clock24();if(rail35)return;info18();$('info18').textContent='自動セーブはプレイ中30秒ごと';
+ app24();clock24();info18();$('info18').textContent='自動セーブはプレイ中30秒ごと';
  $('destination8').innerHTML=destinations8.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')
  taxiForm24();paintPhone()
 }
@@ -5538,7 +5527,7 @@ function nearbyTraffic28(p){
  if(dx*dx+dz*dz<1156)people.push(o)
  }
  for(let group of [traffic,fleet,cabs,units14,tows16,walkers,crew14])for(let q of group)add(q)
- if(!riding&&Math.abs((drive?car:human).position.y-Y)<2.15)add(player13())
+ if(!rail35&&!riding&&Math.abs((drive?car:human).position.y-Y)<2.15)add(player13())
  return people
 }
 function detour28(p,o){
@@ -5795,7 +5784,7 @@ function nearby13(){
  if(dead||extraction||seatOpen)return
  let cars=[...traffic,...cabs,...fleet,...units14,...tows16].filter(p=>p!==current&&p.active!==false&&!p.boarding&&!p.merge13&&hypot(p.X-x,p.Z-z)<55)
  let persons=walkers.filter(p=>p.m.visible&&!p.pull&&!p.deadUntil&&hypot(p.X-x,p.Z-z)<58)
- if(!riding&&!avatar13.flight){
+ if(!rail35&&!riding&&!avatar13.flight){
  let me=player13()
  for(let p of cars)if((p.speed>1.65||p.flight)&&hypot(p.X-x,p.Z-z)<extent19(p)+extent19(me)+.3&&collide13(p,me))break
  }
@@ -6409,7 +6398,7 @@ function snapshot18(){
  if(dead||extraction||avatar13.flight||ride?.flight||hp<=0)return null
  let [X,Z]=riding?(exitPoint(ride,1.85)||[ride.X+2*cos(ride.a),ride.Z+2*sin(ride.a)]):[x,z]
  let saved=fleet.filter(q=>q!==ride||!q.driver)
- return {version:18,maebashi34:true,roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),bits:[...bits28],frame:specs28,pack:pack28},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
+ return {version:18,maebashi34:true,rail40:rail35&&{...rail35},roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),bits:[...bits28],frame:specs28,pack:pack28},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
  cars:saved.map(q=>({X:q===current?x:q.X,Z:q===current?z:q.Z,a:q===current?face:q.a,i:q.i,type23:q.type23,kind:q.special|| (q.cab?'taxi':'car'),mine:!!q.mine16,condition:q.condition??100,trip:q.travel10||0,hits:q.dents14?.hits||[],tow:!!q.tow16}))}
 }
 function valid18(d){
@@ -6429,7 +6418,7 @@ function write18(slot){
  }catch{return false}
 }
 function auto18(){
- if(rail35||loading18||dead||!active18||seatOpen||extraction||avatar13.flight||phoneOpen)return
+ if(loading18||dead||!active18||seatOpen||extraction||avatar13.flight||phoneOpen)return
  nextAuto18=cityTime+30;write18('auto')
 }
 function info18(){
@@ -6473,6 +6462,7 @@ function restore18(d){
  if(Array.isArray(d.cabs24))for(let p of [...cabs])if(!d.cabs24.includes(p.carId24)&&!(p.id>=9&&!d.maebashi34)){drop16(cabs,p);drop16(moving,p);S.remove(p.m)}
  let cars=d.cars.map(rebuild18)
  if(d.goal[0]==="服屋 TOBA")d.goal=shopSpot22.slice();let goal=d.goal[0]===bypass31[0]?bypass31:spots.find(o=>o[1]===d.goal[1]&&o[2]===d.goal[2])||d.goal.slice(0,3)
+ rail35=null;$('ui').classList.remove('rail38');$('rail35').hidden=true
  restore22(d);warp(d.X,d.Z,d.face,goal);floor21=tread21(x,z,d.floor21||0)||0
  if(d.driver>=0)finishSeat(cars[d.driver],0)
  for(let [i,q] of cars.entries())if(d.cars[i].tow)requestTow16(q)
@@ -6482,6 +6472,13 @@ function restore18(d){
  $('cam').textContent=first?'三人称':'一人称'
  planned8=null;oldX8=-9999;lastX=-9999;previous='';counter=0
  phoneOpen=false;$('phone8').hidden=true;halt();setupControls();active18=true;nextAuto18=cityTime+30
+ let r=d.rail40
+ if(r&&[0,1].includes(r.i)&&Number.isFinite(r.u)&&Number.isFinite(r.v)&&Number.isFinite(r.axis)&&Number.isFinite(r.next?.dep)&&(!r.inside||Number.isFinite(r.trip?.arr))){
+ open35(r.i,r.u,r.v)
+ Object.assign(rail35,r)
+ if(r.inside)rail35.next=r.trip
+ else refresh35()
+ }
  tell('セーブから再開',3)
  return true
 }
@@ -6787,11 +6784,14 @@ function jump21(){
  vy21=rail35?.inside?2.6:4.65
 }
 $('jump21').onpointerdown=e=>{e.preventDefault();jump21()}
+function advance40(dt){
+ for(let rem=dt;rem>0&&!dead;rem-=.06)simulate(Math.min(rem,.06))
+}
 function tick(now){
- let dt=Math.min(.18,(now-then)/1000);then=now;requestAnimationFrame(tick);if(rail35){update35(dt);cityAudio.update();return}cityAudio.update();if(dead||!panel.hidden||photo19||phoneOpen||seatOpen)$('speech23').hidden=true;if(modal22)return;if(photo19&&dead)close19();if(dead)return fall12(dt)
+ let dt=Math.min(.18,(now-then)/1000);then=now;requestAnimationFrame(tick);if(rail35&&!dead){update35(dt);cityAudio.update();return}cityAudio.update();if(dead||!panel.hidden||photo19||phoneOpen||seatOpen)$('speech23').hidden=true;if(modal22)return;if(photo19&&dead)close19();if(dead)return fall12(dt)
  if(!panel.hidden){previous="";counter=0;return}
  if(photo19&&!$('preview19').hidden)return
- for(let rem=dt;rem>0&&!dead;rem-=.06)simulate(Math.min(rem,.06))
+ advance40(dt)
  if(photo19&&(dead||avatar13.flight||ride?.flight))close19()
  effects18(dt)
  if(!dead&&!phoneOpen&&!seatOpen){
@@ -7338,11 +7338,14 @@ function move37(r,u,v){
  r.hall=hall;r.u=u;r.v=v
 }
 function info37(r,dt){
- display37(r.i)
+ display37(r.atEnd?1-r.i:r.i)
+ $('loc').textContent=r.inside&&!r.atEnd?'両毛線　'+stations35[1-r.i]+'方面':stations35[r.atEnd?1-r.i:r.i]+'駅'+(r.hall?'':' ホーム')
+ $('wallet22').textContent=yen22(money22)+(r.paid?(r.paid===160?'　きっぷ':'　IC'):'')
  let machine=r.hall&&r.u< -27.9&&r.u> -30.7&&r.v< -4.4&&r.v> -10.9
  $('ticket37').hidden=phoneOpen||!machine||r.paid>0||r.inside
  $('fund37').textContent='所持金 '+yen22(money22)+(r.paid?(r.paid===160?'　きっぷ':'　IC')+' '+yen22(r.paid):'')
  $('receipt39').hidden=!(r.left>0)||phoneOpen
+ $('rail35').hidden=photo19||!panel.hidden||$('ticket37').hidden&&$('receipt39').hidden
  if(r.left>0){$('receipt39').textContent=r.note;r.left-=dt}
 }
 $('ticket37').onclick=()=>pay37(rail35,160)
@@ -7369,7 +7372,7 @@ function open35(i,u,v){
  let {base}=axes38(i)
  $('rail35').hidden=false
  rail35={i,hall:true,paid:0,u,v,trip:null,angle:yaw-base,axis:base,grace:0,inside:false,atEnd:false}
- $('ui').classList.add('rail38');$('speech23').hidden=true
+ active18=true;$('ui').classList.add('rail38');$('speech23').hidden=true
  refresh35()
 }
 function exit38(r,west){
@@ -7403,7 +7406,8 @@ function draw38(r,dt,ds,A,side,fw){
  if(!first&&l<.58)human.visible=false
  dome.position.copy(C.position)
  poseBody32(human,[legs[0],arms[0],legs[1],arms[1]],step,Math.min(1,v/6),head27,0,!first)
- visibleArea();place36();R.render(S,C)
+ if(counter++%4===0)draw(!panel.hidden)
+ visibleArea();place36();shade17();R.render(S,C)
 }
 function refresh35(){rail35.next=services35(rail35.i,minutes)[0]}
 function board36(r){
@@ -7434,7 +7438,10 @@ function floor36(u,v,hall=rail35.hall){
 function update35(dt){
  let r=rail35,a=r.next,k=r.i?1:-1
  let old=minutes
- daylight10(dt/10)
+ advance40(dt)
+ effects18(dt)
+ for(let p of fleet)p.m.visible=showCar24(p.X,p.Z)
+ if(!phoneOpen&&cityTime>=nextAuto18)auto18()
  if(phoneOpen){clock24();render39()}
  if(r.inside){
  if(minutes>=a.dep&&!r.chime){cityAudio.cue('door');r.chime=true;r.paid=0}
@@ -7444,6 +7451,7 @@ function update35(dt){
  if(minutes>=a.dep){refresh35();a=r.next}
  }
  let side=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),fw=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0)
+ if(phoneOpen||!panel.hidden||photo19)side=fw=0
  let A=yaw-r.axis,ds=dt*(r.inside?(sprint||keys.ShiftLeft?3.9:2.5):(sprint||keys.ShiftLeft?8:3.9))/Math.max(1,hypot(fw,side))
  let du=ds*(fw*cos(A)-side*sin(A)),dv=ds*(fw*sin(A)+side*cos(A))
  for(let n=Math.ceil(ds/.09),j=0;j<n;j++){
