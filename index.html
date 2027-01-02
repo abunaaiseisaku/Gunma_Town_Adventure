@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>群馬高専から新前橋駅・前橋駅へ｜鳥羽町ドライブ</title>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>高崎駅・新前橋駅・前橋駅｜鳥羽町ドライブ</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#86c5e5;color:white;font:600 14px system-ui,sans-serif}#game,#ui,#look,#panel,#rotate{position:fixed;inset:0}#ui{margin:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left));pointer-events:none}
@@ -117,7 +117,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #sheet22{position:fixed;inset:0;background:#05162299;display:grid;place-items:center;z-index:1000;pointer-events:auto}
 #sheet22 article{background:#102832;width:min(470px,85vw);padding:18px;border-radius:20px;border:1px solid #aec2c557;max-height:80vh;overflow:auto;touch-action:pan-y}
 #back22{float:right;font-size:12px}#title22{margin:7px 0 12px;color:#a1f0ce;font-size:18px}
-#line22{line-height:1.6;color:#e8edef;clear:both}
+#line22{white-space:pre-line;line-height:1.8;color:#e8edef;clear:both}
 #choices22{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #choices22 button{background:#254450;font-size:13px;padding:12px 4px}
 #choices22 button:disabled{color:#92ebbf;background:#183a3d}
@@ -225,7 +225,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 <div id=times39></div><p style="color:#a6c5d1">高崎 ⇄ 高崎問屋町 ⇄ 井野 ⇄ 新前橋 ⇄ 前橋<br>2027年1月の時刻を基にしたゲーム内ダイヤ<br>IC 155円 ・ きっぷ 160円<br>番線はゲーム内の設定です</p></section>
 <section id=taxiPage24 hidden><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p><span id=quote22></span><br>初乗り1kmまで500円、以降250mごとに100円。迎車無料。</p></section><section id=towPage24 hidden><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p></section><section id=savePage24 hidden><div id=record18><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人とタクシーの移動は再開時にリセットされます。</p></div></section><section id=settingsPage24 hidden><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。ギアはタップで選択。走行中でも降車できます。タクシーは乗車後に行き先を選択。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・T 会話・B 服屋・G 奪う・F 攻撃・P スマホ・1〜4 シフト（P・R・N・D）・W 加速・S 制動</p><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></section></main></div>
 <button id=bar24 aria-label="ホームに戻る"></button></div><button id=exit8 aria-label="スマホを閉じる">×</button></div><div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
-<div hidden id=toast42></div><canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=speech23 hidden></div><div id=ui><div id=inter22><button id=shop22 hidden>服屋に入る</button><button id=chat22 hidden>話しかける</button><button id=loot22 hidden>所持金を奪う</button></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><button id=mixKey aria-label="音量設定">♪ 音量</button><div id=wallet22></div><div id=wanted26>手配度　<span id=stars26></span></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=chair44 hidden>座る</button><button id=jump21 class=round>ジャンプ</button><div id=at23 hidden><button id=atP>P</button><button id=atR>R</button><button id=atN>N</button><button id=atD>D</button></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode hidden class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
+<div hidden id=toast42></div><canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=speech23 hidden></div><div id=ui><div id=inter22><button id=shop22 hidden>服屋に入る</button><button id=chat22 hidden>話しかける</button><button id=loot22 hidden>所持金を奪う</button></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><button id=mixKey aria-label="音量設定">♪ 音量</button><div id=wallet22></div><div id=wanted26>手配度　<span id=stars26></span></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey title="持ち物 (I)　スマホ (P)">持ち物</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=chair44 hidden>座る</button><button id=jump21 class=round>ジャンプ</button><div id=at23 hidden><button id=atP>P</button><button id=atR>R</button><button id=atN>N</button><button id=atD>D</button></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode hidden class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
 <div id=panel hidden><canvas id=map width=1600 height=600></canvas><div id=tools><button id=list>行き先</button><button id=via31>高架右折→東口</button><button id=eastNav>東口へ</button><button id=westNav>西口へ</button><button id=center>現在地</button></div><div id=zoom><button id=resume class=hot>×</button><button id=plus>＋</button><button id=minus>−</button><button id=fit>全域</button></div><div class=glass id=legend>行き先をタップしてルート表示</div><aside id=drawer hidden><small>ROUTE　/　MAP</small><h2>行き先を選択</h2><div id=places></div></aside></div>
 <dialog id=mixBox aria-label="音量設定"><small>TOBA DRIVE　 /　 AUDIO</small><h2>音量設定</h2>
 <label>BGM <output id=musicNum></output><input id=musicVol type=range min=0 max=100 value=34></label>
@@ -279,7 +279,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #rail35 button{display:block;background:#176752;margin-top:5px}
 #receipt39{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#0a2336e8;border-radius:8px;padding:8px 13px}
 </style>
-<div id=rail35 hidden><span id=clock35></span><br><em id=fund37></em><button hidden id=ticket37>きっぷ 160円</button><span id=receipt39 hidden></span></div>
+<div id=rail35 hidden><span id=clock35></span><br><em id=fund37></em><button id=kiosk46 hidden></button><button hidden id=ticket37>きっぷ 160円</button><span id=receipt39 hidden></span></div>
 <div id=rotate><b>↻</b>スマホを横向きにしてください<p>画面の回転ロックを解除して遊んでね</p></div>
 <script>/*The MIT License
 
@@ -2370,8 +2370,8 @@ const screens37=[]
  block36(p,j+3,v,3.84,6.02,6.55,.17,i?0x818f96:0x5a6b73)
  block36(p,j+3,k*6.1,3.63,4,.14,.12,0xfff7cd)
  block36(p,j,v,3.51,.16,6.1,.24,steel)
- block36(p,j===0?2:j,k*8.72,0,.21,.23,3.65,ivory)
- block36(p,j===0?2:j,k*8.72,.81,.24,.26,.23,green)
+ block36(p,j===0?2:i===6&&j===12?10:j,k*8.72,0,.21,.23,3.65,ivory)
+ block36(p,j===0?2:i===6&&j===12?10:j,k*8.72,.81,.24,.26,.23,green)
  }
  if(j%18===0&&Math.abs(j)<46){
  if(j%18===0){
@@ -2408,7 +2408,290 @@ const screens37=[]
  let rect=[[-1,-1],[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>point45(at43(i)+u+a*w/2,v+b*d/2))
  addBarrier(rect,h)
  }
+ if(big){
+ const glass=0x486477,dark=0x23333e,pale=0xf3efe5,metal=0x9aabb1,oak=0x986949,red=0xc23932
+ const flat=(u,v,y,w,d,c,bias=0)=>surface4([[u-w/2,v-d/2],[u+w/2,v-d/2],[u+w/2,v+d/2],[u-w/2,v+d/2]].map(([a,b])=>p(a,b,y-F.y)),c,bias)
+ const beam=(u,v,h,a,b,g,w,col)=>beam17(p(u,v,h-F.y),p(a,b,g-F.y),w,col)
+ function volume46(u,v,y,w,d,h,c){
+ let nu=Math.ceil(w/6),nv=Math.ceil(d/6)
+ for(let a=0;a<nu;a++)for(let b=0;b<nv;b++)B(u+w*((a+.5)/nu-.5),v+d*((b+.5)/nv-.5),y,w/nu,d/nv,h,c)
+ }
+ function panel46(u,v,y,w,h,t,angle=0,bg='#17303f',fg='#fff'){
+ let g=typeof t==='string'?graphic(640,Math.max(54,Math.round(640*h/w)),bg,t,fg):t
+ let a=w*.5*cos(angle),b=w*.5*sin(angle)
+ let [X,,Z]=p(u-a,v-b,0),[A,,C]=p(u+a,v+b,0)
+ wall(X,Z,A,C,y,h,g)
+ }
+ function shield46(u,v,w,d,h){
+ addBarrier([[-1,-1],[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>point45(taka45+u+w*a/2,v+d*b/2)),h)
+ }
+ function tile46(u,v,w,d,y=7.085){flat(u,v,y,w,d,yellow,-.16)}
+ function storefront46(u,v,w,title,color,product){
+ let g=canvas(640,368)
+ brush(g,'#273642',0,0,640,368);brush(g,color,0,0,640,78)
+ g.textAlign='center';g.fillStyle='white';g.font='bold 42px sans-serif';g.fillText(title,320,54,604)
+ brush(g,'#fff5cf',10,81,620,8)
+ for(let j=0;j<3;j++){
+  let x=13+j*209
+  brush(g,'#745440',x,92,193,255);brush(g,'#f0cb81',x+6,107,181,209)
+  for(let r=0;r<4;r++){
+   for(let a=0;a<7;a++){
+    let l=x+10+a*25,y=145+r*48
+    brush(g,['#b04132','#f7dfb4','#764430','#396056','#ececeb'][(j*3+r*2+a)%5],l,y-22-(a%3)*4,20,25+(a%3)*4)
+    brush(g,'#fff4dd',l+2,y-14,16,8)
+   }
+   brush(g,'#533c2f',x+6,149+r*48,181,6)
+  }
+ }
+ brush(g,'#ffffff26',0,95,640,267)
+ g.fillStyle='#fff';g.font='bold 20px sans-serif';g.fillText(product,320,355)
+ panel46(u,v,7.12,w,3.54,g,u< -15?-pi/2:pi/2)
+ }
+ // Public passage and the ticketed concourse share the same ground coordinates.
+ volume46(-10.5,0,6.52,23,48,.54,0xdcd7cc)
+ volume46(-10.5,0,12.12,23,48,.32,cream)
+ for(let j=-23;j<=23;j+=2){
+ flat(-10.5,j,7.07,22.9,.027,0x9a9891,-.06)
+ if((j+23)%4===0){
+ B(-15,j,11.83,10.6,.18,.28,oak)
+ for(let a of [-18,-12,-5])B(a,j,11.76,3.2,.24,.12,0xfffbe0)
+ }
+ }
+ for(let a of [-20,-18,-12,-10,-6,-2]){
+ for(let v=-21;v<24;v+=6)flat(a,v,7.074,.048,6,0x9b9890,-.05)
+ }
+ for(let v=-21;v<=21;v+=6)tile46(-15,v,.38,6)
+ tile46(-8,0,14,.37)
+ for(let sign of [-1,1])tile46(-3,sign*5.55,.36,11.1)
+ // Ticket barriers and touch readers
+ for(let n=-3.5;n<=3.5;n++){
+ let b=n*1.26
+ B(-9,b,7.06,2.14,.34,.88,metal)
+ B(-9,b,7.88,2.17,.36,.14,0x17453f)
+ for(let a of [-1,1]){
+ B(-9+a*.82,b,8.02,.43,.32,.062,0x5eebdd)
+ B(-9+a*1.08,b,7.64,.045,.27,.16,0x65f38a)
+ B(-9+a*.53,b,7.12,.08,.37,.74,steel)
+ }
+ }
+ B(-9,0,10.48,.32,8.82,.92,dark)
+ for(let a of [-1,1]){
+ panel46(-9+a*.18,0,10.51,8.7,.84,a<0?'↑  在来線改札　 Local Lines':'出口　中央改札　 Exit  ↑',a<0?pi/2:-pi/2,'#10553f')
+ B(-9,4.49*a,7.06,.78,.74,5.06,ivory)
+ }
+ screens37[6]=canvas(864,228)
+ panel46(-9.12,-6.82,9.32,3.64,.97,screens37[6],pi/2)
+ panel46(-9.12,6.82,9.32,3.64,.97,'みどりの窓口',pi/2,'#147447')
  for(let k of [-1,1]){
+ volume46(-8.64,k*14.16,7.06,.7,19.6,5,cream);volume46(-3.6,k*18.54,7.06,9.1,10.92,5,cream)
+ for(let j=0;j<3;j++){
+ let b=k*(5.34+j*1.14)
+ B(-9.3,b,7.07,.58,1.04,2,0x475859)
+ B(-9.61,b,7.81,.07,.78,.55,0x8edad3)
+ B(-9.63,b,7.66,.22,.91,.13,steel)
+ B(-9.61,b,8.69,.05,.95,.32,green)
+ }
+ // Keep a real paid-side hall behind the counter.
+ for(let j=0;j<2;j++){
+ let b=k*(10.17+j*2.24)
+ B(-9.22,b,7.06,.4,2.13,3.1,0xe9e5da)
+ B(-9.45,b,8.04,.16,2.02,1.81,glass)
+ B(-9.66,b,8.04,.58,2.12,.16,oak)
+ }
+ for(let j=0;j<4;j++){
+ let b=k*(3+j*6)
+ if(k<0||j<2)storefront46(-20.87,b,5.83,j===0?'駅弁　たかさき':j===1?'群馬みやげ':'BAKERY',j===0?'#8f3e2d':j===1?'#244455':'#8d5e3c','TAKASAKI  •  GUNMA')
+ if(j>1)storefront46(-9.58,b,5.8,k>0?j===2?'E’site　高崎':'SWEETS':j===2?'おみやげ':'MONTEREY',k>0?'#315769':'#83533c','TAKASAKI  STATION')
+ B(-20.88,k*(j+1)*6,7.06,.58,.34,4.89,ivory)
+ }
+ panel46(-15,14*k,10.25,7.4,.93,k>0?'東口　East Exit  ↑　　イーサイト':'西口　West Exit  ↑　　モントレー',k<0?pi:0,'#ffda55','#172635')
+ B(-15,14*k,11.2,.08,.09,.93,dark)
+ panel46(-15,14.06*k,10.24,7.4,.93,'中央改札　Local Lines  ↑',k<0?0:pi,'#14483b')
+ }
+ // E'site, public side of the station
+ for(let i=0;i<8;i++)for(let j=0;j<4;j++)flat(-23-2*i,13.5+3*j,7.06,2.002,3.002,(i+j)%2?0xc3986b:0xc99e71)
+ volume46(-30,18,6.5,16,12,.46,0xc39566)
+ volume46(-30,18,12.12,16,12,.34,cream)
+ volume46(-29.4,12.08,7.06,17.2,.22,5.06,oak)
+ volume46(-37,18,7.06,1.1,12,5.06,oak)
+ volume46(-29.7,23.84,7.06,16.6,.28,5.06,glass)
+ for(let a=-36;a<=-22;a+=2){
+ B(a,23.84,7.06,.1,.4,5.06,metal)
+ flat(a,18,7.07,.026,11.6,0x997449,-.1)
+ if(a%4===0)for(let b of [15.5,20])B(a,b,11.58,.28,3,.15,0xfff4cb)
+ }
+ for(let [b,d] of [[12.96,1.84],[20.72,6.56]])B(-21,b,7.06,.46,d,3.28,oak)
+ B(-21,18,10.26,.5,12,1.86,0x153955)
+ panel46(-20.68,16,10.36,7.6,1.34,'くまざわ書店',-pi/2,'#153955','#fff2ce')
+ panel46(-20.68,21.82,10.36,3.62,1.34,'BOOKS',-pi/2,'#153955','#f2d38b')
+ panel46(-15,20.5,10.34,5.1,.79,'← 書店　BOOKS',0,'#153955')
+ for(let n=0;n<3;n++){
+ let g=canvas(720,390),colors=['#dad5bf','#f6ecd0','#30677b','#db7049','#eee6da','#49786d','#d9aa52','#982f24','#31334f']
+ brush(g,'#51382b',0,0,720,390)
+ for(let j=0;j<5;j++){
+ for(let x=7,i=0;x<706;i++){
+ let w=9+(i*13+j*7+n)%13,h=50+(i*7+j*3+n*13)%19,y=j*77+71-h
+ brush(g,colors[(i*5+n+j*4+i%4)%9],x,y,w-1,h)
+ brush(g,'#fbf4d9',x+1,y+5,w-3,6)
+ brush(g,'#332920',x+w*.43,y+16,2,21)
+ brush(g,'#b6926b',x,y+h-8,w-1,3);x+=w
+ }
+ brush(g,'#b38358',0,j*77+72,720,5)
+ }
+ let a=-25-4*n,cat=['文庫・小説','鉄道・旅','科学・技術'][n]
+ B(a,20,7.06,.76,3.8,1.7,oak)
+ for(let k of [-1,1])panel46(a+k*.41,20,7.09,3.76,1.65,g,-k*pi/2)
+ B(a,18,7.08,.79,.14,1.95,dark)
+ panel46(a,17.9,8.4,1.13,.56,cat,pi,'#153955','#fff2ce')
+ panel46(a,12.24,7.1,3.98,2.42,g)
+ panel46(a,12.24,9.62,3.92,.53,cat,0,'#153955')
+ panel46(-20.71,18.61+n*2.12,7.14,2.08,2.97,g,-pi/2)
+ panel46(-36.41,14+n*3.95,7.1,3.92,2.64,g,-pi/2)
+ }
+ B(-22.9,20.6,7.06,.8,3.5,1.04,oak)
+ B(-22.9,20.6,8.1,.89,3.6,.085,ivory)
+ B(-22.85,20.8,8.18,.28,.58,.44,dark)
+ panel46(-22.88,18.76,7.36,.85,.44,'レジ',pi)
+ panel46(-36.4,18,9.99,7,.8,'KUMAZAWA   BOOKS',-pi/2,'#153955')
+ for(let k of [-1,1]){
+ const west=k<0,tone=west?0xe0d5bc:0xdce3e8,tip=west?0x873632:0x346986
+ // Northbound departure and southbound arrival islands
+ tile46(-1.2,11.42*k,4,.38)
+ for(let j=0;j<40;j++){
+ let u=1.15+j*.3,y=1.31+(39-j)*5.75/40
+ B(u,k*11.41,y-.18,.302,2.95,.18,j%2?0xb3b3ad:0xc6c6c0)
+ if(j%4===0)for(let t of [9.98,12.85])B(u,k*t,y,.065,.08,1.02,metal)
+ }
+ for(let t of [9.96,12.86]){
+ beam(1,k*t,8.06,13,k*t,2.32,.09,steel)
+ for(let j=0;j<8;j++)B(1.75+j*1.5,k*t,1.13,1.51,.12,5.68-j*.71,cream)
+ }
+ volume46(13.89,k*11.03,1.12,2,3.75,.19,0xb3b5b7)
+ volume46(7.34,k*11.45,9.61,15.8,3.56,.25,metal)
+ for(let j of [3,7,11,14])B(j,k*11.4,9.53,1.94,.19,.1,0xfffce1)
+ for(let side of [1,-1])panel46(.83,11.35*k,9.21,3,.83,side>0?(west?'5　前橋方面 ↓':'6　降車ホーム ↓'):'↑ 出口',side*pi/2,west?'#1e5341':'#275270')
+ panel46(-3,5.88*k,9.94,6.02,.94,west?'5　新前橋・前橋方面  ↑':'6　到着ホーム  ↑',west?pi:0)
+ for(let j=-60;j<=60;j+=12){
+ if(j!==12){
+ B(j,k*9.66,1.32,.28,.29,3.83,metal)
+ panel46(j,k*9.46,2.56,.5,.74,west?'5':'6',west?0:pi,'#116642')
+ }
+ if(j< -10||j>15){
+ B(j,k*10.1,.05,11.99,.18,1.28,steel)
+ B(j,k*10.22,1.34,11.99,.11,.71,metal)
+ }
+ for(let v of [14.7,15.92])B(j,k*v,.21,12.04,.08,.12,0xa0a7aa)
+ B(j,15.28*k,.04,12,3.31,.14,0x615d59)
+ for(let a=0;a<11;a++)B(j-5.6+a*1.08,15.27*k,.17,.22,2.37,.07,0x483835)
+ }
+ for(let j of [-35,26,44]){
+ B(j,6.51*k,3.64,.09,.07,1.54,dark)
+ board(p,j,6.5*k,2.11,3.37,1.02,west?screens37[6]:graphic(480,120,'#254150','6　出口　中央改札'))
+ }
+ panel46(13.86,9.87*k,3.57,2.38,.63,'↑ 改札口',west?0:pi,'#f9da54','#182634')
+ // A ground-floor podium, deeply recessed portal and upper storeys.
+ let h=west?32:21.5
+ volume46(-6,k*20.76,0,128,6.24,6.44,glass)
+ shield46(-6,k*20.76,128,6.24,6.44)
+ volume46(-6,k*20.76,12.3,128,6.24,h-12.3,tone)
+ volume46(-6,k*17,h,129,14,.62,steel)
+ for(let j=-66;j<=54;j+=8){
+ if((j< -20||j> -10)&&!(k>0&&j>=-38&&j< -20)){
+ B(j,k*21.68,6.43,8.01,4.4,5.88,glass)
+ B(j,k*24,6.62,.33,.26,5.56,tone)
+ B(j,k*24.02,10.26,8.03,.22,.24,tone)
+ }
+ for(let y=14;y<h-2;y+=4.45){
+ B(j,k*23.94,y,8.01,.21,2.38,glass)
+ B(j,k*24.18,y-.14,8.04,.62,.28,tone)
+ for(let l of [-3,-1,1,3])B(j+l,k*24.1,y,.115,.19,2.42,metal)
+ }
+ if(j-4!==-14)B(j-4,k*24.24,0,.27,.53,h,tone)
+ B(j,k*24.23,5.18,8.04,.73,1.05,blue)
+ }
+ // Carved-out entrance and soffit
+ B(-15,k*24.92,11.53,13.3,4.33,.61,cream)
+ for(let a of [-21.24,-8.76]){
+ B(a,k*24.59,6.9,.78,1.9,6.13,tone)
+ B(a,k*25.51,7,.08,.05,5.56,0xfff7bd)
+ }
+ let bg=west?'#e2d9c6':'#e2e9ec'
+ panel46(-15,26.97*k,11.04,12.9,1.84,'JR　高 崎 駅　Takasaki',west?pi:0,bg,'#17604a')
+ panel46(-15,k*24.57,13.84,19.2,2.82,west?'高 崎 駅　TAKASAKI':'E’site   TAKASAKI',west?pi:0,bg,'#33444c')
+ panel46(17,k*24.65,h-4.38,22,2.74,west?'高崎モントレー':'E’site   高崎',west?pi:0,west?'#8a373a':'#284771')
+ if(west){
+ B(44,-21.12,0,15.6,7.01,37,tone)
+ for(let j=0;j<7;j++)B(44,-24.85,3+j*4.4,13,.51,2.12,blue)
+ for(let j=-1;j<=1;j+=2){
+ let a=-15+3.72*j,c=j<0?red:0xf2eee5
+ B(a,-26,7.06,1.62,1.55,.26,steel)
+ for(let l=0;l<12;l++){
+ let v=.69*Math.sqrt(1-((l-5.3)/6.8)**2)
+ B(a,-26,7.32+l*.133,2*v,v*1.95,.14,c)
+ }
+ B(a,-26.68,7.94,.9,.085,.67,0xf1cc9d)
+ for(let side of [-1,1]){
+ B(a+side*.22,-26.744,8.18,.29,.052,.25,ivory)
+ B(a+side*.22,-26.776,8.24,.12,.026,.13,dark)
+ B(a+side*.22,-26.731,8.48,.36,.1,.09,dark)
+ }
+ B(a,-26.747,8.016,.54,.056,.091,dark)
+ panel46(a,-26.704,7.55,.51,.36,'福',pi,'#b8882b')
+ }
+ }else{
+ for(let j=0;j<7;j++)B(-15,k*24.54,16.95+j*.46,29,.5,.12,metal)
+ }
+ // Wide pedestrian deck, a covered commercial branch and two ways down
+ volume46(-7,k*32,6.48,60,16,.58,0xc5c6c1)
+ volume46(-15,k*50.5,6.49,8,21,.57,0xb8bcb9)
+ volume46(10,k*65,6.5,6,50,.56,0xc5c8c6)
+ for(let j=26;j<61;j+=4)tile46(-15,k*j,.39,4)
+ for(let j=42;j<90;j+=4)tile46(10,k*j,.34,4)
+ for(let j=0;j<5;j++)tile46(-30+j*9,k*34,9,.35)
+ for(let j of [-37,23])B(j,k*32,7.06,.12,16,1.19,metal)
+ for(let [a,b] of [[-37,-33.6],[-28.4,-19],[-11,7],[13,23]])B((a+b)/2,k*40,7.07,b-a,.14,1.15,metal)
+ for(let j=0;j<9;j++){
+ let z=k*(27+j*4)
+ for(let d of [-1,1]){
+ let a=-15+d*3.61
+ B(a,z,7.06,.18,.18,3.74,metal)
+ if(j>=4){B(a,k*(42+(j-4)*4),7.06,.13,4,1,0x859da6);B(a,k*(42+(j-4)*4),8.09,.19,4,.08,blue)}
+ if(j%2===0)B(a,z,0,.62,.62,6.53,0x939699)
+ beam(a,z,9.36,a-d*1.29,z,10.65,.15,metal)
+ }
+ B(-15,z,10.7,7.84,4.02,.16,west?0x99b3ba:0xd0dadd)
+ B(-15,z,10.49,7.57,.16,.22,steel)
+ B(-15,z,10.37,3.23,.17,.12,0xfff4cc)
+ }
+ for(let j=0;j<10;j++){
+ let z=k*(42.5+j*5)
+ for(let a of [7.2,12.8]){
+ B(a,z,7.06,.085,5,.92,0x8aa6b2);B(a,z,8,.15,5,.1,steel)
+ B(a,z,7.06,.16,.16,3.51,metal)
+ if(j%3===0&&j<8)B(a,z,0,.79,.79,6.55,0x939699)
+ }
+ B(10,z,10.54,6.24,5.01,.22,0x98afba)
+ B(10,z,10.41,5.89,.18,.14,steel)
+ }
+ panel46(10,k*42,9.42,5.4,.87,west?'↑  高崎オーパ':'↑  LABI 1 高崎',west?pi:0)
+ panel46(-15,k*32,9.46,6.5,.85,west?'西口  ↑　バス・タクシー':'東口  ↑　バス・タクシー',west?pi:0,'#ffd051','#202d39')
+ panel46(-15,k*40,9.52,6.57,.87,'↑　高崎駅　改札口',west?0:pi)
+ for(let [a,top,w] of [[-15,61,6.4],[-31,40,5.2]]){
+ for(let j=0;j<50;j++){
+ let z=k*(top+.15+j*.3),y=.1+6.96*(49-j)/50
+ B(a,z,y-.23,w,.31,.23,j%2?0xa9aca9:0xc9c4b7)
+ if(j%5===0)for(let side of [-1,1])B(a+side*(w/2-.16),z,y,.09,.1,1.11,metal)
+ }
+ for(let side of [-1,1]){
+ let u=a+side*(w/2-.16)
+ beam(u,k*top,8.13,u,k*(top+15),1.17,.117,steel)
+ for(let j=0;j<15;j++)B(u,k*(top+.5+j),0,.16,1.01,7.42-j*.468,metal)
+ }
+ }
+ }
+ }
+ for(let k of [-1,1]){
+ if(!big){
  let screen=i===6?6:k<0?4:7
  let sc=screens37[screen]??=canvas(864,228);board(p,-4,k*6.75,2.24,3.6,1,sc)
  for(let j=0;j<40;j++)B(-13.25+j*.3,k*11.15,1.31+(39-j)*5.75/40-.16,.31,2.46,.18,cream)
@@ -2438,6 +2721,7 @@ const screens37=[]
  B(-15,k*17,10.9,38,8,big?6.2:1.43,0xe6e5dd)
  B(-15,k*21.08,10.91,38,.26,.48,green)
  text45(-15,k*21.27,11.43,16,big?3.2:.98,'JR  '+name+'駅  '+(k<0?'西口':'東口'))
+ }
  let d=big?84:54
  // Covered staircase and station-name canopy, separate from the bus loop.
  for(let a of [-19,-11]){
@@ -2464,7 +2748,7 @@ const screens37=[]
  B(a,k*89.8,6.36,1.62,.56,.21,ivory)
  }
  for(let j=0;j<3;j++){
- let u=-70+20*j
+ let u=-72+19*j
  B(u,k*63,.17,12,2.62,2.9,k<0?0xb34c34:0x2c7168)
  B(u,k*63,3.04,12,2.66,.27,ivory)
  for(let side of [-1,1]){
@@ -2488,9 +2772,9 @@ const screens37=[]
  }
  for(let a=-4;a<=4;a++)B(-15+a*.98,k*d,.11,.51,9,.035,ivory)
  if(big){
- B(-15,k*48,.01,171,34,.061,0x656769)
- for(let a of [-55,22]){
- B(a,k*47,.08,38,9,.33,0x729358)
+ for(let u=-96;u<70;u+=6)for(let a=34;a<=64;a+=6)B(u,k*a,.01,6,6,.061,0x656769)
+ for(let a of [-60,38]){
+ B(a,k*47,.08,33,9,.33,0x729358)
  for(let j=-1;j<=1;j++){let [X,,Z]=p(a+j*12,k*47,0);grow(X,Z,5.1,1)}
  }
  for(let j=0;j<6;j++){
@@ -3866,7 +4150,9 @@ pointer('mode',()=>{if(drive)gas=true},()=>gas=false);$('mode').onclick=()=>{if(
 $('cam').onclick=()=>{if(avatar13.flight||dead)return;first=!first;$('cam').textContent=first?'三人称':'一人称';pitch=first&&(drive||riding)?.105:first?.045:.11}
 onkeydown=e=>{
  if(e.target?.tagName==='INPUT'){if(e.code==='Escape')e.target.blur();return}
- if(e.code==='KeyH'&&!phoneOpen&&!photo19&&!e.repeat){toggle44();return}
+ if(e.code==='KeyI'&&!e.repeat&&!modal22){bag46();return}
+ if(e.code==='KeyH'&&!modal22&&!phoneOpen&&!photo19&&!e.repeat){toggle44();return}
+ if(rail35&&modal22){if(e.code==='Escape')close22();return}
  if(rail35&&!photo19){
  if(!e.repeat&&(e.code==='KeyM'||e.code==='Escape')&&!phoneOpen){menu();return}
  if(!panel.hidden)return
@@ -4666,7 +4952,7 @@ function updateTaxi(dt){
  }
  if(phoneOpen&&Math.floor(cityTime*8)!==Math.floor((cityTime-dt)*8))paintPhone()
 }
-$('phoneKey').onclick=()=>phone8(true);$('exit8').onclick=()=>phone8(false)
+$('phoneKey').onclick=bag46;$('exit8').onclick=()=>phone8(false)
 $('call8').onclick=()=>waiting24()?depart24():requestTaxi()
 let ending12=null
 function recovery12(X,Z){
@@ -6862,7 +7148,7 @@ function snapshot18(){
  if(dead||extraction||avatar13.flight||ride?.flight||hp<=0)return null
  let [X,Z]=riding?(exitPoint(ride,1.85)||[ride.X+2*cos(ride.a),ride.Z+2*sin(ride.a)]):[x,z]
  let saved=fleet.filter(q=>q!==ride||!q.driver);if(party42?.host)for(let q of party42.members.values())if(q.car45)saved.push(q.car45)
- return {version:18,maebashi34:true,area45:true,clock41:time39,rail40:rail35&&{...rail35},roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),bits:[...bits28],frame:specs28,pack:pack28},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
+ return {version:18,maebashi34:true,area45:true,clock41:time39,rail40:rail35&&{...rail35},roads24:trafficSave24(),cabs24:cabs.map(q=>q.carId24),life22:{books46:[...ownedBooks46],money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),bits:[...bits28],frame:specs28,pack:pack28},floor21,stamp:Date.now(),X,Z,face,yaw,pitch,first,hp,minutes,seen:[],goal:target.slice(0,3),level:chase16?.level||0,driver:saved.indexOf(current),
  cars:saved.map(q=>({X:q===current?x:q.X,Z:q===current?z:q.Z,a:q===current?face:q.a,i:q.i,type23:q.type23,kind:q.special|| (q.cab?'taxi':'car'),mine:!!q.mine16,condition:q.condition??100,trip:q.travel10||0,hits:q.dents14?.hits||[],tow:!!q.tow16}))}
 }
 function valid18(d){
@@ -6943,6 +7229,10 @@ function restore18(d){
  if(r&&[0,1,2,3,4,5,6,7].includes(r.i)&&Number.isFinite(r.u)&&Number.isFinite(r.v)&&Number.isFinite(r.axis)&&Number.isFinite(r.next?.dep)&&(!r.inside||Number.isFinite(r.trip?.arr))){
  open35(r.i,r.u,r.v)
  Object.assign(rail35,r)
+ if(r.i===6&&r.hall&&!r.inside&&(!d.life22?.books46||floor46(r.u,r.v)==null)){
+ if(r.paid)Object.assign(rail35,{u:-4,v:0})
+ else Object.assign(rail35,{u:-15,v:Math.max(-76,Math.min(76,r.v))})
+ }
  if(r.inside)restore44(rail35)
  else refresh35()
  }
@@ -7156,7 +7446,7 @@ function equipment26(){
  }
 }
 function restore22(d){
- let q=d.life22||{}
+ let q=d.life22||{};ownedBooks46=new Set(Array.isArray(q.books46)?q.books46.filter(i=>Number.isInteger(i)&&titles46[i]):[])
  money22=Number.isSafeInteger(q.money)&&q.money>=0?q.money:5000
  owned22=new Set([0,...(Array.isArray(q.owned)?q.owned.filter(i=>Number.isInteger(i)&&looks22[i]):[])])
  taken22=new Set(Array.isArray(q.taken)?q.taken.filter(Number.isSafeInteger):[])
@@ -7933,10 +8223,20 @@ function drawCrowd39(){
  }
  for(let i of [4,6]){
  let f=frame36(at43(i))
+ if(i===6){
+ show41(2600,f,-21.96,20.4,5.75,pi,0)
+ show41(2601,f,-27.9,19.8,5.75,pi,0)
+ show41(2602,f,-32.4,13.1,5.75,-pi/2,0)
+ }
  for(let k of [-1,1])for(let j=0;j<(i===6?13:6);j++){
  let id=1300+i*100+k*40+j
  show41(id,f,-34+j*5.2,k*(5.32+.28*(j%4)),0,-k*pi/2)
- show41(id+16,f,-15+sin(t*.13+j)*1.48,k*(22+3*j+2*sin(t*.48+j)),5.75,k*pi/2,Math.sin(t*6+j))
+ if(i===6){
+ let a=t*.037+j*1.73,h=sin(a),r=cos(a)
+ show41(id+16,f,-15+1.58*k,k*54*h,5.75,k*(r>0?1:-1)*pi/2,Math.sin(t*6+j))
+ if(j<8&&!(k>0&&j===5))show41(2300+k*20+j,f,-18.75,k*(j*2.85+1.8),5.75,pi,0)
+ if(j<5)show41(2400+k*20+j,f,10+.95*k,k*(63+21*sin(a)),5.75,k*(r>0?1:-1)*pi/2,sin(t*6+j))
+ }else show41(id+16,f,-15+sin(t*.13+j)*1.48,k*(22+3*j+2*sin(t*.48+j)),5.75,k*pi/2,Math.sin(t*6+j))
  show41(id+32,f,-15+26*sin(t*.045+j*1.6),k*(i===6?79:51),-1.2,cos(t*.045+j*1.6)>0?0:pi,sin(t*6+j))
  }}
  commuters41();commuters41(1)
@@ -8015,7 +8315,111 @@ function hallFloor37(u,v,i){
  if(Math.abs(u)<1.08&&a>=9&&a<=12.26)return 0
  return null
 }
+function floor46(u,v){
+ let a=Math.abs(v)
+ if(u< -20.36&&u> -36.02&&v>12.6&&v<23.38){
+ if(u> -21.58&&(v<14.29||v>17.03))return null
+ if(Math.abs(u+22.9)<.71&&Math.abs(v-20.6)<2.05)return null
+ if(Math.abs(v-20)<2.39&&[25,29,33].some(a=>Math.abs(u+a)<.7))return null
+ return 5.75
+ }
+ if(a<=24.15){
+ if(u>=-20.36&&u<=-9.99){
+ if(a>4.4&&u> -10.05)return null
+ return 5.75
+ }
+ if(u> -10.18&&u< -7.67&&a<=4.04){
+ if(Math.abs(v/1.26-Math.round(v/1.26))>.344)return null
+ return 5.75
+ }
+ if(u>=-7.85&&u<1.02&&a<12.88)return 5.75
+ if(u>=1&&u<=14.88&&a>10.14&&a<12.66)return 5.75*limit36((13-u)/12,0,1)
+ if(u>13.1&&u<14.89&&a>=9&&a<=12.66)return 0
+ }
+ if(a>=23.82&&a<39.75&&u>=-36.64&&u<=22.64){
+ if(a<26.95&&Math.abs(u+15)>4.66&&Math.abs(u+15)<6.88)return null
+ if(v<0&&Math.abs(a-26)<.99&&Math.abs(Math.abs(u+15)-3.72)<.99)return null
+ return 5.75
+ }
+ if(a>39.5){
+ if(Math.abs(u+15)<(a<60.9?3.34:2.77)&&a<77.3)return 5.75-6.96*limit36((a-61)/15,0,1)
+ if(Math.abs(u+31)<2.26&&a<56.3)return 5.75-6.96*limit36((a-40)/15,0,1)
+ if(Math.abs(u-10)<2.55&&a<89.68)return 5.75
+ }
+ return null
+}
+let ownedBooks46=new Set()
+const titles46=[
+ ['終電の落としもの',420,'最後の列車を見送ったあと、駅員はベンチに置き去りの小さな駅を見つけた。\n屋根をそっと外す。中では小さな駅員が、ベンチの上のもっと小さな駅を拾っていた。\nふと風が吹いた。頭上の屋根が、ゆっくりと持ち上がった。'],
+ ['窓ぎわの指定席',380,'毎週火曜、向かいのホームに青い傘の人がいる。晴れの日も、雪の日も。\n卒業式の朝、思い切って跨線橋を渡った。そこにいたのは、青い傘を目印に、私の乗る列車を描き続けていた祖父だった。\n絵の中の私は、三年かけて少しずつ背が伸びていた。'],
+ ['高崎からの車窓ノート',550,'高崎で窓側に座る。井野までは、線路沿いの家の屋根を目で追ってみる。新前橋を過ぎたら、今度は遠くの山を見る。\n前橋へ向かう途中、利根川の上で視界が開けたら、その一瞬の空の色を一語だけ書き留めよう。帰り道には、もう別の色になっている。'],
+ ['駅の音を集める旅',480,'改札の音は一人ずつ違う間隔で重なる。ホームでは、遠いモーターの音がだんだん低くなる。\nノートを横に開いて、高い音は上、低い音は下に点を打ってみた。高崎を出て井野に着く頃、ページには一曲分の風景ができていた。'],
+ ['ゲームの中の移動',620,'毎フレーム同じ距離を進むと、描画の速い端末ほど足が速くなる。そこで速さに経過秒数を掛ける。\n秒速4メートルで0.05秒なら、一歩は0.2メートル。処理が重くて時間が飛んだら、小さな歩幅に分けて壁との衝突を確かめよう。'],
+ ['放課後の電子工作',590,'ボタンを一度しか押していないのに、数字が二つ進んだ。画面に信号を描くと、接点が落ち着く前に何度もオンとオフを繰り返していた。\n班の仲間と、状態がしばらく変わらなかったときだけ確定する処理を書いた。今度は一押しで、きっちり一つ。']
+]
+const genres46=['文庫・小説','鉄道・旅','科学・技術'],colors46=[0xf7a783,0x8bd1ff,0x9ce6be]
+function bag46(){
+ if(dead||extraction||seatOpen||avatar13.flight||phoneOpen||photo19||!panel.hidden)return
+ sheet22('持ち物','所持金　'+yen22(money22)+'　　　本　'+ownedBooks46.size+'冊')
+ option22('スマホを開く',()=>{close22();phone8(true)},0x41d8b1)
+ for(let id of ownedBooks46)if(titles46[id])option22('読む　'+titles46[id][0],()=>read46(id),colors46[id>>1])
+}
+function read46(id){
+ let [title,,body]=titles46[id]
+ sheet22(title,body)
+ option22('持ち物に戻る',bag46)
+}
+function browse46(cat){
+ sheet22('くまざわ書店 高崎店',genres46[cat]+'　　所持金 '+yen22(money22))
+ for(let id of [cat*2,cat*2+1]){
+ let [title,cost,body]=titles46[id]
+ option22(title+'　'+(ownedBooks46.has(id)?'購入済み':yen22(cost)),()=>{
+ if(ownedBooks46.has(id))return read46(id)
+ sheet22(title,'立ち読み　｜　'+body.split('。')[0]+'。')
+ option22('購入する　'+yen22(cost),()=>{
+ if(ownedBooks46.has(id))return
+ if(money22<cost){$('line22').textContent='所持金が足りません';return}
+ money22-=cost;ownedBooks46.add(id)
+ sheet22(title,'持ち物に追加しました。　残金 '+yen22(money22))
+ option22('今すぐ読む',()=>read46(id));option22('本棚に戻る',()=>browse46(cat))
+ },colors46[cat])
+ option22('本棚に戻る',()=>browse46(cat))
+ },colors46[cat])
+ }
+ for(let j=0;j<3;j++)if(j!==cat)option22(genres46[j]+'の棚',()=>browse46(j),colors46[j])
+}
+function store46(r){
+ if(!r||r.i!==6||!r.hall||r.inside)return
+ let a=Math.abs(r.v)
+ if(r.u>7&&a>86)return r.v<0?['オーパ前　カフェ','カフェラテ',320,20]:['東口　売店','焼きまんじゅう',220,15]
+ if(r.u< -18&&r.v>12&&a<23.6){
+ if(r.u> -20.36)return
+ let cat=r.u> -27?0:r.u> -31?1:2
+ return ['本棚　'+genres46[cat],cat]
+ }
+ if(r.u< -18&&a<23.6)return a<6?['駅弁売店','だるま弁当',1000,65]:a<12?['群馬みやげ','旅がらす',180,12]:['ベーカリー','あんパン',190,15]
+ if(r.u< -10&&r.u> -12&&a>12.4&&a<23.4)return ['駅ナカ売店','お茶',140,10]
+}
+$('kiosk46').onclick=()=>{
+ let s=store46(rail35);if(!s)return
+ if(s.length===2)return browse46(s[1])
+ let [name,item,cost,gain]=s
+ sheet22(name,'所持金 '+yen22(money22)+'　HP '+hp+' / 100')
+ option22(item+'　'+yen22(cost)+'　HP +'+gain,()=>{
+ if(hp>=100||money22<cost){$('line22').textContent=hp>=100?'HPは満タンです':'残高不足です';return}
+ money22-=cost;hp=Math.min(100,hp+gain);close22();notice37(rail35,item+'　−'+yen22(cost))
+ },0xf4c461)
+}
 function move37(r,u,v){
+ if(r.i===6){
+ let hall=r.hall,a=Math.abs(v),last=Math.abs(r.v)
+ if(hall&&a<9.48&&last>=9.48&&Math.abs(u-14)<.91)hall=false
+ if(!hall&&a>=9.48&&last<9.48)hall=true
+ if(floor36(u,v,hall)==null)return
+ if(hall&&r.u< -9&&u>=-9&&!pay37(r))return
+ if(hall&&r.u>=-9&&u< -9)refund37(r)
+ r.u=u;r.v=v;r.hall=hall;return
+ }
  if(station45(r.i)>=2){
   let st=station45(r.i)
   if(st!==6&&!r.hall&&Math.abs(v)>=4.21){let i=v<0?st:dir45(st,6);if(i!==r.i){r.i=i;refresh35()}}
@@ -8044,11 +8448,17 @@ function info37(r,dt){
  display37(r.atEnd?(r.i^1):r.i);if(station45(r.i)===2){display37(2);display37(5)}if(station45(r.i)===4){display37(4);display37(7)}if(r.i===0||r.i===3){display37(0);display37(3)}
  $('loc').textContent=r.inside&&!r.atEnd?(r.i>=2?'上越線　':'両毛線　')+stations35[(r.i^1)]+'方面':stations35[r.atEnd?(r.i^1):r.i]+'駅'+(r.hall?'':' ホーム')
  $('wallet22').textContent=yen22(money22)+(r.paid?(r.paid===160?'　きっぷ':'　IC'):'')
- let machine=station45(r.i)>=4?r.hall&&Math.abs(Math.abs(r.v)-20)<1.7:station45(r.i)===2?r.hall&&Math.abs(r.v)>13&&Math.abs(r.v)<16:r.hall&&r.u< -27.9&&r.u> -30.7&&r.v< -4.4&&r.v> -10.9
+ let machine=r.i===6?r.hall&&r.u> -12.35&&r.u< -9.9&&Math.abs(r.v)>4.8&&Math.abs(r.v)<8.5:station45(r.i)>=4?r.hall&&Math.abs(Math.abs(r.v)-20)<1.7:station45(r.i)===2?r.hall&&Math.abs(r.v)>13&&Math.abs(r.v)<16:r.hall&&r.u< -27.9&&r.u> -30.7&&r.v< -4.4&&r.v> -10.9
  $('ticket37').hidden=phoneOpen||!machine||r.paid>0||r.inside
  $('fund37').textContent='所持金 '+yen22(money22)+(r.paid?(r.paid===160?'　きっぷ':'　IC')+' '+yen22(r.paid):'')
  $('receipt39').hidden=!(r.left>0)||phoneOpen
  $('rail35').hidden=photo19||!panel.hidden||$('ticket37').hidden&&$('receipt39').hidden
+ if(r.i===6&&!r.inside){
+ $('loc').textContent='高崎駅　'+(!r.hall?(r.v<0?'5番線':'6番線'):r.v>12&&r.v<23.4&&r.u< -20.36?'くまざわ書店':Math.abs(r.v)>23?(r.v<0?'西口デッキ':'東口デッキ'):r.u> -9?'在来線改札内':'東西自由通路')
+ }
+ let shop=store46(r)
+ $('kiosk46').hidden=!shop||phoneOpen||photo19||modal22||!panel.hidden
+ if(!$('kiosk46').hidden){$('kiosk46').textContent=shop[0];$('rail35').hidden=false}
  if(r.left>0){$('receipt39').textContent=r.note;r.left-=dt}
 }
 $('ticket37').onclick=()=>pay37(rail35,160)
@@ -8075,6 +8485,7 @@ function crossing38(dx,dz){
  }
  for(let i of [4,6]){
  let {uv}=axes38(i),[u,b]=uv(x,z),[U,D]=uv(x+dx,z+dz),e=i===6?76:48
+ if(i===6&&Math.abs(U+31)<2.23&&Math.abs(b)>=54.8&&Math.abs(D)<55.62&&Math.abs(D)<Math.abs(b)){open35(i,U,D);return true}
  if(Math.abs(U+15)<2.34&&Math.abs(b)>=e-.2&&Math.abs(D)<=e+.62&&Math.abs(b)>Math.abs(D)){open35(i,U,D);return true}
  }
  if(dist(gates43[0])<100){
@@ -8146,6 +8557,7 @@ function leave36(r){
  cityAudio.cue('step');refresh35()
 }
 function floor36(u,v,hall=rail35.hall){
+ if(hall&&rail35.i===6)return floor46(u,v)
  if(hall&&station45(rail35.i)>=2){
   if(station45(rail35.i)>=4&&Math.abs(u+15)<=2.4){
    let a=Math.abs(v),e=station45(rail35.i)===6?76:48
@@ -8164,13 +8576,13 @@ function floor36(u,v,hall=rail35.hall){
  if(hall)return approach38(rail35.i,u,v)??hallFloor37(u,v,rail35.i)
  let a=Math.abs(v)
  if(u>23&&u<26.5&&Math.abs(a-8)<.89)return null
- if(rail35.i!==2&&u> -28.32&&u< -19.68&&a>6.55&&(a>8.12||Math.abs(u+24)>3.7))return null
+ if(rail35.i!==6&&rail35.i!==2&&u> -28.32&&u< -19.68&&a>6.55&&(a>8.12||Math.abs(u+24)>3.7))return null
  if(Math.abs(u)>71||a>9.72)return null
  if(a<4.21){
  let r=rail35,open=open44(r)&&v*(side43(r.i))>0
  if((!open&&!(r.offSide*v>0&&a>=Math.abs(r.v)))||a<3.77||Math.abs(u-near36(u))>.63)return null
  }
- if(Math.abs(u)<55&&Math.abs(u-(Math.round(u/6)*6||2))<.36&&Math.abs(a-8.72)<.36)return null
+ if(Math.abs(u)<55&&!(rail35.i===6&&Math.abs(u-12)<.4)&&Math.abs(u-(Math.round(u/6)*6||2))<.36&&Math.abs(a-8.72)<.36)return null
  if(u>17.6&&u<38.5&&u%18<2.48&&Math.abs(a-8)<.62)return null
  return 0
 }
@@ -8200,7 +8612,7 @@ function update35(dt){
  if(minutes>=a.dep){refresh35();a=r.next}
  }
  let side=joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),fw=joy[1]+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0)
- if(phoneOpen||!panel.hidden||photo19)side=fw=0
+ if(phoneOpen||modal22||!panel.hidden||photo19)side=fw=0
  if(r.chair&&(side||fw))rise44()
  let A=yaw-r.axis,ds=dt*(r.inside?(sprint||keys.ShiftLeft?3.9:2.5):(sprint||keys.ShiftLeft?8:3.9))/Math.max(1,hypot(fw,side))
  let du=ds*(fw*cos(A)-side*sin(A)),dv=ds*(fw*sin(A)+side*cos(A))
@@ -8217,7 +8629,7 @@ function update35(dt){
  r.v=k*(2.4+limit36(b*k-2.4,door?-1.14:-.76,high))
  }else{
  move37(r,u,r.v);move37(r,r.u,b);a=r.next;k=side43(r.i)
- if(station45(r.i)>=2&&r.hall&&Math.abs(r.v)>(station45(r.i)===2?21.38:station45(r.i)===4?48.65:76.65)&&r.v*dv>0){exit38(r,false);return}
+ if(station45(r.i)>=2&&r.hall&&Math.abs(r.v)>(station45(r.i)===2?21.38:station45(r.i)===4?48.65:r.u< -28?55.65:r.u<0?76.65:100)&&r.v*dv>0){exit38(r,false);return}
  if(r.hall&&r.i===1&&r.v< -37.12&&dv<0){exit38(r,false);return}
  if(station45(r.i)<2&&r.hall&&((r.v>(r.i?39:49)&&dv>0)||(!r.i&&r.u>7.72&&du>0))){exit38(r,r.u>7.72);return}
  if(!r.hall&&open44(r)&&r.v*k<3.89&&r.v*k>3.7&&dv*k<0&&Math.abs(r.u-near36(r.u))<.63){
@@ -8560,7 +8972,7 @@ function visit42(m){
   let old=list.splice(0);saved.push([list,old])
   for(let q of old)if(q.m&&!hidden.has(q.m)){hidden.set(q.m,q.m.visible);q.m.visible=false}
  }
- solo42={saved,hidden,life22:{money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),bits:[...bits28],frame:specs28,pack:pack28},x,z,yaw,face,pitch,hp,first,rail35,floor21,target,cityTime,minutes,time39,money22,active18,nextAuto18,now:performance.now()}
+ solo42={saved,hidden,life22:{books46:[...ownedBooks46],money:money22,taken:[...taken22],owned:[...owned22],worn:worn22,parts:[...owned26],equip:worn26.slice(),bits:[...bits28],frame:specs28,pack:pack28},x,z,yaw,face,pitch,hp,first,rail35,floor21,target,cityTime,minutes,time39,money22,active18,nextAuto18,now:performance.now()}
  seatStreet44=null;rail35=null;$('ui').classList.remove('rail38');$('rail35').hidden=true
  cityTime=m.ct;minutes=m.min;time39=m.tm;lastMin=-1
  let [X,Z,,a]=m.at
