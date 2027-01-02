@@ -155,7 +155,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #range47{width:36vw;max-width:440px;accent-color:#8ae7ca;touch-action:none}
 #sheet22 .cover47{height:clamp(95px,31vh,200px);width:auto;max-width:95%;object-fit:contain;margin:0 auto 6px;display:block}
 </style>
-<div hidden id=reader47><header><button id=exit47>戻る</button><b id=series47></b><button id=zoom47>拡大</button></header><div id=view47><div id=pick48 hidden style="max-width:460px;margin:auto;padding:15px;text-align:center;font-size:14px;line-height:1.6;touch-action:pan-y"><strong id=expected48 style="color:#92e6c9"></strong><p id=notice48></p><label style="display:inline-block;background:#8ae7ca;color:#132838;font-weight:bold;padding:9px 24px;border-radius:10px;cursor:pointer">PDFを選ぶ<input id=pdf48 hidden multiple type=file accept=".pdf,application/pdf"></label><p><label><input id=remember48 type=checkbox checked> このブラウザにPDFを保存する</label></p><small>PDFは端末内で読み込みます。ほかのプレイヤーには送信されません。</small></div><img id=art47 draggable=false></div><footer><button id=prev47>前へ</button><input id=range47 type=range min=0 aria-label="ページ"><span id=count47></span><button id=next47>次へ</button></footer></div>
+<div hidden id=reader47><header><button id=exit47>戻る</button><b id=series47></b><button id=zoom47>拡大</button></header><div id=view47><div id=pick48 hidden style="max-width:460px;margin:auto;padding:15px;text-align:center;font-size:14px;line-height:1.6;touch-action:pan-y"><strong id=expected48 style="color:#92e6c9"></strong><p id=notice48 role=status></p><button id=retry49 hidden>再読み込み</button><div id=local49 hidden><label style="display:inline-block;background:#8ae7ca;color:#132838;font-weight:bold;padding:9px 24px;border-radius:10px;cursor:pointer">PDFを選ぶ<input id=pdf48 hidden multiple type=file accept=".pdf,application/pdf"></label><p><label><input id=remember48 type=checkbox checked> このブラウザにPDFを保存する</label></p><small>PDFは端末内で読み込みます。ほかのプレイヤーには送信されません。</small></div></div><img id=art47 draggable=false></div><footer><button id=prev47>前へ</button><input id=range47 type=range min=0 aria-label="ページ"><span id=count47></span><button id=next47>次へ</button></footer></div>
 <div id=sheet22 hidden><article><button id=back22>閉じる</button><h2 id=title22></h2><p id=line22></p><div id=choices22></div></article></div><div id=hurt18></div><div id=flash8></div>
 <style>
 #car9{border:1px solid #6b8698;border-radius:26px;background:#102736;width:min(360px,86vw);padding:15px;box-shadow:0 25px 60px #0006}
@@ -8432,23 +8432,50 @@ function ready48(id){
  $('zoom47').disabled=false
  showPage47(ownedBooks46.has(id)?marks47[id-6]:0)
 }
+const downloads49=new Map()
+function download49(i){
+ if(downloads49.has(i))return downloads49.get(i)
+ let task=(async()=>{
+ const url=new URL(fileName48(i),location.href)
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000)
+ try{
+ const res=await fetch(url,{mode:'same-origin',signal:controller.signal})
+ if(!res.ok)throw Error(String(res.status))
+ let pdf=await res.blob()
+ if(await link48(pdf)!==i)throw Error('format')
+ }finally{clearTimeout(timer)}
+ })().finally(()=>downloads49.delete(i))
+ downloads49.set(i,task)
+ return task
+}
+$('retry49').onclick=()=>open48(volume47)
 async function open48(id){
  let i=id-6,job=++readerJob48
  if(pages47[i].length>1)return ready48(id)
- $('art47').removeAttribute('src')
+ $('art47').removeAttribute('src');$('art47').alt=''
  $('pick48').hidden=false;$('zoom47').disabled=true
  $('count47').textContent='—'
  for(let k of ['range47','prev47','next47'])$(k).disabled=true
  $('expected48').textContent=fileName48(i)
+ let online=/^https?:$/.test(location.protocol)
+ $('local49').hidden=online
+ $('retry49').hidden=true
+ if(online){
+ $('notice48').textContent='第'+(i+1)+'巻を読み込んでいます…'
+ try{
+ await download49(i)
+ if(job===readerJob48)ready48(id)
+ }catch(err){
+ if(job!==readerJob48)return
+ $('notice48').textContent=err.message==='404'?'PDFが見つかりません。ゲームと同じフォルダに上記の名前で配置してください。':err.message==='format'?'この巻の軽量版PDFと内容が一致しません。':'読み込みに失敗しました。通信状態を確認してください。'
+ $('retry49').hidden=false
+ }
+ return
+ }
  $('notice48').textContent='この巻のPDFを選択してください。2巻まとめて選べます。'
  try{
  let cached=await shelf48(i)
- if(cached&&await link48(cached)===i){if(job===readerJob48)ready48(id);return}
- }catch{}
- if(job!==readerJob48||!/^https?:$/.test(location.protocol))return
- try{
- let response=await fetch(fileName48(i),{mode:'same-origin'})
- if(response.ok&&await link48(await response.blob())===i&&job===readerJob48)ready48(id)
+ if(cached&&await link48(cached)===i&&job===readerJob48)ready48(id)
  }catch{}
 }
 $('pdf48').onchange=async e=>{
@@ -8533,7 +8560,7 @@ function browse46(cat){
  let [title,cost,body]=titles46[id]
  let card=option22(title+'　'+(ownedBooks46.has(id)?'購入済み':yen22(cost)),()=>{
  if(ownedBooks46.has(id))return read46(id)
- sheet22(title,cat===3?body+'　読むにはこの巻のPDFが必要です。':'立ち読み　｜　'+body.split('。')[0]+'。')
+ sheet22(title,cat===3?body+(/^https?:$/.test(location.protocol)?'　開くと自動で読み込みます。':'　読むにはこの巻のPDFが必要です。'):'立ち読み　｜　'+body.split('。')[0]+'。')
  if(cat===3)option22('試し読み',()=>readComic47(id))
  option22('購入する　'+yen22(cost),()=>{
  if(ownedBooks46.has(id))return
