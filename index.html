@@ -218,10 +218,10 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 </div>
 </section>
 <section id=trainPage24 hidden>
-<div id=route39><button id=from39>新前橋発</button><button id=to39>前橋発</button></div>
+<div id=route39><button id=from39>新前橋 → 前橋</button><button id=to39>前橋 → 新前橋</button></div><div id=inoRoute43><button id=go43>新前橋 → 井野</button><button id=back43>井野 → 新前橋</button></div>
 <div id=next39></div>
 <div id=week39><button id=now39>今日</button><button id=work39>平日</button><button id=rest39>土休日</button></div>
-<div id=times39></div><p style="color:#a6c5d1">JR東日本 2027年1月 定期列車<br>IC 155円 ・ きっぷ 160円<br>番線はゲーム内の設定です</p></section>
+<div id=times39></div><p style="color:#a6c5d1">2027年1月参考・井野方面は一部の便のみ、所要時間はゲーム設定<br>IC 155円 ・ きっぷ 160円<br>番線はゲーム内の設定です</p></section>
 <section id=taxiPage24 hidden><canvas id=live9 width=600 height=256></canvas><button id=scope9>周辺を見る</button><p id=status8></p><select id=destination8 aria-label="行き先"></select><button id=call8 class=hot>タクシーを呼ぶ</button><p><span id=quote22></span><br>初乗り1kmまで500円、以降250mごとに100円。迎車無料。</p></section><section id=towPage24 hidden><button id=tow16 style="width:100%;background:#ffc46c;color:#24212a;font-weight:800">レッカーを呼ぶ</button><p id=towNote16></p></section><section id=savePage24 hidden><div id=record18><p id=info18></p><button id=save18>現在の状態をセーブ</button><button id=manual18>手動</button><button id=auto18>自動</button><div><button id=export18>ファイル保存</button><button id=import18>読込</button></div><input type=file accept=".json,application/json" id=file18 hidden><p>端末やアプリを変える前にファイル保存してください。同乗中は車外から再開します。通行人とタクシーの移動は再開時にリセットされます。</p></div></section><section id=settingsPage24 hidden><p>徒歩は左スティックで移動、右ドラッグで視点変更。車の近くで「乗車」から座席を選択。同乗中は「停車」で降りられます。運転は左で操舵、右でアクセル・ブレーキ。ギアはタップで選択。走行中でも降車できます。タクシーは乗車後に行き先を選択。スマホでタクシーを呼べます。<br>PC　WASD・Shift・E 乗降・M 地図・C 視点・T 会話・B 服屋・G 奪う・F 攻撃・P スマホ・1〜4 シフト（P・R・N・D）・W 加速・S 制動</p><button id=blood18>流血表現　オン</button><button id=range>描画　標準 135m</button><button id=full>全画面</button><button id=download>HTML保存</button><p id=credits>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>（ODbL）／ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a> 地理院地図Vector（仮称）提供実験データを加工。建物の高さ・外観・植栽などはイメージです。</p></section></main></div>
 <button id=bar24 aria-label="ホームに戻る"></button></div><button id=exit8 aria-label="スマホを閉じる">×</button></div><div id=veil8 class=shade8 hidden><div><small id=flag8></small><h2 id=title8></h2><p id=body8></p><button class=hot id=restart8>近くで復活</button></div></div>
 <div hidden id=toast42></div><canvas id=game></canvas><div id=night10></div><canvas id=dash10 hidden></canvas><div id=look></div><div id=speech23 hidden></div><div id=ui><div id=inter22><button id=shop22 hidden>服屋に入る</button><button id=chat22 hidden>話しかける</button><button id=loot22 hidden>所持金を奪う</button></div><div id=response14 hidden></div><div id=info class=glass><small id=clock10></small><div id=loc>群馬高専</div><div id=nav></div><button id=mixKey aria-label="音量設定">♪ 音量</button><div id=wallet22></div><div id=wanted26>手配度　<span id=stars26></span></div><div id=vitals>HP <div id=life><i id=health></i></div><span id=hp8>100</span></div></div><button id=radar aria-label=地図><canvas id=mini width=320 height=320></canvas></button><button id=phoneKey>スマホ</button><button id=zoom21 aria-label="ズーム">1×</button><button id=cam style="position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:8px 13px">三人称</button><div id=stick><div id=dot></div></div><div id=rival8 class=glass hidden></div><button id=jump21 class=round>ジャンプ</button><div id=at23 hidden><button id=atP>P</button><button id=atR>R</button><button id=atN>N</button><button id=atD>D</button></div><button id=extra class=round>攻撃</button><button hidden id=off>降車</button><div id=actions><button id=run class=round>走る</button><button id=mode hidden class="round hot">乗車</button></div><div id=speed></div><div id=msg class=glass>読み込み中…</div></div>
@@ -257,7 +257,7 @@ body:not(.inside) #stick{bottom:46px;left:3px;width:86px}
 #ui.rail38 #run,#rail35 button{pointer-events:auto}
 
 #device8 #content24,#trainPage24,#trainPage24 *{touch-action:pan-y}
-#route39,#week39{display:flex;gap:5px}
+#inoRoute43,#route39,#week39{display:flex;gap:5px}
 #device8 #trainPage24 button{font-size:12px;padding:7px 1px;border-radius:9px}
 #device8 #trainPage24 button.sel39{background:#91e3c1;color:#0a312c}
 #next39{background:#163f47;padding:10px;border-radius:10px;margin:5px 0}
@@ -403,7 +403,7 @@ function software(){
  }
  c.putImageData(im,0,top)
  function view(x,z){return [(x-cx)*B+(z-cz)*A,(x-cx)*A-(z-cz)*B]}
- let hallView=rail35?.hall&&rail35.u< -13.45&&rail35.v<14,walls=[],decks=[],onSpan11=deck11(nearest(cx,cz)[0],cx,cz)
+ let hallView=rail35?.hall&&rail35.i!==2&&rail35.u< -13.45&&rail35.v<14,walls=[],decks=[],onSpan11=deck11(nearest(cx,cz)[0],cx,cz)
  // Distant building silhouettes keep the skyline beyond the detail radius.
  let silhouettes=[]
  for(let o of objects){
@@ -595,13 +595,21 @@ curve36.arcLengthDivisions=3200
 const length36=curve36.getLength(),samples36=curve36.getSpacedPoints(Math.ceil(length36)),unit36=length36/(samples36.length-1)
 const stops36=[start36,[4340,-684]].map(([X,Z])=>samples36.reduce((a,b,j)=>b.distanceToSquared(new V(X,0,Z))<samples36[a].distanceToSquared(new V(X,0,Z))?j:a,0)*unit36)
 const end36=stops36[1]-stops36[0],limit36=(a,b,c)=>Math.max(b,Math.min(c,a))
+const ino43=-936,at43=i=>[0,end36,ino43,0][i],side43=i=>i%2?1:-1
 function frame36(s){
+ if(s< -120){
+ let f=frame36(-120),X=f.X+(s+120)*f.a,Z=f.Z+(s+120)*f.b,a=f.a,b=f.b
+ let y=1.31+12*limit36(Math.min((-s-190)/155,(s+810)/190),0,1)
+ return {a,b,X,Z,y,at:(u,v,h)=>[X+a*u-b*v,y+h,Z+b*u+a*v]}
+ }
  let k=limit36((s+stops36[0])/unit36,0,samples36.length-1.001),j=k|0,p=samples36[j],q=samples36[j+1],a=(q.x-p.x)/unit36,b=(q.z-p.z)/unit36,X=p.x+(k-j)*a,Z=p.z+(k-j)*b
  let y=1.31+6.69*limit36((s-115)/387,0,1)+1.74*limit36((s-end36+700)/530,0,1)
  return {a,b,X,Z,y,at:(u,v,h)=>[X+a*u-b*v,y+h,Z+b*u+a*v]}
 }
 for(let [i,p] of build.entries()){
- if(p[0][0]<1840||p[0][1]>-85)continue
+ let [a43,z43]=p[0],f43=frame36(ino43)
+ if(hypot(a43-f43.X,z43-f43.Z)<94||a43>4388&&a43<4440&&z43< -570||a43>4180&&a43<4460&&z43< -710)replaced30.add(i)
+ if(a43<1840||z43> -85)continue
  let xs=p.map(q=>q[0]),zs=p.map(q=>q[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs)
  for(let j=0;j<samples36.length;j+=5){
  let {x:X,z:Z}=samples36[j],w=Math.abs(j-stops36[0])<90||Math.abs(j-stops36[1])<90?16:7
@@ -656,6 +664,12 @@ for(let c of [ground,plan]){
  for(let [w,p] of roads){path(c,p);c.strokeStyle=big?'#bbb9ad':'#233142';c.lineWidth=w+1.4;c.stroke()}
  for(let [w,p] of roads){path(c,p);c.strokeStyle=big?(w<3?'#b2afa1':'#65696d'):'#a3b4bd';c.lineWidth=w;c.stroke()}
  if(big)for(let [w,p] of roads)if(w>=5){path(c,p);c.strokeStyle='#faf7dc';c.lineWidth=.19;c.setLineDash([3,5]);if(w>=6)c.stroke();c.setLineDash([]);for(let i=1;i<p.length;i++){let [x,z]=p[i-1],[a,b]=p[i];c.save();c.translate(x,z);c.rotate(atan2(b-z,a-x));c.fillStyle='#f7f5df';for(let s of [-1,1])c.fillRect(0,s*(w/2-.36),hypot(a-x,b-z),.16);c.restore()}}
+ if(!big){
+ let line=[]
+ for(let s=ino43-120;s<end36+95;s+=10){let f=frame36(s);line.push([f.X,f.Z])}
+ path(c,line);c.strokeStyle='#101e2b';c.lineWidth=9;c.stroke()
+ path(c,line);c.strokeStyle='#85cbbc';c.lineWidth=4;c.setLineDash([9,4]);c.stroke();c.setLineDash([])
+ }
  if(!big)for(let [i,p] of build.entries()){if(replaced30.has(i))continue;path(c,p);c.fillStyle='#63797d';c.fill()}
 }
 const web17=R.isWebGLRenderer;let seed17=727
@@ -876,7 +890,7 @@ function hit(x,z,r=.34,eye=false){
  let [s,d]=nearest(x,z)
  if(barrier11(s)&&Math.abs(signed11(s,x,z)-center11(s))<r+.49&&d<9)return true
  }
- if(x>2410&&(z> -135||z< -786&&(x<4230||x>4360||z< -862)))return true
+ if(x>2410&&(z> -135||z< -786&&(x<4160||x>4450||z< -886)))return true
  if(x>2949&&x<3201&&Math.abs(z+385+(x-2950)*.096)>8.94-r)return true
  if(x< -554||x>4750||z>554||z< -1100)return true
  for(let [a,b,c,d,p,h] of grid.get(Math.floor(x/32)*2048+Math.floor(z/32))||[]){
@@ -2253,7 +2267,7 @@ function stores28(side){
  for(let i=0;i<18;i++){
   let X=2405+134*i
   if(X>2890&&X<3220)continue
-  if(X<4200||X>4380)solid(X,-783,X+38,-765,0,16+(i%5)*6,0xa9a69c)
+  if(X<4160||X>4430)solid(X,-783,X+38,-765,0,16+(i%5)*6,0xa9a69c)
   solid(X,-167,X+28,-143,0,13+(i%3)*6,0xb1afa9)
  }
  for(let X of [4290,4310,4330,4350,4370,4390]){
@@ -2286,22 +2300,30 @@ const screens37=[]
  }
  const dir36=graphic(640,104,'#f5c540','↑　改札口　Exit','#14202c')
  const next36=[graphic(760,110,'#153848','3　両毛線　前橋・伊勢崎方面'),graphic(760,110,'#153848','2・3　新前橋・高崎方面')]
- for(let s=-180;s<end36+210;s+=6){
+ for(let s=ino43-168;s<end36+210;s+=6){
  let F=frame36(s),G=frame36(s+6),p=F.at
  function strip36(v,w,h,c){surface4([p(0,v,h),p(0,w,h),G.at(0,w,h),G.at(0,v,h)],c)}
  if(s<510||s>end36-660){
  strip36(-5.8,5.8,-1.19,0x6e6b67)
  for(let k of [-1,1])surface4([p(0,5.8*k,-1.2),G.at(0,5.8*k,-1.2),G.at(0,5.8*k,-2.1),p(0,5.8*k,-2.1)],0x989995)
- if(s%24===0&&s>140&&s<end36-76)block36(p,0,0,-F.y,1.4,4.8,F.y-1.2,0x979899)
+ if(s%24===0&&(s>140&&s<end36-76||s< -195&&F.y>2))block36(p,0,0,-F.y,1.4,4.8,F.y-1.2,0x979899)
  }
  for(let k of [-1,1]){
  for(let d of [1.8,3])strip36(k*d-.075,k*d+.075,-1.065,0xc9ccce)
  for(let n=0;n<6;n+=1.0)surface4([p(n,k*1.23,-1.12),p(n,k*3.57,-1.12),p(n+.22,k*3.57,-1.12),p(n+.22,k*1.23,-1.12)],0x423e3c)
  strip36(k*2.39,k*2.42,4.32,0x323b42)
- if(s%36===0&&Math.abs(s)>78&&Math.abs(s-end36)>78){
+ if(s%36===0&&Math.abs(s-ino43)>78&&Math.abs(s)>78&&Math.abs(s-end36)>78){
  block36(p,0,k*5,-1.22,.19,.2,6.88,steel)
  block36(p,0,k*3.5,4.47,.11,3.04,.11,steel)
  }
+ }
+ if(s< -710&&s>ino43+76&&s%18===0)for(let k of [-1,1]){
+  let a=k*(21+sin(s)*3),h=6+cos(s)
+  block36(p,0,a,-F.y,10,9,h,0xd1c3ac)
+  block36(p,0,a,h-F.y,11,10,.44,steel)
+  for(let j of [-3,0,3])block36(p,j,a-k*4.58,1.3-F.y,1.87,.18,1.65,0x456270)
+  let pts=[[-5,-4.5],[5,-4.5],[5,4.5],[-5,4.5],[-5,-4.5]].map(([u,v])=>{let [X,,Z]=p(u,a+v,0);return [X,Z]})
+  addBarrier(pts,h)
  }
  if(F.X>2950&&F.X<3200){
  for(let k of [-1,1]){
@@ -2310,12 +2332,12 @@ const screens37=[]
  }
  }
  }
- for(let i of [0,1]){
- let F=frame36(i*end36),p=F.at,sign=canvas(640,202)
+ for(let i of [0,1,2]){
+ let F=frame36(at43(i)),p=F.at,sign=canvas(640,202)
  brush(sign,'#f7f7ef',0,0,640,202);brush(sign,'#268442',0,134,640,28)
- sign.textAlign='center';sign.fillStyle='#172735';sign.font='bold 72px sans-serif';sign.fillText(i?'前　橋':'新 前 橋',320,78)
- sign.font='bold 32px sans-serif';sign.fillText(i?'Maebashi':'Shin-Maebashi',320,119)
- sign.font='bold 26px sans-serif';sign.fillText(i?'← 新前橋　　　　　　　　前橋大島 →':'← 井野　　　　　　　　　　前橋 →',320,192)
+ sign.textAlign='center';sign.fillStyle='#172735';sign.font='bold 72px sans-serif';sign.fillText(i===2?'井　野':i?'前　橋':'新 前 橋',320,78)
+ sign.font='bold 32px sans-serif';sign.fillText(i===2?'Ino':i?'Maebashi':'Shin-Maebashi',320,119)
+ sign.font='bold 26px sans-serif';sign.fillText(i===2?'← 高崎問屋町　　　　　　新前橋 →':i?'← 新前橋　　　　　　　　前橋大島 →':'← 井野　　　　　　　　　　前橋 →',320,192)
  for(let k of [-1,1]){
  let v=k*7
  for(let j=-72;j<72;j+=6){
@@ -2340,9 +2362,126 @@ const screens37=[]
  block36(p,j+m*.64,k*8.3,.45,.59,.09,.58,0x2e7593)
  block36(p,j+m*.64,k*8,0,.074,.33,.41,steel)}
  }
- if(j>=0||j< -18)if(!i||k>0)for(let d of [11.6,12.8])block36(p,j+3,k*d,-1.12,6,.12,.12,steel)
+ if(i===2)continue; if(j>=0||j< -18)if(!i||k>0)for(let d of [11.6,12.8])block36(p,j+3,k*d,-1.12,6,.12,.12,steel)
  else if(j!==0&&j!==-6)block36(p,j+3,k*9.85,0,6,.16,1.32,ivory)
  }
+ }
+ if(i===2){
+ // Side platforms joined by a glazed footbridge
+ const G=(u,v,y,w,d,h,c)=>block36(p,u,v,y-F.y,w,d,h,c)
+ const plaque=(u,v,y,w,h,str,bg='#125640')=>{
+  let [a,b,c]=p(u-w/2,v,y),[d,,e]=p(u+w/2,v,y)
+  wall(a,c,d,e,b,h,graphic(768,Math.max(66,Math.round(768*h/w)),bg,str))
+ }
+ function mass(u,v,w,d,h,col){
+  G(u,v,0,w,d,h,col)
+  addBarrier([[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(([a,b])=>{let [X,,Z]=p(u+a*w/2,v+b*d/2,0);return [X,Z]}),h)
+ }
+ for(let k of [-1,1]){
+  let u=k<0?9:-27,west=k<0,W=west?15:9
+  for(let j=-66;j<=66;j+=6){
+   G(j,k*26,.018,6.01,6.8,.077,0x59636b)
+   G(j,k*22,.025,6.01,1.9,.09,0xaaa69b)
+   G(j,k*23,.102,6,.08,.01,ivory)
+   if(Math.abs(u-j)>7&&Math.abs(j+8)>12){
+    block36(p,j,k*9.92,0,6,.09,.86,0x879396)
+    block36(p,j,k*9.92,.88,6,.11,.06,steel)
+   }
+  }
+  for(let j=-3;j<=3;j++)G(u+j*.88,k*26,.105,.44,5.7,.015,ivory)
+  G(u,k*16,.012,W+3,12,.08,0xb7b2a5)
+  // Station entrance, ticket readers and sloped access
+  for(let j=0;j<18;j++){
+   let v=9.5+j*.68,y=-1.21*limit36((v-13)/8,0,1)
+   block36(p,u,k*v,y-.22,4.8,.69,.22,0xc7c3b8)
+   block36(p,u,k*v,y+.012,.31,.69,.024,yellow)
+   if(j>=6)for(let s of [-1,1])block36(p,u+s*2.25,k*v,y+.8,.08,.7,.07,steel)
+  }
+  for(let s of [-1,1]){
+   let w=(W-4.6)/2
+   mass(u+s*(2.3+w/2),k*13.42,w,6.4,4.38,west?0xe1d8c4:0xc8d2cc)
+   G(u+s*(2.3+w/2),k*16.66,1.52,w-.22,.12,1.78,0x365267)
+   for(let y of [1.5,3.1,3.46])G(u+s*(2.3+w/2),k*16.77,y,w,.13,.095,0x426650)
+   block36(p,u+s*1.04,k*11.88,.01,.39,1.3,.93,0x556775)
+   block36(p,u+s*1.04,k*11.88,.94,.42,1.32,.12,green)
+   block36(p,u+s*1.04,k*12.32,1.07,.24,.28,.04,0x9df1c3)
+   block36(p,u+s*2.12,k*14,0,.15,.15,3,steel)
+  }
+  for(let j=0;j<18;j++){
+   let v=9.3+j*.49,y=4.19+Math.min(j,17-j)*.16
+   G(u,k*v,y,W+1.7,.52,.24,west?0x45505a:0x3b8076)
+  }
+  for(let side of [-1,1])for(let j=0;j<(west?5:2);j++){
+   let a=u+side*(2.67+j*1.04)
+   G(a,k*16.87,1.4,.075,.13,2.09,0x574d42)
+   G(a,k*16.86,2.56,1.07,.13,.075,0xc2bcb0)
+  }
+  for(let a of [-1.84,1.84]){
+   block36(p,u+a,k*14.2,-.25,.49,.79,1.53,steel)
+   block36(p,u+a,k*14.63, .57,.42,.06,.43,0x80d4c7)
+   block36(p,u+a,k*14.63, .31,.28,.06,.11,0x23272c)
+  }
+  G(u,k*17.75,3.37,W+1.55,.24,.86,0xeceae0)
+  plaque(u,k*17.92,2.13,6.4,.78,west?'井 野 駅　Ino　西口':'井 野 駅　Ino　東口')
+  plaque(u,k*10.14,2.26,4.7,.59,west?'西口　West Exit':'東口　East Exit','#21394a')
+  board(p,4,k*6.8,2.54,3.41,.62,graphic(620,110,'#17405c',west?'１　新前橋・前橋方面':'２　高崎方面'))
+  for(let n of [-1,1])block36(p,4,k*6.8+1.3*n,3.16,.045,.05,.68,steel)
+  for(let j=0;j<40;j++){
+   let h=5.75*(40-j)/40,a=-13.25+j*.3
+   block36(p,a,k*11.2,h-.26,.307,2.6,.26,0xb5afa3)
+   block36(p,a+.12,k*11.2,h,.046,2.6,.015,ivory)
+   for(let v of [10,12.4]){
+    block36(p,a,k*v,h,.31,.11,.95,0x6e817f)
+    block36(p,a,k*v,h+.95,.31,.14,.064,ivory)
+   }
+  }
+  block36(p,-.14,k*11.2,-.32,2.55,2.6,.32,0xa69f94)
+  for(let n=0;n<6;n++){
+   let v=k*(n*2+1)
+   block36(p,-15,v,5.45,3.5,2.02,.3,ivory)
+   block36(p,-15,v,8.44,3.9,2.02,.25,0x4b685d)
+   for(let s of [-1,1]){
+    block36(p,-15+s*1.69,v,5.75,.1,2.01,1.05,0xc6ccc6)
+    block36(p,-15+s*1.69,v,6.8,.14,.09,1.68,steel)
+    block36(p,-15+s*1.69,v,8.1,.13,2,.34,ivory)
+   }
+  }
+  block36(p,-15,k*12.2,5.7,3.5,.16,2.88,ivory)
+  block36(p,-15,k*11,0,.44,.44,5.6,steel)
+  for(let j=0;j<7;j++){
+   let a=(west?29:-57)+j*3.1
+   G(a,k*16,.05,3.1,7,.075,0x757a7e)
+   G(a-1.4,k*16,.13,.08,5,.017,ivory)
+   if(j%3!==1){mass(a,k*16,1.82,4.24,.88,[ivory,steel,0x68717d][j%3]);G(a,k*16,.89,1.64,2.57,.62,0x354b59)}
+  }
+  for(let n=-4;n<=4;n++){
+   let a=n*15+3
+   if(!west&&n===-2){
+    mass(a,k*37,13,10,5,ivory)
+    G(a,k*31.9,3.55,13,.26,.87,0x1e75b0)
+    plaque(a,k*31.68,2.28,8,.7,'LAWSON','#185793')
+    for(let j=-2;j<=2;j++)G(a+j*2.4,k*31.96,.35,2.25,.15,3,0x78949d)
+   }else{
+    mass(a,k*38,10,10,6+n%2,Math.abs(n)%2?0xdacdb4:0xb4bbb9)
+    G(a,k*38,6+n%2,11.4,11.4,.62,0x4b525b)
+    for(let j of [-3,0,3])for(let t of [1,3.7])G(a+j,k*32.87,t,2.15,.18,1.42,0x344955)
+   }
+   let [X,,Z]=p(a+6,k*34,0);grow(X,Z,4+Math.abs(n%3),2)
+  }
+ }
+ for(let j=-10;j<11;j++){
+  let a=9+j*2.28
+  G(a,16,2.3,2.31,4,.17,0x739590)
+  if(!(j%2))G(a,16,0,.11,.11,2.44,steel)
+  for(let m of [-.53,.53]){G(a+m,16,.18,.22,1.66,.62,steel);G(a+m,16,.82,.5,.12,.11,0x292d32)}
+ }
+ for(let n=0;n<6;n++){
+  block36(p,-15,n*4-10,8.23,1.5,.16,.12,0xfff8cb)
+  block36(p,-15,n*4-10,5.762,.3,4.02,.015,yellow)
+ }
+ let sc43=canvas(864,228);screens37[2]=sc43;board(p,-3,-6.53,2.35,3.57,.97,sc43)
+
+ continue
  }
  interior37=true
  const base=i?-7.95:4.5,accent=i?0x9a5137:0x19705a,cream=0xeee9dc
@@ -2470,7 +2609,7 @@ const screens37=[]
  label(-25.22,0,2.5,7.18,.74,'↑　改札口　　Tickets　｜　'+(i?'前 橋':'新 前 橋'))
  rev(-24.77,0,2.5,6.9,.73,i?'↑　出口　北口・南口':'↑　出口　東口・西口')
  // Realtime departure display
- let screen=canvas(864,228);screens37.push(screen);board(p,-19,0,base+2.13,5.6,1.46,screen)
+ let screen=canvas(864,228);screens37[i]=screen;board(p,-19,0,base+2.13,5.6,1.46,screen)
  for(let v of [-2.5,2.5])B(-19,v,3.35,.064,.065,.22,steel)
  label(-13.65,0,1.58,6.8,.78,i?'← 1　　のりば　　2・3 →':'← 3・4　　のりば　　1・2 →')
  // Ticket machines, staffed booth and fare map
@@ -2527,6 +2666,113 @@ const screens37=[]
  ground39(-34.5,-36.8,4.19,49,5.82,.27,steel)
  front39(-34.5,-35.2,5.08,15.8,1.88,'前 橋 駅　 MAEBASHI　 北口','#14583d',true)
  for(let j=-2;j<=2;j++)if(j)solid39(-34.5+j*10,-38.5,0,.46,.46,4.3,steel)
+ interior37=false
+ // Shop fronts and sidewalks around the south plaza
+ for(let j=0;j<6;j++){
+  let u=52+j*3.15
+  solid39(u,59,.07,2.7,1.17,.48,0x98897b)
+  ground39(u,59,.55,2.49,1, .33,0x537349)
+  if(j%2===1){let [X,,Z]=p(u,59,0);grow(X,Z,6,1)}
+ }
+ for(let j=0;j<3;j++){
+  let u=53+5*j
+  solid39(u,73,0,4.9,12,7.74,0xbeb5a1)
+  ground39(u,66.85,.08,4.5,.21,2.91,0x374752)
+  for(let k of [-1,1]){
+   ground39(u+1.17*k,66.71,.12,.11,.1,2.94,ivory)
+   ground39(u+1.17*k,66.83,4.9,1.72,.23,1.63,0x446171)
+  }
+  ground39(u,66,3.13,4.98,1.83,.33,steel)
+  front39(u,65,3.41,4.89,.91,['駅前食堂','COFFEE','レンタカー'][j],['#91382d','#4a392e','#176355'][j],true)
+ }
+ for(let j=0;j<10;j++){
+  let u=-36+j*10
+  solid39(u,42,.1,.11,.14,3.28,steel)
+  ground39(u,43,3.23,10.04,2.92,.17,0xe7dfca)
+  ground39(u,44.44,3.16,10.04,.1,.25,0x53766c)
+  ground39(u,43,3.12,3.68,.25,.11,0xfff5db)
+ }
+ for(let j=-4;j<=4;j++)ground39(-4+j*.92,53,.138,.42,6.01,.024,ivory)
+ for(let k of [-1,1]){
+  let u=-4+k*7.2
+  solid39(u,47,0,.18,.18,5,steel)
+  ground39(u,47,5,1.46,.44,.19,0xf2edcb)
+  ground39(u,47,2,.72,.14,1.19,green)
+ }
+
+ // Square at the east end of the north bus terminal
+ function tower43(u,v,w,d,floors,col,hotel){
+  let H=4+3*floors
+  solid39(u,v,0,w,d,H,col)
+  ground39(u,v,H,w+.6,d+.6,.75,ivory)
+  ground39(u,v,H+1,6,8,3,0x91999b)
+  for(let side of [-1,1]){
+   for(let j=0;j<floors;j++){
+    let y=4.6+j*3
+    if(!hotel){
+     ground39(u,v+side*(d/2+.15),y,w,.35,2.2,0x37536a)
+     ground39(u,v+side*(d/2+.55),y-.15,w+.65,1.74,.36,ivory)
+     ground39(u,v+side*(d/2+1.31),y+.17,w+.64,.13,.87,0x849ca7)
+    }else for(let b=-w/2+2;b<w/2;b+=3.1)ground39(u+b,v+side*(d/2+.1),y,1.38,.25,1.77,0x355269)
+    ground39(u+side*(w/2+.13),v,y,.32,d-2,1.63,0x475a69)
+   }
+   for(let n=-d/2;n<=d/2;n+=3.1)ground39(u+side*(w/2+.36),v+n,.1,.45,.68,H,col)
+   for(let n=-w/2+2;n<w/2;n+=3.15)ground39(u+n,v+side*(d/2+.18),.33,2.91,.45,3.28,0x354f5b)
+   ground39(u,v+side*(d/2+.86),3.6,w+1,2.4,.24,steel)
+  }
+  for(let n=-w/2;n<=w/2;n+=hotel?12.4:6.2)ground39(u+n,v+d/2+(hotel?.2:1.25),0,.42,.56,H,col)
+  if(hotel&&u>0){
+   ground39(u,v,H+.67,w-1,4,4.28,0x175194)
+   front39(u,v-2.1,H+1,w-2,3.5,'東横INN　前橋駅前','#184b93',true)
+   front39(u,v+2.1,H+1,w-2,3.5,'東横INN　前橋駅前','#184b93')
+   front39(u,v-d/2-1.98,3.03,12,.87,'TOYOKO INN','#134580',true)
+  }
+ }
+ tower43(37,-67,32,31,26,0xc7bba8,false)
+ tower43(76,70,19,21,12,0xbe977c,true)
+ tower43(-101,-69,19,24,10,0xcdc1b0,true)
+ front39(-101,-81.15,35,17,2.4,'HOTEL','#183451',true)
+ for(let n=0;n<3;n++){
+  let u=-62+18*n
+  ground39(u,-53,.15,11.6,2.63,.47,0x174873)
+  ground39(u,-53,.62,11.6,2.6,2.48,0xf6f2df)
+  ground39(u,-53,3.1,11.74,2.74,.18,steel)
+  for(let k of [-1,1]){
+   for(let j=-5;j<=5;j+=2)ground39(u+j,-53+k*1.32,1.32,1.86,.095,1.48,0x233e50)
+   ground39(u,-53+k*1.34,.8,11.6,.11,.29,0x2b927f)
+   ground39(u+k*5.82,-53,1,.095,2.48,1.72,0x294451)
+   for(let m of [-1,1])ground39(u+m*3.72,-53+k*1.28,.06,1.01,.21,.97,0x282d32)
+  }
+  front39(u+3.1,-51.59,2.42,4.6,.53,n===0?'県庁前':n===1?'中央前橋駅':'群馬大学','#232831')
+  let corners=[[-6,-1.44],[6,-1.44],[6,1.44],[-6,1.44],[-6,-1.44]].map(([a,b])=>{let [X,,Z]=p(u+a,-53+b,0);return [X,Z]})
+  addBarrier(corners,3.28)
+ }
+ for(let j=0;j<9;j++){
+  let v=-49-j*6
+  ground39(8,v,.08,23,6.02,.06,0x68717a)
+  for(let a of [1,14])ground39(a,v,.15,5,.12,.02,ivory)
+  if(j%2===1)for(let a of [1,14]){
+   solid39(a,v-1.3,.14,4.34,1.92,.89,j===3?steel:ivory)
+   ground39(a,v-1.3,1,2.57,1.82,.69,0x405263)
+  }
+  ground39(6,v,3.1,3.2,6.07,.14,0xd4d6d1)
+  solid39(5,v,0,.17,.17,3.18,steel)
+ }
+ for(let j=-6;j<=6;j++){
+  let u=-32+j*11
+  ground39(u,-105,.075,11.04,12,.071,0x555e66)
+  if(Math.abs(j)>1)ground39(u,-105,.151,7,.16,.02,ivory)
+ }
+ for(let j=-5;j<=5;j++)for(let k of [-1,1])ground39(-34.5+j*1.12,-105+k*8,.168,.56,3.6,.02,ivory)
+ for(let k of [-1,1]){
+  let u=-34.5+k*10
+  solid39(u,-96,.12,.19,.19,5.98,steel)
+  ground39(u-k*2,-96,5.58,4,.19,.18,steel)
+  ground39(u-k*3.2,-96,5.22,1.72,.46,.67,0x313c41)
+  for(let j of [-1,0,1])ground39(u-k*3.2+j*.51,-95.74,5.32,.39,.08,.39,j===1?0xe84936:0x46605b)
+  front39(u,-95.83,4,4.2,.72,'前橋駅前','#26548b')
+ }
+
  // Forecourt, bus turning loop and fountain
  for(let a=-94;a<26;a+=6)for(let b=-114;b<=-36;b+=6)ground39(a,b,.016,6.01,6.01,.05,0xb7b4a9)
  for(let j=0;j<6;j++)ground39(-34.5,-37-j,.071,.34,1,.017,yellow)
@@ -2563,6 +2809,8 @@ const screens37=[]
  }
  for(let j=-7;j<=7;j++)ground39(-34.5+j*1.02,-94,.124,.49,4,.01,ivory)
  }else{
+ let extra43=canvas(864,228);screens37[3]=extra43
+ board(p,-4,6.8,2.36,3.55,.94,extra43)
  // Shin-Maebashi: raised glazed gable, station clock, taxi shelter and west-side stabling tracks
  for(let k of [-1,1]){
  beam17(p(0,48.22,16.65),p(k*23,48.22,5.1),.43,0xd6d5cb)
@@ -3015,7 +3263,8 @@ spots.push(['図書館',-69,30],['機械工学科棟',-31,17],['電子メディ�
 const shopSpot22=['服屋・フォレストモール新前橋',1767.5,202];spots.push(shopSpot22)
 let x=2084.6,z=-190.8,yaw=-.7854,face=yaw,pitch=.045,drive=false,v=0,joy=[0,0],keys={},sprint=false,target=spots[8],timer=0,step=0
 const gateNorth39=frame36(end36).at(-34.5,-42,0),north39=['前橋駅 北口',gateNorth39[0],gateNorth39[2]]
-spots.push(south34,bridge34,southPark34,north39)
+const gates43=[-1,1].map(k=>{let [a,,b]=frame36(ino43).at(k<0?9:-27,k*24,0);return ['井野駅 '+(k<0?'西口':'東口'),a,b]})
+spots.push(south34,bridge34,southPark34,north39,...gates43)
 let station=spots[8],west=spots[9],guide
 const westRoad=[[131.6, -108.4], [211.9, -75.8], [218.2, -73.3], [239.9, -64.5], [243.8, -62.9], [247.9, -62.2], [261.6, -60.0], [313.6, -55.4], [324.0, -56.0], [331.3, -56.6], [367.5, -59.1], [384.4, -61.5], [392.4, -61.5], [399.6, -61.0], [403.9, -60.4], [408.5, -60.0], [415.1, -59.7], [430.6, -60.7], [542.0, -68.6], [623.7, -74.8], [755.4, -90.8], [852.3, -102.8], [855.9, -103.9], [858.6, -105.3], [884.4, -56.1], [890.1, -57.9], [913.9, -70.8], [946.5, -88.8], [962.1, -97.4], [962.9, -97.9], [970.2, -102.2], [984.4, -110.5], [1014.1, -127.9], [1030.1, -137.3], [1101.2, -178.3], [1105.5, -180.7], [1108.1, -181.9], [1111.1, -182.4], [1113.8, -182.2], [1118.3, -181.5], [1122.9, -180.4], [1126.8, -179.0], [1130.6, -177.3], [1132.0, -176.4], [1136.4, -172.4], [1142.1, -166.3], [1155.2, -178.2], [1167.0, -189.3], [1195.3, -216.9], [1256.1, -273.3], [1269.6, -287.5], [1277.8, -280.3], [1287.5, -269.3], [1310.5, -242.3], [1340.1, -207.5], [1347.9, -199.2], [1353.9, -192.1], [1367.2, -179.1], [1372.5, -174.0], [1396.8, -151.5], [1420.4, -130.5], [1433.0, -119.3], [1434.8, -117.7], [1446.2, -106.6], [1447.3, -105.6], [1458.1, -94.8], [1476.9, -75.1], [1484.3, -66.9], [1493.4, -56.6], [1506.0, -41.6], [1509.0, -41.4], [1512.1, -40.1], [1517.8, -35.9], [1521.9, -32.5], [1525.3, -36.3], [1539.8, -49.3], [1528.2, -63.3], [1528.5, -65.2], [1542.8, -79.2], [1601.1, -134.5], [1620.8, -113.9], [1622.3, -112.7], [1623.8, -112.2], [1625.1, -112.0], [1626.8, -112.2], [1628.4, -112.8], [1629.7, -113.5], [1630.9, -114.3], [1680.2, -161.2], [1681.9, -162.6], [1683.6, -163.2], [1685.1, -163.1], [1686.7, -162.6], [1688.6, -161.4], [1696.7, -152.7], [1698.6, -150.9], [1701.1, -147.8], [1704.6, -150.8], [1962.5, -396.2], [1996.6, -360.3], [2021.8, -333.5], [2026.9, -328.5], [2027.8, -327.9], [2028.8, -327.5], [2029.9, -327.4], [2031.1, -327.5], [2032.2, -327.8], [2033.2, -328.3], [2034.6, -329.4], [2042.7, -336.8], [2057.3, -350.7], [2059.9, -348.2], [2060.6, -347.5], [2061.2, -346.5], [2061.4, -345.3], [2061.4, -343.8], [2061.1, -342.5], [2060.3, -340.9], [2059.3, -339.5], [2055.4, -335.7], [2053.9, -334.3]],westKm=[0]
 for(let i=1;i<westRoad.length;i++)westKm.push(westKm[i-1]+hypot(...westRoad[i].map((v,j)=>v-westRoad[i-1][j])))
@@ -3546,7 +3795,7 @@ mapEl.onpointercancel=mapEl.onlostpointercapture=e=>touches.delete(e.pointerId)
 mapEl.onpointerup=e=>{
  if(!touches.delete(e.pointerId)||moved)return
  let [u,v]=xy(e),X=mx+u/scale,Z=mz+v/scale
- if(X< -554||X>4750||Z>554||Z< -1100||X>2410&&(Z> -135||Z< -786&&(X<4230||X>4360||Z< -862)))return
+ if(X< -554||X>4750||Z>554||Z< -1100||X>2410&&(Z> -135||Z< -786&&(X<4160||X>4450||Z< -886)))return
  let nearestSpot=spots.find(p=>hypot(p[1]-X,p[2]-Z)*scale<26)
  select(nearestSpot||['ピン',X,Z])
 }
@@ -3563,7 +3812,7 @@ function draw(all=false){
  if(!all)for(let p of units14)if(hypot(p.X-x,p.Z-z)<170)dot(['',p.X,p.Z],7,p.med?'#ff7979':'#62bbff')
  if(taxi&&!all&&!riding){dot(['',taxi.X,taxi.Z],13,'#ffe26b');c.fillStyle='#122d38';c.font='bold 18px sans-serif';c.textAlign='center';c.fillText(taxi.id,taxi.X*k,taxi.Z*k+6);dot(['',...taxi.goal],7,'#ffc539')}
  if(all){c.font='bold 26px sans-serif';c.fillStyle='#ffffff';c.strokeStyle='#142839';c.lineWidth=8;c.textAlign='center'
- for(let [p,l,dy] of [[spots[0],'群馬高専',-48],[west,'新前橋駅 西口',-32],[station,'新前橋駅 東口',50],[south34,'前橋駅 南口',-28],[north39,'前橋駅 北口',-52],[bridge34,'平成大橋',-38]]){c.strokeText(l,p[1]*k,p[2]*k+dy);c.fillText(l,p[1]*k,p[2]*k+dy)}}
+ for(let [p,l,dy] of [[spots[0],'群馬高専',-48],[west,'新前橋駅 西口',-32],[station,'新前橋駅 東口',50],[south34,'前橋駅 南口',-28],[north39,'前橋駅 北口',-52],[gates43[0],'井野駅 西口',-36],[gates43[1],'井野駅 東口',41],[bridge34,'平成大橋',-38]]){c.strokeText(l,p[1]*k,p[2]*k+dy);c.fillText(l,p[1]*k,p[2]*k+dy)}}
  if(all&&k>2.8){
  c.font='bold 21px sans-serif';c.lineWidth=6;c.strokeStyle='#142839';c.textAlign='center';c.fillStyle='#fff'
  for(let p of spots.slice(1))if(p!==west&&p!==station){c.strokeText(p[0],p[1]*k,p[2]*k-19);c.fillText(p[0],p[1]*k,p[2]*k-19)}
@@ -4108,7 +4357,7 @@ for(let [i,[X,Z,k]] of [[...onRoad(64),10],[31,-76,11],[...onRoad(614),1],[...on
 }
 function freeCabs(){return cabs.filter(c=>!c.flight&&!c.merge13&&c.driver&&c!==ride&&c!==chooser&&c.state==='巡回').sort((a,b)=>hypot(a.X-x,a.Z-z)-hypot(b.X-x,b.Z-z))}
 function app24(name=''){
- let titles={party:'パーティー',train:'両毛線　時刻表',taxi:'タクシー配車',tow:'レッカー',save:'セーブ・再開',settings:'操作・設定'}
+ let titles={party:'パーティー',train:'両毛線・上越線',taxi:'タクシー配車',tow:'レッカー',save:'セーブ・再開',settings:'操作・設定'}
  $('home24').hidden=!!name;$('pages24').hidden=!name
  for(let key of Object.keys(titles))$(key+'Page24').hidden=key!==name
  $('title24').textContent=titles[name]||''
@@ -6520,7 +6769,7 @@ function restore18(d){
  planned8=null;oldX8=-9999;lastX=-9999;previous='';counter=0
  phoneOpen=false;$('phone8').hidden=true;halt();setupControls();active18=true;nextAuto18=cityTime+30
  let r=d.rail40
- if(r&&[0,1].includes(r.i)&&Number.isFinite(r.u)&&Number.isFinite(r.v)&&Number.isFinite(r.axis)&&Number.isFinite(r.next?.dep)&&(!r.inside||Number.isFinite(r.trip?.arr))){
+ if(r&&[0,1,2,3].includes(r.i)&&Number.isFinite(r.u)&&Number.isFinite(r.v)&&Number.isFinite(r.axis)&&Number.isFinite(r.next?.dep)&&(!r.inside||Number.isFinite(r.trip?.arr))){
  open35(r.i,r.u,r.v)
  Object.assign(rail35,r)
  if(r.inside)rail35.next=r.trip
@@ -6935,7 +7184,7 @@ function tick(now){
  timer-=dt;if(timer<=0&&counter%6===0)$('msg').textContent=riding?(ride===taxi?waiting24()?'スマホのタクシーで行き先を選択':ride.state==='停車'?'到着　降車できます':destinations8[ride.dest][0]+'　残り '+Math.ceil(ride.len-ride.t)+' m':ride.parked?'駐車中　'+ride.task+'　残り約 '+Math.max(0,Math.ceil(ride.duration+.75-ride.elapsed))+' 秒':ride.jobs&&ride.goal?ride.task+'　あと '+Math.ceil(Math.abs(ride.goal-ride.s))+' m':'同乗中　席移動・降車ができます'):taxi?(taxi.ready?'タクシー到着　':'配車中　')+Math.ceil(hypot(taxi.X-x,taxi.Z-z))+' m':(x< -542||x>4738||z>542||z< -1088||x>2410&&(z> -147||z< -774))?'探索エリアの端です':''
  hud22();chatter23();let frame=[Math.floor(cityTime*(R.isWebGLRenderer?30:16)),x,z,yaw,pitch,drive,first,face,innerWidth,innerHeight,quality,step,v,air21,C.zoom].join('/')
  for(let p of fleet)if(p.special&&p.m.visible)p.light.forEach((o,i)=>o.material.emissive.setHex((Math.floor(cityTime*4)+(i>>1))%2?0xff241e:0x180000))
- if(frame!==previous||party42){if(x>1850)display37(x>3210?1:0);place36();visibleArea();shade17();contact21();dashboard10();cabinBody27();legs.forEach(bend25);if(!drive&&!riding&&!avatar13.flight)poseBody32(human,[legs[0],arms[0],legs[1],arms[1]],step,Math.min(1,v/6),head27,0,!extraction&&!first&&cityTime>swing);nameplates20();for(let p of moving)if(!p.limbs&&p!==current&&p.speed)roll25(p,p.m,p.speed,dt);R.render(S,C);if(party42)labels42();previous=frame}
+ if(frame!==previous||party42){if(x>1850)display37(x>3210?1:0);else if(dist(gates43[0])<135)display37(2);place36();visibleArea();shade17();contact21();dashboard10();cabinBody27();legs.forEach(bend25);if(!drive&&!riding&&!avatar13.flight)poseBody32(human,[legs[0],arms[0],legs[1],arms[1]],step,Math.min(1,v/6),head27,0,!extraction&&!first&&cityTime>swing);nameplates20();for(let p of moving)if(!p.limbs&&p!==current&&p.speed)roll25(p,p.m,p.speed,dt);R.render(S,C);if(party42)labels42();previous=frame}
 
 }
 const strap26=new T.Group()
@@ -7132,8 +7381,16 @@ const cityAudio=(()=>{
  return {cue,update}
 })()
 
-const trains35=[[[336,3,"小山",3,0],[380,3,"小山",3,0],[397,3,"伊勢崎",3,0],[408,4,"前橋",3,0],[424,3,"小山",3,0],[433,4,"小山",3,0],[450,3,"桐生",3,0],[470,3,"伊勢崎",3,0],[483,3,"小山",3,0],[497,4,"伊勢崎",3,0],[510,3,"前橋",3,0],[527,3,"小山",3,0],[559,3,"伊勢崎",3,0],[581,4,"前橋",3,0],[594,3,"小山",3,0],[618,3,"伊勢崎",3,0],[648,3,"小山",3,0],[680,3,"伊勢崎",3,0],[708,3,"小山",3,0],[745,3,"伊勢崎",3,0],[768,3,"小山",3,0],[799,3,"伊勢崎",3,0],[828,3,"小山",3,0],[858,3,"伊勢崎",3,0],[887,3,"小山",3,0],[919,3,"小山",3,0],[939,3,"伊勢崎",3,0],[955,3,"小山",3,0],[978,3,"桐生",3,0],[1000,3,"小山",3,0],[1029,3,"小山",3,0],[1053,3,"伊勢崎",3,0],[1068,3,"小山",3,0],[1090,3,"小山",3,0],[1108,3,"伊勢崎",3,0],[1129,3,"小山",3,0],[1158,3,"小山",3,0],[1181,3,"伊勢崎",3,0],[1195,3,"小山",3,0],[1212,3,"前橋",3,0],[1225,3,"桐生",3,0],[1250,3,"小山",3,0],[1275,4,"前橋",3,0],[1288,3,"桐生",3,0],[1313,3,"小山",3,0],[1329,4,"前橋",3,1],[1347,4,"前橋",3,0],[1364,3,"桐生",3,0],[1383,3,"前橋",3,1],[1408,3,"桐生",3,0],[1436,3,"前橋",3,0],[1456,4,"前橋",3,0]],[[336,3,"小山",3,0],[380,3,"小山",3,0],[397,3,"伊勢崎",3,0],[408,4,"前橋",3,0],[424,3,"小山",3,0],[433,4,"小山",3,0],[450,3,"桐生",3,0],[470,3,"伊勢崎",3,0],[483,3,"小山",3,0],[497,4,"伊勢崎",3,0],[510,3,"前橋",3,0],[527,3,"小山",3,0],[559,3,"伊勢崎",3,0],[581,4,"前橋",3,0],[594,3,"小山",3,0],[618,3,"伊勢崎",3,0],[648,3,"小山",3,0],[680,3,"伊勢崎",3,0],[708,3,"小山",3,0],[745,3,"伊勢崎",3,0],[768,3,"小山",3,0],[799,3,"伊勢崎",3,0],[828,3,"小山",3,0],[858,3,"伊勢崎",3,0],[887,3,"小山",3,0],[919,3,"小山",3,0],[939,3,"伊勢崎",3,0],[955,3,"小山",3,0],[978,3,"桐生",3,0],[1000,3,"小山",3,0],[1029,3,"小山",3,0],[1053,3,"伊勢崎",3,0],[1068,3,"小山",3,0],[1090,3,"小山",3,0],[1108,3,"伊勢崎",3,0],[1129,3,"小山",3,0],[1158,3,"小山",3,0],[1181,3,"伊勢崎",3,0],[1195,3,"小山",3,0],[1212,3,"前橋",3,0],[1225,3,"桐生",3,0],[1250,3,"小山",3,0],[1275,4,"前橋",3,0],[1288,3,"桐生",3,0],[1313,3,"小山",3,0],[1329,4,"前橋",3,0],[1347,4,"前橋",3,0],[1364,3,"桐生",3,0],[1383,3,"前橋",3,1],[1408,3,"桐生",3,0],[1436,3,"前橋",3,0],[1456,4,"前橋",3,0]],[[331,4,"小田原",2,1],[349,4,"高崎",3,0],[360,4,"熱海",2,0],[384,3,"高崎",3,0],[393,3,"平塚",2,0],[401,4,"上野",2,0],[414,4,"高崎",3,0],[428,4,"国府津",2,1],[437,4,"高崎",3,0],[456,4,"高崎",3,0],[473,4,"高崎",3,0],[486,4,"高崎",3,0],[506,3,"高崎",3,0],[523,3,"高崎",3,0],[530,4,"高崎",2,0],[552,5,"高崎",3,0],[577,4,"高崎",3,0],[605,3,"高崎",3,0],[622,4,"高崎",2,0],[637,3,"高崎",3,0],[665,4,"高崎",3,0],[694,4,"高崎",3,0],[725,3,"高崎",3,0],[755,4,"高崎",3,0],[785,4,"高崎",3,0],[813,4,"高崎",3,0],[845,3,"高崎",3,0],[875,3,"高崎",3,0],[905,4,"高崎",3,0],[932,4,"高崎",3,0],[960,3,"高崎",3,0],[973,4,"国府津",2,0],[991,4,"高崎",3,0],[1012,4,"高崎",3,0],[1036,4,"高崎",3,0],[1061,3,"高崎",3,0],[1085,4,"高崎",3,0],[1095,4,"熱海",2,0],[1103,4,"高崎",3,0],[1125,3,"高崎",3,0],[1141,4,"高崎",3,0],[1153,4,"上野",2,0],[1161,4,"高崎",3,0],[1177,4,"高崎",3,0],[1204,4,"高崎",3,0],[1228,4,"高崎",3,0],[1240,3,"高崎",3,0],[1255,4,"高崎",2,0],[1269,4,"高崎",3,0],[1284,4,"高崎",2,0],[1309,3,"高崎",3,0],[1334,4,"高崎",3,0],[1357,4,"高崎",2,0],[1397,4,"高崎",3,0]],[[331,4,"小田原",2,1],[349,4,"高崎",3,0],[360,4,"品川",2,0],[376,4,"国府津",2,0],[384,3,"高崎",3,0],[401,4,"平塚",2,0],[414,4,"高崎",3,0],[428,4,"平塚",2,0],[437,4,"高崎",3,0],[456,4,"高崎",3,0],[473,4,"高崎",3,0],[478,4,"国府津",2,1],[486,4,"高崎",3,0],[506,3,"高崎",3,0],[523,3,"高崎",3,0],[530,4,"高崎",2,0],[552,5,"高崎",3,0],[577,4,"高崎",3,0],[605,3,"高崎",3,0],[622,4,"高崎",2,0],[637,3,"高崎",3,0],[665,4,"高崎",3,0],[694,4,"高崎",3,0],[725,3,"高崎",3,0],[755,4,"高崎",3,0],[785,4,"高崎",3,0],[813,4,"高崎",3,0],[845,3,"高崎",3,0],[875,3,"高崎",3,0],[905,4,"高崎",3,0],[932,4,"高崎",3,0],[960,3,"高崎",3,0],[973,4,"小田原",2,0],[991,4,"高崎",3,0],[1012,4,"高崎",3,0],[1036,4,"高崎",3,0],[1061,3,"高崎",3,0],[1085,4,"高崎",3,0],[1095,4,"熱海",2,0],[1103,4,"高崎",3,0],[1125,3,"高崎",3,0],[1141,4,"高崎",3,0],[1153,4,"上野",2,0],[1161,4,"高崎",3,0],[1177,4,"高崎",3,0],[1204,4,"高崎",3,0],[1228,4,"高崎",3,0],[1240,3,"高崎",3,0],[1255,4,"高崎",2,0],[1269,4,"高崎",3,0],[1284,4,"高崎",2,0],[1309,3,"高崎",3,0],[1334,4,"高崎",3,0],[1357,4,"高崎",2,0],[1397,4,"高崎",3,0]]],stations35=['新前橋','前橋'],gates35=[station,west,south34]
+const trains35=[[[336,3,"小山",3,0],[380,3,"小山",3,0],[397,3,"伊勢崎",3,0],[408,4,"前橋",3,0],[424,3,"小山",3,0],[433,4,"小山",3,0],[450,3,"桐生",3,0],[470,3,"伊勢崎",3,0],[483,3,"小山",3,0],[497,4,"伊勢崎",3,0],[510,3,"前橋",3,0],[527,3,"小山",3,0],[559,3,"伊勢崎",3,0],[581,4,"前橋",3,0],[594,3,"小山",3,0],[618,3,"伊勢崎",3,0],[648,3,"小山",3,0],[680,3,"伊勢崎",3,0],[708,3,"小山",3,0],[745,3,"伊勢崎",3,0],[768,3,"小山",3,0],[799,3,"伊勢崎",3,0],[828,3,"小山",3,0],[858,3,"伊勢崎",3,0],[887,3,"小山",3,0],[919,3,"小山",3,0],[939,3,"伊勢崎",3,0],[955,3,"小山",3,0],[978,3,"桐生",3,0],[1000,3,"小山",3,0],[1029,3,"小山",3,0],[1053,3,"伊勢崎",3,0],[1068,3,"小山",3,0],[1090,3,"小山",3,0],[1108,3,"伊勢崎",3,0],[1129,3,"小山",3,0],[1158,3,"小山",3,0],[1181,3,"伊勢崎",3,0],[1195,3,"小山",3,0],[1212,3,"前橋",3,0],[1225,3,"桐生",3,0],[1250,3,"小山",3,0],[1275,4,"前橋",3,0],[1288,3,"桐生",3,0],[1313,3,"小山",3,0],[1329,4,"前橋",3,1],[1347,4,"前橋",3,0],[1364,3,"桐生",3,0],[1383,3,"前橋",3,1],[1408,3,"桐生",3,0],[1436,3,"前橋",3,0],[1456,4,"前橋",3,0]],[[336,3,"小山",3,0],[380,3,"小山",3,0],[397,3,"伊勢崎",3,0],[408,4,"前橋",3,0],[424,3,"小山",3,0],[433,4,"小山",3,0],[450,3,"桐生",3,0],[470,3,"伊勢崎",3,0],[483,3,"小山",3,0],[497,4,"伊勢崎",3,0],[510,3,"前橋",3,0],[527,3,"小山",3,0],[559,3,"伊勢崎",3,0],[581,4,"前橋",3,0],[594,3,"小山",3,0],[618,3,"伊勢崎",3,0],[648,3,"小山",3,0],[680,3,"伊勢崎",3,0],[708,3,"小山",3,0],[745,3,"伊勢崎",3,0],[768,3,"小山",3,0],[799,3,"伊勢崎",3,0],[828,3,"小山",3,0],[858,3,"伊勢崎",3,0],[887,3,"小山",3,0],[919,3,"小山",3,0],[939,3,"伊勢崎",3,0],[955,3,"小山",3,0],[978,3,"桐生",3,0],[1000,3,"小山",3,0],[1029,3,"小山",3,0],[1053,3,"伊勢崎",3,0],[1068,3,"小山",3,0],[1090,3,"小山",3,0],[1108,3,"伊勢崎",3,0],[1129,3,"小山",3,0],[1158,3,"小山",3,0],[1181,3,"伊勢崎",3,0],[1195,3,"小山",3,0],[1212,3,"前橋",3,0],[1225,3,"桐生",3,0],[1250,3,"小山",3,0],[1275,4,"前橋",3,0],[1288,3,"桐生",3,0],[1313,3,"小山",3,0],[1329,4,"前橋",3,0],[1347,4,"前橋",3,0],[1364,3,"桐生",3,0],[1383,3,"前橋",3,1],[1408,3,"桐生",3,0],[1436,3,"前橋",3,0],[1456,4,"前橋",3,0]],[[331,4,"小田原",2,1],[349,4,"高崎",3,0],[360,4,"熱海",2,0],[384,3,"高崎",3,0],[393,3,"平塚",2,0],[401,4,"上野",2,0],[414,4,"高崎",3,0],[428,4,"国府津",2,1],[437,4,"高崎",3,0],[456,4,"高崎",3,0],[473,4,"高崎",3,0],[486,4,"高崎",3,0],[506,3,"高崎",3,0],[523,3,"高崎",3,0],[530,4,"高崎",2,0],[552,5,"高崎",3,0],[577,4,"高崎",3,0],[605,3,"高崎",3,0],[622,4,"高崎",2,0],[637,3,"高崎",3,0],[665,4,"高崎",3,0],[694,4,"高崎",3,0],[725,3,"高崎",3,0],[755,4,"高崎",3,0],[785,4,"高崎",3,0],[813,4,"高崎",3,0],[845,3,"高崎",3,0],[875,3,"高崎",3,0],[905,4,"高崎",3,0],[932,4,"高崎",3,0],[960,3,"高崎",3,0],[973,4,"国府津",2,0],[991,4,"高崎",3,0],[1012,4,"高崎",3,0],[1036,4,"高崎",3,0],[1061,3,"高崎",3,0],[1085,4,"高崎",3,0],[1095,4,"熱海",2,0],[1103,4,"高崎",3,0],[1125,3,"高崎",3,0],[1141,4,"高崎",3,0],[1153,4,"上野",2,0],[1161,4,"高崎",3,0],[1177,4,"高崎",3,0],[1204,4,"高崎",3,0],[1228,4,"高崎",3,0],[1240,3,"高崎",3,0],[1255,4,"高崎",2,0],[1269,4,"高崎",3,0],[1284,4,"高崎",2,0],[1309,3,"高崎",3,0],[1334,4,"高崎",3,0],[1357,4,"高崎",2,0],[1397,4,"高崎",3,0]],[[331,4,"小田原",2,1],[349,4,"高崎",3,0],[360,4,"品川",2,0],[376,4,"国府津",2,0],[384,3,"高崎",3,0],[401,4,"平塚",2,0],[414,4,"高崎",3,0],[428,4,"平塚",2,0],[437,4,"高崎",3,0],[456,4,"高崎",3,0],[473,4,"高崎",3,0],[478,4,"国府津",2,1],[486,4,"高崎",3,0],[506,3,"高崎",3,0],[523,3,"高崎",3,0],[530,4,"高崎",2,0],[552,5,"高崎",3,0],[577,4,"高崎",3,0],[605,3,"高崎",3,0],[622,4,"高崎",2,0],[637,3,"高崎",3,0],[665,4,"高崎",3,0],[694,4,"高崎",3,0],[725,3,"高崎",3,0],[755,4,"高崎",3,0],[785,4,"高崎",3,0],[813,4,"高崎",3,0],[845,3,"高崎",3,0],[875,3,"高崎",3,0],[905,4,"高崎",3,0],[932,4,"高崎",3,0],[960,3,"高崎",3,0],[973,4,"小田原",2,0],[991,4,"高崎",3,0],[1012,4,"高崎",3,0],[1036,4,"高崎",3,0],[1061,3,"高崎",3,0],[1085,4,"高崎",3,0],[1095,4,"熱海",2,0],[1103,4,"高崎",3,0],[1125,3,"高崎",3,0],[1141,4,"高崎",3,0],[1153,4,"上野",2,0],[1161,4,"高崎",3,0],[1177,4,"高崎",3,0],[1204,4,"高崎",3,0],[1228,4,"高崎",3,0],[1240,3,"高崎",3,0],[1255,4,"高崎",2,0],[1269,4,"高崎",3,0],[1284,4,"高崎",2,0],[1309,3,"高崎",3,0],[1334,4,"高崎",3,0],[1357,4,"高崎",2,0],[1397,4,"高崎",3,0]]],stations35=['新前橋','前橋','井野','新前橋'],gates35=[station,west,south34]
 let rail35=null,calendar35=0
+// Selected local services, one segment per ride.
+for(let route of [2,3])for(let holiday of [0,1]){
+ let a=route===2?'31/16 32 44 59/09 19 24 33 45 51 58/13 25 33 42 59/13 34 49/13 30 43/05 16 43/08 20 43/15 43/02 13 43/14 34 50/13 34/04 28 43/03 23 42/13 37 50/07 18 45/11 22 48/01 22 39 58/13 23 51/12':'54/05 28 34 46 52 59/11 22 27 41 50 58/11 22 30 48 55/01 18 42 54/10 27 41/10 26 39/10 41 52/10 38/12 40/10 17 37 46/04 18 40 48 59/08 21 40 46 52/11 20 29 39 50/07 19 27 38 50/10 24 34 44/00 14 30 49 54/09 19 42/22'
+ let rows=a.split('/').flatMap((line,j)=>line.split(' ').map(m=>[(5+j)*60+Number(m),4,route===2?'新前橋':'井野',1,0]))
+ if(holiday&&route===3)rows.push([382,4,'井野',1,0],[434,4,'井野',1,0])
+ if(!holiday&&route===3)rows.push([397,4,'井野',1,0])
+ trains35.push(rows.sort((a,b)=>a[0]-b[0]))
+}
 let source39=0,type39=0,last39=''
 function holiday39(k){
  let d=new Date(Date.UTC(2027,0,1+k))
@@ -7146,17 +7403,17 @@ function render39(reset=false){
  last39=key
  let next=services35(i,minutes)[0],holiday=type39?type39===2:holiday39(day),q=rail35?.trip
  let rel=next.dep-Math.floor(minutes/1440)*1440>=1440?'翌日 ':''
- let head=q&&!rail35.atEnd?'<em>乗車中　'+stations35[1-rail35.i]+'駅 '+time35(q.arr)+' 着</em><br>':''
- $('next39').innerHTML=head+'次発　'+stations35[i]+' → '+stations35[1-i]+'<br><b>'+rel+time35(next.dep)+' → '+time35(next.arr)+'</b><br><em>'+next.track+'番線　'+next.name+'行　あと'+Math.ceil(next.dep-minutes)+'分</em>'
- for(let [j,id] of ['from39','to39'].entries())$(id).classList.toggle('sel39',i===j)
+ let head=q&&!rail35.atEnd?'<em>乗車中　'+stations35[rail35.i^1]+'駅 '+time35(q.arr)+' 着</em><br>':''
+ $('next39').innerHTML=head+'次発　'+stations35[i]+' → '+stations35[i^1]+'<br><b>'+rel+time35(next.dep)+' → '+time35(next.arr)+'</b><br><em>'+next.track+'番線　'+next.name+'行　あと'+Math.ceil(next.dep-minutes)+'分</em>'
+ for(let [j,id] of ['from39','to39','back43','go43'].entries())$(id).classList.toggle('sel39',i===j)
  for(let [j,id] of ['now39','work39','rest39'].entries())$(id).classList.toggle('sel39',j===type39)
  let rows=trains35[2*i+Number(holiday)],n=minutes-day*1440
  if(!type39)rows=rows.filter(t=>t[0]>n)
  $('times39').innerHTML='<div><span>発</span><span>着</span><span>行先</span><span>番線</span></div>'+rows.map(([t,d,name,track,rapid])=>'<div class="'+(next.dep===day*1440+t&&holiday===next.holiday?'soon39':'')+'"><span>'+time35(t)+'</span><span>'+time35(t+d)+'</span><span>'+(rapid?'快 ':'')+name+'</span><span>'+track+'</span></div>').join('')+(rows.length?'':'<p>本日の運行は終了しました</p>')
  if(reset)$('content24').scrollTop=0
 }
-$('trainApp24').onclick=()=>{source39=rail35?rail35.i^Number(rail35.atEnd):+(x>3200);type39=0;app24('train');render39(true)}
-for(let [j,id] of ['from39','to39'].entries())$(id).onclick=()=>{source39=j;render39(true)}
+$('trainApp24').onclick=()=>{source39=rail35?rail35.i^Number(rail35.atEnd):dist(gates43[0])<160?2:+(x>3200);type39=0;app24('train');render39(true)}
+for(let [j,id] of ['from39','to39','back43','go43'].entries())$(id).onclick=()=>{source39=j;render39(true)}
 for(let [j,id] of ['now39','work39','rest39'].entries())$(id).onclick=()=>{type39=j;render39(true)}
 
 function gate35(){return gates35.findIndex((p,i)=>hypot(x-p[1],z-p[2])<(i===2?40:58))}
@@ -7220,12 +7477,12 @@ function model36(k){
  for(let [i,d] of sliders){set(i,d*o*.79);parts[i][7]=d*o*.79}
  for(let a of cars){a.instanceMatrix.array.set(m.instanceMatrix.array);a.instanceMatrix.needsUpdate=true}}}
 }
-const units36=[model36(-1),model36(1)]
+const units36=[model36(-1),model36(1),model36(-1),model36(1)]
 function phase36(i,a){
- let l=a.dep-minutes,t=limit36(-l/(a.arr-a.dep),0,1),s=end36*t*t*(3-2*t)
+ let l=a.dep-minutes,t=limit36(-l/(a.arr-a.dep),0,1),s=(i>=2?-ino43:end36)*t*t*(3-2*t)
  if(l>1)s=-29*(l-1)**2
  if(minutes>a.arr+1&&rail35?.trip!==a)s+=29*(minutes-a.arr-1)**2
- return i?end36-s:s
+ return at43(i)-side43(i)*s
 }
 // Permanent IDs are independent of camera, render order, and player state.
 const people39=[],passengers41=new Map()
@@ -7253,26 +7510,27 @@ function show41(id,f,u,v,y,a,g=0,sit=false,chat=false){
  }
 }
 // Commuters ride both ways. Their path depends on the timetable, never the camera.
-let leg41=null
-function commuters41(){
- if(!leg41||minutes<leg41.start)leg41={i:0,start:0,...services35(0,460)[0]}
+let legs43=[null,null]
+function commuters41(line=0){
+ let leg41=legs43[line],origin=line?3:0
+ if(!leg41||minutes<leg41.start)leg41={i:origin,start:0,...services35(origin,460)[0]}
  while(minutes>=leg41.arr+8){
-  let start=leg41.arr+8,i=1-leg41.i
+  let start=leg41.arr+8,i=leg41.i^1
   leg41={i,start,...services35(i,start+1.2)[0]}
  }
- let q=leg41,i=q.i,k=i?1:-1,elapsed=(minutes-q.arr)*10
+ legs43[line]=leg41;let q=leg41,i=q.i,k=side43(i),elapsed=(minutes-q.arr)*10
  for(let j=0;j<4;j++){
-  let door=[-12,-6,6,12][j],car=near36(door,cars36),wait=door+.81,side=5.37+.28*(j%2),id=400+j
+  let door=[-12,-6,6,12][j],car=near36(door,cars36),wait=door+.81,side=5.37+.28*(j%2),id=400+j+line*10
   let show=(f,u,v,y,a,g=0)=>show41(id,f,u,v,y,a,g)
   let enter=(minutes-q.dep+1)*10-1.6-j*.65
   if(enter<3.35){
    let w=limit36(enter,0,3.35)
-   show(frame36(i*end36),door+.81*Math.max(0,1-w/.8),k*(side+(1.83-side)*Math.max(0,w-.8)/2.55),0,w>0&&w<.8?pi:-k*pi/2,w?sin(w*7):0)
+   show(frame36(at43(i)),door+.81*Math.max(0,1-w/.8),k*(side+(1.83-side)*Math.max(0,w-.8)/2.55),0,w>0&&w<.8?pi:-k*pi/2,w?sin(w*7):0)
   }else if(elapsed<1.65+j*.74){
    show(frame36(phase36(i,q)+car),door-car,k*1.83,0,k*pi/2)
   }else{
-   let f=frame36((1-i)*end36),h=i?4.5:-7.95,b=11.12+j*.15
-   let path=[[door,1.83,0],[door,6.55,0],[0,6.55,0],[0,b,0],[-1.4,b,0],[-13.4,b,h],[-16.5-j*.66,b,h],[-16.5-j*.66,-b,h],[-13.4,-b,h],[-1.4,-b,0],[0,-b,0],[0,-6.55,0],[wait,-6.55,0],[wait,-side,0]]
+   let f=frame36(at43(i^1)),h=i===3?5.75:i===0?-7.95:4.5,b=11.12+j*.15
+   let path=[[door,1.83,0],[door,6.55,0],[0,6.55,0],[0,b,0],[-1.4,b,0],[-13.4,b,h],[(i===3?-14.37-j*.53:-16.5-j*.66),b,h],[(i===3?-14.37-j*.53:-16.5-j*.66),-b,h],[-13.4,-b,h],[-1.4,-b,0],[0,-b,0],[0,-6.55,0],[wait,-6.55,0],[wait,-side,0]]
    let dist=(elapsed-1.65-j*.74)*1.46
    for(let n=1;n<path.length;n++){
     let [u,v,y]=path[n-1],[U,V,H]=path[n],L=hypot(U-u,V-v,H-y)
@@ -7319,16 +7577,31 @@ function drawCrowd39(){
    if(!m.visible)for(let id=n-10;id<n;id++)passengers41.get(id).m.visible=false
   }
  }
- commuters41()
+ let F=frame36(ino43)
+ for(let k of [-1,1]){
+  for(let j=0;j<7;j++)show41(620+8*k+j,F,-19.6+6*j,k*(5.5+.38*(j%3)),0,-k*pi/2)
+  let a=t*.061+k
+  show41(650+k,F,17*sin(a),k*7.14,0,cos(a)>0?0:pi,.81*sin(t*6.4))
+  for(let j=0;j<4;j++)show41(700+10*k+j,F,-18+10*j,k*22,-1.2,k*pi/2)
+ }
+ for(let i of [2,3])for(let j=0;j<4;j++){
+  let m=units36[i].cars[j],n=800+40*i+8*j
+  for(let k of [-1,1])for(let u of [-3.5,-2.65,2.75,3.64]){
+   show41(n,m.frame36,u,side43(i)*2.4+k*1.11,0,-k*pi/2,0,true)
+   if(!m.visible)passengers41.get(n).m.visible=false
+   n++
+  }
+ }
+ commuters41();commuters41(1)
 }
 function place36(){
- for(let i of [0,1]){
- let unit=units36[i],k=i?1:-1,a=rail35?.trip&&rail35.i===i?rail35.trip:services35(i,minutes-7)[0]
+ for(let i of [0,1,2,3]){
+ let unit=units36[i],k=side43(i),a=rail35?.trip&&rail35.i===i?rail35.trip:services35(i,minutes-7)[0]
  let next=services35(i,minutes)[0]
  if(rail35?.trip&&rail35.i===i)a=rail35.trip
  else if(next.dep-minutes<=3.15)a=next
  else if(minutes>a.arr+2.9)a=services35(i,a.dep)[0]
- let s=phase36(i,a),valid=s>=-148&&s<end36+168
+ let s=phase36(i,a),valid=i<2?s>=-148&&s<end36+168:s>=ino43-148&&s<148
  unit.doors(rail35&&rail35.i===i&&(rail35.atEnd||rail35.inside&&minutes<a.dep-.13||!rail35.inside&&a.dep-minutes<=1&&a.dep>minutes)?1:valid?limit36(Math.max(Math.min(minutes-a.dep+1,a.dep-minutes),Math.min(minutes-a.arr,a.arr+1-minutes))*7,0,1):0)
  unit.cars.forEach((o,j)=>{
  o.visible=false;let f=o.frame36=frame36(s+cars36[j]);if(!valid)return
@@ -7346,7 +7619,7 @@ function soft36(walls,view,alt,F,h,W){
  if(hypot(x-f.X,z-f.Z)>35&&w<.6&&d<.6)continue
  let q=[]
  for(let a of [-1,1])for(let n of [-1,1]){
- let [X,Y,Z]=f.at(u+off+a*w/2,v+(i?2.4:-2.4)+n*d/2,y),[U,D]=view(X,Z)
+ let [X,Y,Z]=f.at(u+off+a*w/2,v+side43(i)*2.4+n*d/2,y),[U,D]=view(X,Z)
  q.push([U,alt-Y,D],[U,alt-Y-b,D])}
  for(let ids of [[0,2,6,4],[1,3,7,5],[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6]]){
  let points=[]
@@ -7365,7 +7638,7 @@ function display37(i){
  if(c.last37===list[0].dep+'-'+calendar35)return
  c.last37=list[0].dep+'-'+calendar35
  brush(c,'#0c171e',0,0,864,228)
- c.font='bold 32px sans-serif';c.fillStyle='#fff';c.fillText('両毛線　Ryomo Line　　　発車案内　　　のりば',24,40)
+ c.font='bold 32px sans-serif';c.fillStyle='#fff';c.fillText(i>=2?'上越線　Joetsu Line　　発車案内　　　のりば':'両毛線　Ryomo Line　　　発車案内　　　のりば',24,40)
  list.slice(0,2).forEach((q,j)=>{
  let y=111+82*j;brush(c,'#2a4149',14,y-54,836,2)
  c.font='bold 48px monospace';c.fillStyle='#ffb246';c.fillText(time35(q.dep),26,y)
@@ -7398,19 +7671,32 @@ function hallFloor37(u,v,i){
  return null
 }
 function move37(r,u,v){
+ if(r.i===2){
+  let hall=r.hall,a=Math.abs(v)
+  if(hall&&a<9.48&&Math.abs(r.v)>=9.48&&Math.abs(u+15)>2)hall=false
+  if(!hall&&a>=9.48&&Math.abs(r.v)<9.48)hall=true
+  if(floor36(u,v,hall)==null)return
+  if(hall&&a<12&&Math.abs(r.v)>=12&&Math.abs(u+15)>2&&!pay37(r))return
+  if(hall&&a>=12&&Math.abs(r.v)<12&&Math.abs(u+15)>2)refund37(r)
+  r.u=u;r.v=v;r.hall=hall;return
+ }
  let hall=r.hall
  if(hall&&Math.abs(r.u)<1.08&&Math.abs(v)<9.48&&Math.abs(r.v)>=9.48)hall=false
  if(!hall&&Math.abs(u)<1.08&&Math.abs(v)>=9.48&&Math.abs(r.v)<9.48)hall=true
  if(floor36(u,v,hall)==null)return
  if(hall&&Math.abs(v)<3.1&&r.u<-25&&u>=-25&&!pay37(r))return
  if(hall&&Math.abs(v)<3.1&&r.u>=-25&&u< -25)refund37(r)
+ if((r.i===0||r.i===3)&&(hall||Math.abs(v)>=4.21)){
+  let i=hall?0:v>0?3:0
+  if(i!==r.i){r.i=i;refresh35();r.offSide=0}
+ }
  r.hall=hall;r.u=u;r.v=v
 }
 function info37(r,dt){
- display37(r.atEnd?1-r.i:r.i)
- $('loc').textContent=r.inside&&!r.atEnd?'両毛線　'+stations35[1-r.i]+'方面':stations35[r.atEnd?1-r.i:r.i]+'駅'+(r.hall?'':' ホーム')
+ display37(r.atEnd?(r.i^1):r.i);if(r.i===0||r.i===3){display37(0);display37(3)}
+ $('loc').textContent=r.inside&&!r.atEnd?(r.i>=2?'上越線　':'両毛線　')+stations35[(r.i^1)]+'方面':stations35[r.atEnd?(r.i^1):r.i]+'駅'+(r.hall?'':' ホーム')
  $('wallet22').textContent=yen22(money22)+(r.paid?(r.paid===160?'　きっぷ':'　IC'):'')
- let machine=r.hall&&r.u< -27.9&&r.u> -30.7&&r.v< -4.4&&r.v> -10.9
+ let machine=r.i===2?r.hall&&Math.abs(r.v)>13&&Math.abs(r.v)<16:r.hall&&r.u< -27.9&&r.u> -30.7&&r.v< -4.4&&r.v> -10.9
  $('ticket37').hidden=phoneOpen||!machine||r.paid>0||r.inside
  $('fund37').textContent='所持金 '+yen22(money22)+(r.paid?(r.paid===160?'　きっぷ':'　IC')+' '+yen22(r.paid):'')
  $('receipt39').hidden=!(r.left>0)||phoneOpen
@@ -7419,7 +7705,7 @@ function info37(r,dt){
 }
 $('ticket37').onclick=()=>pay37(rail35,160)
 
-function axes38(i){let f=frame36(i*end36);return {f,base:pi/2+atan2(f.b,f.a),uv:(X,Z)=>[(X-f.X)*f.a+(Z-f.Z)*f.b,(Z-f.Z)*f.a-(X-f.X)*f.b]}}
+function axes38(i){let f=frame36(at43(i));return {f,base:pi/2+atan2(f.b,f.a),uv:(X,Z)=>[(X-f.X)*f.a+(Z-f.Z)*f.b,(Z-f.Z)*f.a-(X-f.X)*f.b]}}
 function approach38(i,u,v){
  let turn=i?17:19,center=i?-5:0,door=i?38:48,base=i?-7.95:4.5
  if(i&&u>=-36.61&&u<=-32.35&&v<=-12.9&&v>=-37.8)return base-1.71*limit36((-v-13.5)/21,0,1)
@@ -7429,7 +7715,12 @@ function approach38(i,u,v){
  return null
 }
 function crossing38(dx,dz){
- if(x<1980||z> -175||drive||riding||extraction||phoneOpen||photo19||seatOpen)return false
+ if(drive||riding||extraction||phoneOpen||photo19||seatOpen)return false
+ if(dist(gates43[0])<100){
+  let {uv}=axes38(2),[u,b]=uv(x,z),[U,D]=uv(x+dx,z+dz)
+  if(Math.abs(b)>=20.5&&Math.abs(D)<21.35&&Math.abs(D)<Math.abs(b)&&Math.abs(U-(b<0?9:-27))<2.12){open35(2,U,D);return true}
+ }
+ if(x<1980||z> -175)return false
  let i=+(x>3300),{uv}=axes38(i),[u,b]=uv(x,z),[U,D]=uv(x+dx,z+dz),edge=i?38:48
  let front=Math.abs(U+(i?5:0))<2.14&&b>=edge-.05&&D<=edge+.93&&D<b&&floor21<.2
  let west=!i&&Math.abs(D-19)<1.61&&floor21>5.5&&u>=6.9&&U<7.4&&U<u
@@ -7449,12 +7740,12 @@ function exit38(r,west){
  let {f}=axes38(r.i)
  ;[x,,z]=f.at(r.u,r.v,0);floor21=west?5.81:0
  rail35=null;$('ui').classList.remove('rail38');$('rail35').hidden=true
- previous='';counter=0;active18=true;target=r.i&&r.v<0?north39:gates35[r.i?2:west?1:0]
+ previous='';counter=0;active18=true;target=r.i===2?gates43[+(r.v>0)]:r.i&&r.v<0?north39:gates35[r.i?2:west?1:0]
  if(refund)tell('未使用分を返金　＋'+yen22(refund))
  auto18()
 }
 function draw38(r,dt,ds,A,side,fw){
- let car=r.inside?near36(r.u,cars36):0,f=frame36(r.inside?phase36(r.i,r.trip)+car:r.i*end36)
+ let car=r.inside?near36(r.u,cars36):0,f=frame36(r.inside?phase36(r.i,r.trip)+car:at43(r.i))
  let [X,Y,Z]=f.at(r.u-car,r.v,r.inside?0:floor36(r.u,r.v))
  if(air21||vy21){air21+=dt*(vy21-4.905*dt);vy21-=dt*9.81;if(air21<=0)air21=vy21=0}
  Y+=air21;x=X;z=Z;r.axis=pi/2+atan2(f.b,f.a);yaw=r.axis+A;cameraPitch=pitch
@@ -7467,7 +7758,7 @@ function draw38(r,dt,ds,A,side,fw){
  let l=first?.02:r.inside?1.8:3.12
  if(!first)for(let d=.38;d<l;d+=.12){
  let u=r.u-d*cos(A),b=r.v-d*sin(A)
- if(r.inside?Math.abs(b-(r.i?2.4:-2.4))>1.23||Math.abs(u-car)>8.6:floor36(u,b)==null){l=Math.max(.27,d-.13);break}
+ if(r.inside?Math.abs(b-(side43(r.i)*2.4))>1.23||Math.abs(u-car)>8.6:floor36(u,b)==null){l=Math.max(.27,d-.13);break}
  }
  let h=Y+(first?1.67:1.45)
  C.position.set(x-sin(yaw)*l,h+limit36(l*Math.tan(pitch),-1,r.inside?.72:1.45),z+cos(yaw)*l)
@@ -7481,23 +7772,34 @@ function draw38(r,dt,ds,A,side,fw){
 function refresh35(){rail35.next=services35(rail35.i,minutes)[0]}
 function board36(r){
  if(r.hall||!pay37(r))return
- let k=r.i?1:-1
+ let k=side43(r.i)
  r.trip=r.next;r.inside=true;r.grace=0;r.threshold=1
 }
 function leave36(r){
- let k=r.i?1:-1
- if(r.atEnd){r.i=1-r.i;r.paid=0;r.left=0}
+ let k=side43(r.i)
+ if(r.atEnd){r.i=(r.i^1);r.paid=0;r.left=0}
  r.chime=false;r.trip=null;r.inside=false;r.atEnd=false;r.threshold=0;r.offSide=k
  cityAudio.cue('step');refresh35()
 }
 function floor36(u,v,hall=rail35.hall){
+ if(hall&&rail35.i===2){
+  let a=Math.abs(v)
+  if(a>=9&&a<=21.9&&Math.abs(u-(v<0?9:-27))<2.12){
+   if(Math.abs(a-11.88)<.84&&Math.abs(Math.abs(u)-Math.abs(v<0?9:-27))>.69)return null
+   return -1.21*limit36((a-13)/8,0,1)
+  }
+  if(u>=-16.49&&u<=-13.4&&a<12.08)return 5.75
+  if(a>=10.13&&a<12.1&&u>=-13.4&&u<1.04)return 5.75*limit36((-1.4-u)/12,0,1)
+  if(Math.abs(u)<1.04&&a>=9&&a<12.1)return 0
+  return null
+ }
  if(hall)return approach38(rail35.i,u,v)??hallFloor37(u,v,rail35.i)
  let a=Math.abs(v)
  if(u>23&&u<26.5&&Math.abs(a-8)<.89)return null
- if(u> -28.32&&u< -19.68&&a>6.55&&(a>8.12||Math.abs(u+24)>3.7))return null
+ if(rail35.i!==2&&u> -28.32&&u< -19.68&&a>6.55&&(a>8.12||Math.abs(u+24)>3.7))return null
  if(Math.abs(u)>71||a>9.72)return null
  if(a<4.21){
- let r=rail35,open=r.next.dep-minutes<=1&&r.next.dep>minutes&&v*(r.i?1:-1)>0
+ let r=rail35,open=r.next.dep-minutes<=1&&r.next.dep>minutes&&v*(side43(r.i))>0
  if((!open&&!(r.offSide*v>0&&a>=Math.abs(r.v)))||a<3.77||Math.abs(u-near36(u))>.63)return null
  }
  if(Math.abs(u)<55&&Math.abs(u-(Math.round(u/6)*6||2))<.36&&Math.abs(a-8.72)<.36)return null
@@ -7505,7 +7807,7 @@ function floor36(u,v,hall=rail35.hall){
  return 0
 }
 function update35(dt){
- let r=rail35,a=r.next,k=r.i?1:-1
+ let r=rail35,a=r.next,k=side43(r.i)
  let old=minutes
  advance40(dt)
  effects18(dt)
@@ -7535,8 +7837,9 @@ function update35(dt){
  let high=door?(r.atEnd||minutes<a.dep?1.42:1.16):.76
  r.v=k*(2.4+limit36(b*k-2.4,door?-1.14:-.76,high))
  }else{
- move37(r,u,r.v);move37(r,r.u,b)
- if(r.hall&&r.i&&r.v< -37.12&&dv<0){exit38(r,false);return}
+ move37(r,u,r.v);move37(r,r.u,b);a=r.next;k=side43(r.i)
+ if(r.i===2&&r.hall&&Math.abs(r.v)>21.38&&r.v*dv>0){exit38(r,false);return}
+ if(r.hall&&r.i===1&&r.v< -37.12&&dv<0){exit38(r,false);return}
  if(r.hall&&((r.v>(r.i?39:49)&&dv>0)||(!r.i&&r.u>7.72&&du>0))){exit38(r,r.u>7.72);return}
  if(!r.hall&&a.dep-minutes<=1&&r.v*k<3.89&&r.v*k>3.7&&dv*k<0&&Math.abs(r.u-near36(r.u))<.63){
  board36(r)
@@ -7711,7 +8014,7 @@ function self42(){
  return pose
 }
 function validPlayer42(a){
- return Array.isArray(a)&&(a.length===7||a.length===12&&[0,1].includes(a[7])&&Math.abs(a[9])<44&&Math.abs(a[10])<4&&Math.abs(a[11])<3)&&a.every(Number.isFinite)&&Math.abs(a[0])<6000&&Math.abs(a[1])<2000&&Math.abs(a[2])<300&&Math.abs(a[3])<1e7&&Math.abs(a[4])<500&&[0,1,2].includes(a[5])&&Number.isInteger(a[6])&&a[6]>=0&&a[6]<25
+ return Array.isArray(a)&&(a.length===7||a.length===12&&[0,1,2,3].includes(a[7])&&Math.abs(a[9])<44&&Math.abs(a[10])<4&&Math.abs(a[11])<3)&&a.every(Number.isFinite)&&Math.abs(a[0])<6000&&Math.abs(a[1])<2000&&Math.abs(a[2])<300&&Math.abs(a[3])<1e7&&Math.abs(a[4])<500&&[0,1,2].includes(a[5])&&Number.isInteger(a[6])&&a[6]>=0&&a[6]<25
 }
 function pulse42(p){
  if(party42!==p)return
@@ -7769,14 +8072,14 @@ function visit42(m){
  let [X,Z,,a]=m.at
  x=X;z=Z;face=yaw=a;floor21=Number.isFinite(m.floor)?m.floor:0;air21=vy21=0;halt();clearControls()
  let r=m.rail
- if(r&&[0,1].includes(r.i)&&[r.u,r.v,r.axis,r.next?.dep].every(Number.isFinite)&&(!r.inside||Number.isFinite(r.trip?.arr))){
+ if(r&&[0,1,2,3].includes(r.i)&&[r.u,r.v,r.axis,r.next?.dep].every(Number.isFinite)&&(!r.inside||Number.isFinite(r.trip?.arr))){
   open35(r.i,r.u,r.v)
   Object.assign(rail35,{hall:!!r.hall,axis:r.axis,inside:!!r.inside,atEnd:!!r.atEnd,chime:!!r.chime,offSide:r.offSide||0,paid:r.paid?155:0})
   if(r.inside){
    rail35.trip=rail35.next={dep:r.trip.dep,arr:r.trip.arr}
    let center=near36(rail35.u,cars36)
    rail35.u+=rail35.u>center?-.82:.82
-   rail35.v=r.i?2.4:-2.4
+   rail35.v=side43(r.i)*2.4
   }
   else if(floor36(r.u+.85,r.v)!=null)rail35.u+=.85
  }else for(let d of [1.75,-1.75,2.9,-2.9]){
